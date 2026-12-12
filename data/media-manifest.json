@@ -1,0 +1,1016 @@
+{
+  "/static/images/blogs/a-deep-dive-into-deepseek-r1-the-open-source-challenger-using-reinforcement-learning/blogHeader.png": {
+    "sha256": "fc03f0887c8897cadce917392717ee757b0971623a90f38266f886bea57576e3",
+    "size": 1505344,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/a-deep-dive-into-deepseek-r1-the-open-source-challenger-using-reinforcement-learning/cardImage.png": {
+    "sha256": "0ba31e96cf35cb623ea032311548ff1d2c87a123116c98a290eb20494ef11a5d",
+    "size": 2895302,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/abliteration-explained/candidate-direction-testing-branded.png": {
+    "sha256": "5351fedca84d459474ab8252ba98138c1d46c41bbd8aa1a8612d32637f31f95b",
+    "size": 1305424,
+    "width": 1536,
+    "height": 1024
+  },
+  "/static/images/blogs/abliteration-explained/directional-projection-branded.png": {
+    "sha256": "e0adba185069f5e4d2ad0ee590dd954443141969bd631f6c4c20072a17a428ab",
+    "size": 912057,
+    "width": 1536,
+    "height": 1024
+  },
+  "/static/images/blogs/abliteration-explained/forbidden-spark-branded/blogHeader.png": {
+    "sha256": "74cd90814536d237985a70ed7ed7b8fea3b9716d190df34b108d01ccfaf2f59d",
+    "size": 1579937,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/abliteration-explained/forbidden-spark-branded/cardImage.png": {
+    "sha256": "73b453a6eab94e37cfd4b65d0fc8a520dbffc966369ddc4baccefa0b0761cc53",
+    "size": 3020372,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/agent-skills/agent-skills-architecture.png": {
+    "sha256": "567157dff65d5a94e318552d61b336974e9c50977afafbda5f6d64c46494832d",
+    "size": 579522,
+    "width": 2048,
+    "height": 1153
+  },
+  "/static/images/blogs/agent-skills/blogHeader.png": {
+    "sha256": "4d00d0843d30bff7f5f0cc6b15e434012e958decb34b0640ebfb721891a8fa3f",
+    "size": 711909,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/agent-skills/cardImage.png": {
+    "sha256": "05d8bc6cf263a7ccdc5d5b34c6722124a4ff351087118bc3ee3cd0784025e647",
+    "size": 1659561,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/agent-skills/skills-and-the-context-window.png": {
+    "sha256": "bfa9ac22af1f057d70ca24aa4782527a4ae612deb783af6421dea5d32b7e5ee4",
+    "size": 556449,
+    "width": 2048,
+    "height": 1154
+  },
+  "/static/images/blogs/bad-tool-design-token-tax/blogHeader.png": {
+    "sha256": "fdc72f008304fb1a17e9080dac30cdfbe84f4d56ee86f4a3c57ceb46504d7bf8",
+    "size": 1552007,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/bad-tool-design-token-tax/cardImage.png": {
+    "sha256": "2d9ee7b4e2513983898edb4eb4103f02469e61e03ca30f67ab6a5b0869d61dfb",
+    "size": 2629349,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/bad-tool-design-token-tax/payload-shaping-comparison.png": {
+    "sha256": "ee0eefe1d057a2b606393d2277e6bf3592564737b519a975d99395ad6f4441e5",
+    "size": 1639851,
+    "width": 1672,
+    "height": 941
+  },
+  "/static/images/blogs/bad-tool-design-token-tax/tool-loop-comparison.png": {
+    "sha256": "9f9099b8dbc60c5645134c5eafc68cb2332a92d1451d5c65c62a6cf121070edd",
+    "size": 1370634,
+    "width": 1672,
+    "height": 941
+  },
+  "/static/images/blogs/building-reliable-llm-workflows-with-pydantic/blogHeader.png": {
+    "sha256": "794786229ebb6834096da942c47893f5da09946964b2ed10b342a850cea1338a",
+    "size": 1330237,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/building-reliable-llm-workflows-with-pydantic/cardImage.png": {
+    "sha256": "113b5bf0c9ef73b16f795280cb34664af316bc00a6413f766bb0bfda23d3cde8",
+    "size": 2500747,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/building-reliable-llm-workflows-with-pydantic/tool-calling-validation-flow.png": {
+    "sha256": "ef05ce89b7bf776c865d5c10d2a4e8fb77989f5a60200116c9a3eb4312f2dea8",
+    "size": 138404,
+    "width": 2028,
+    "height": 1410
+  },
+  "/static/images/blogs/context-engineering-for-ai-agents/anthropic-multi-agent-system.png": {
+    "sha256": "84c641109940389fdce2d2306c278c6fc6e21529136d6425b43263a50f7a05e1",
+    "size": 1250519,
+    "width": 3840,
+    "height": 2160
+  },
+  "/static/images/blogs/context-engineering-for-ai-agents/anthropic_prompt-engineering-vs-context-engineering.png": {
+    "sha256": "0613d7365b7e9c9924d82fffe536aefa2c1ef40fd243401ad1a0d5ae371c7722",
+    "size": 239388,
+    "width": 942,
+    "height": 523
+  },
+  "/static/images/blogs/context-engineering-for-ai-agents/anthropic_sample_skill.png": {
+    "sha256": "33258a1f8d1c5f732651f400cf5ec7f42c4c1ee9371bd883651421aa30ba3966",
+    "size": 370863,
+    "width": 1650,
+    "height": 929
+  },
+  "/static/images/blogs/context-engineering-for-ai-agents/anthropic_skills.png": {
+    "sha256": "e5a7d95594f52f454b4ea0e1d209494f8bfcf6a2aa4952b835977b592cb65a9a",
+    "size": 456366,
+    "width": 1650,
+    "height": 929
+  },
+  "/static/images/blogs/context-engineering-for-ai-agents/anthropic_tool-search.png": {
+    "sha256": "3b8ac09769e2c16aa7e7934d79a81a28fb7a9962fa81a0241522645349066b32",
+    "size": 262244,
+    "width": 1999,
+    "height": 1125
+  },
+  "/static/images/blogs/context-engineering-for-ai-agents/blogHeader.png": {
+    "sha256": "1376a6ea7a64e697186b9bc33d3a5b8ac5e8a82b1d777bc1347bb34435c86bed",
+    "size": 2287277,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/context-engineering-for-ai-agents/cardImage.png": {
+    "sha256": "87fd6d9ed98cbe40304732fa32e71ba9bc8adf9ae59e1ded710b2f471701bfbe",
+    "size": 4951363,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/context-engineering-for-ai-agents/compaction-and-summarization.png": {
+    "sha256": "2e1805626a52e992da2f2f3d031b24250b82b2c0c2ba63b7bd68fdce3fb4c648",
+    "size": 265532,
+    "width": 1497,
+    "height": 840
+  },
+  "/static/images/blogs/context-engineering-for-ai-agents/metr_length-of-ai-task.png": {
+    "sha256": "53d30d668a1e0edd5538412fdcb2205d36f3394dff31418be627826c3321a7f2",
+    "size": 222341,
+    "width": 1300,
+    "height": 776
+  },
+  "/static/images/blogs/context-engineering-for-ai-agents/pruning-with-provence-example.png": {
+    "sha256": "98a5c2c447842f97d90d846a1db6f9be104d15da85b89405db1d939bce890e46",
+    "size": 400426,
+    "width": 1400,
+    "height": 574
+  },
+  "/static/images/blogs/context-engineering-for-ai-agents/tool_compaction.png": {
+    "sha256": "408c65b5632f243954ffd4ab34bf2438d6112d50abb6e79fffe106759d050927",
+    "size": 418250,
+    "width": 1695,
+    "height": 783
+  },
+  "/static/images/blogs/context-engineering-production-claude-agents/blogHeader.png": {
+    "sha256": "a56028b9bb7f3558739bdba344fc11d756a1f89edd2039ec044920e6786dbcc1",
+    "size": 1644941,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/context-engineering-production-claude-agents/cardImage.png": {
+    "sha256": "b4cc532947f56bddbd6143901b3682437f2c522480935b39fa0b0836f0a0b1fa",
+    "size": 3525323,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/context-engineering-production-claude-agents/production-pattern.png": {
+    "sha256": "78ad9f6fefd5db9ade41c9b5c5345d997cde9fe91465f559fff0a4fcc7f3ca7b",
+    "size": 1079102,
+    "width": 1600,
+    "height": 900
+  },
+  "/static/images/blogs/context-graphs-ai-trillion-dollar-opportunity/blogHeader.png": {
+    "sha256": "202a315774a1ca6a0e56c998c3534563f5fe65b402d887072549739f81153cd5",
+    "size": 1652372,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/context-graphs-ai-trillion-dollar-opportunity/cardImage.png": {
+    "sha256": "0af45e4b1fe85b860e17f5dbd8c9df9cedda95cfeb0f59949791f06bd278aeee",
+    "size": 2490602,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/context-graphs-ai-trillion-dollar-opportunity/context-graph-decision-trace.png": {
+    "sha256": "51b299a514c4e9f7fbc1355e2d3acdf26a1b4ffd3f93845358770e194e9fe19d",
+    "size": 1459498,
+    "width": 1672,
+    "height": 941
+  },
+  "/static/images/blogs/context-graphs-ai-trillion-dollar-opportunity/trace-memory-lifecycle.png": {
+    "sha256": "8e254d5d360f0112a54a46a267740b60f486363c1b99fbfd2969425e57b0e976",
+    "size": 1203745,
+    "width": 1672,
+    "height": 941
+  },
+  "/static/images/blogs/design-md-the-design-contract-for-ai-agents/blogHeader.png": {
+    "sha256": "6782ad24642a75cf69bdaaa81bbe1ef9b0415bd83909b26266411972930ab30e",
+    "size": 1360257,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/design-md-the-design-contract-for-ai-agents/cardImage.png": {
+    "sha256": "f978839c4716ed40ce1e4059925356139dac14eb7911e25c6918794c6c6d9549",
+    "size": 2414706,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/design-md-the-design-contract-for-ai-agents/design-md-hero.png": {
+    "sha256": "a614440e2a2cdf453da320e2587b6e6763c536d9a53f8a26c68b934c3de2161e",
+    "size": 1582854,
+    "width": 1672,
+    "height": 941
+  },
+  "/static/images/blogs/design-md-the-design-contract-for-ai-agents/getdesign-md.png": {
+    "sha256": "4c06c6159b8005ba91a3839d1745024dae26624c09281677c374ff5fbfd4a8ac",
+    "size": 242529,
+    "width": 1901,
+    "height": 990
+  },
+  "/static/images/blogs/dspy-programming-not-prompting-your-lms/blogHeader.png": {
+    "sha256": "080d89d0d435cfe7102463cda6a4a34b30030c10b5dc3a1303a4fd79dc9ede04",
+    "size": 1790335,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/dspy-programming-not-prompting-your-lms/cardImage.png": {
+    "sha256": "d883f70712b139f90c06fcc4aa676bf8894f31ca0f578a491c8da804cdf3b380",
+    "size": 3076702,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/empowering-ai-systems-with-mcp/blogHeader.png": {
+    "sha256": "32333688d746dfd2890fbb4b856b090bfd78dfb93546fac6862eba99d62b8f25",
+    "size": 1844430,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/empowering-ai-systems-with-mcp/cardImage.png": {
+    "sha256": "14918778b1f34d7fdfdda6b2671a17960d93bd5e4cd3c6385d9244f2e7e6bb33",
+    "size": 3480921,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/gemma-4-open-models-edge-agent-workflows/blogHeader.png": {
+    "sha256": "6fd7a50836374955b058dabcee414bc113da0ef31651e83e8972eb99b8a4e0d1",
+    "size": 410824,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/gemma-4-open-models-edge-agent-workflows/cardImage.png": {
+    "sha256": "a813d507d8ce064bd1e606a0fcc58173b820fd960572d926e3529d122f29f0b4",
+    "size": 706221,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/gemma-4-open-models-edge-agent-workflows/gemma-4-deployment-ladder.png": {
+    "sha256": "2820e7ce265317bb2e52a1f80a32418ebf0dfe127161fe9563f595d35832d067",
+    "size": 1873799,
+    "width": 1672,
+    "height": 941
+  },
+  "/static/images/blogs/gemma-4-open-models-edge-agent-workflows/gemma-4-model-map.png": {
+    "sha256": "4464ac351addfcaa901e8b8bab1bf038bf7b69afa441ce89d3e4f97899c78356",
+    "size": 1124201,
+    "width": 1400,
+    "height": 820
+  },
+  "/static/images/blogs/gemma-4-open-models-edge-agent-workflows/gemma-4-moe-routing.png": {
+    "sha256": "ed1b1e6208e6b25f84acb5fe5d92c17d4a02052432ab194df1d975a4a4513891",
+    "size": 1230884,
+    "width": 1400,
+    "height": 820
+  },
+  "/static/images/blogs/gemma-4-open-models-edge-agent-workflows/gemma-4-multimodal-token-budget.png": {
+    "sha256": "6e127ac186ce409cb488c613f1587569a71c923690c449be860b7efa3bc9e739",
+    "size": 1319817,
+    "width": 1400,
+    "height": 820
+  },
+  "/static/images/blogs/gemma-4-open-models-edge-agent-workflows/gemma-4-ple-flash-memory.png": {
+    "sha256": "e7c67357e5b52a42f710b5c986307bfaac76752549b1eebf969dca071d7df23d",
+    "size": 1163733,
+    "width": 1400,
+    "height": 820
+  },
+  "/static/images/blogs/goal/blogHeader.png": {
+    "sha256": "814728658f4dd0fc0efd41b7ef9a3c7fd31efd085ab7aad7b3aa7dc1423c7542",
+    "size": 1738435,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/goal/cardImage.png": {
+    "sha256": "d8e2b988ba26e909e80e4e961971ed26b511e3b5f53085b7b5ac915e6e177437",
+    "size": 5493164,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/hill-climbing-llm-evals/benchmark-shortcuts.png": {
+    "sha256": "602920aa2d8323e0d3250bb902a6749216a1fa2907104f7d40d19bf5fbc51caf",
+    "size": 1293455,
+    "width": 1672,
+    "height": 941
+  },
+  "/static/images/blogs/hill-climbing-llm-evals/blogHeader.png": {
+    "sha256": "adab75b8d931417506baa2797c6b4f34f2c3d058522905cd59d2e4c68970c2b4",
+    "size": 1417134,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/hill-climbing-llm-evals/cardImage.png": {
+    "sha256": "cce9cd0a7a3e65bcd6d6793f355742395942f7c80cf23927da387df94a534fae",
+    "size": 2739556,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/hill-climbing-llm-evals/climbable-eval.png": {
+    "sha256": "7c863a3eae5e2123e7f2cd7a63ae664517d90c14b5e725e93dafb49999f7cd27",
+    "size": 1235637,
+    "width": 1672,
+    "height": 941
+  },
+  "/static/images/blogs/hill-climbing-llm-evals/cost-quality-path.png": {
+    "sha256": "b98029bdf364a1c90c67c00084bc7b6459f2891f46250e30e38c34a4212e66ad",
+    "size": 1127329,
+    "width": 1672,
+    "height": 941
+  },
+  "/static/images/blogs/hill-climbing-llm-evals/hill-climb-loop.png": {
+    "sha256": "7d87df66eb25893989dcd77d8e4aedf5be186fffca7446e142f848bfd7878c6e",
+    "size": 1097229,
+    "width": 1672,
+    "height": 941
+  },
+  "/static/images/blogs/hill-climbing-llm-evals/prompt-audit-trace.png": {
+    "sha256": "52c0cbded9edf1a0497217f1ac2a84b20dac46969d75caa7e13a0df133ccb626",
+    "size": 1283103,
+    "width": 1672,
+    "height": 941
+  },
+  "/static/images/blogs/hill-climbing-llm-evals/prompt-cache-cost.png": {
+    "sha256": "194ae2a1f0b5a9b914907ad52ce7aa805593d4f20ea2670669be4ee0cd9bbe78",
+    "size": 1532767,
+    "width": 1672,
+    "height": 941
+  },
+  "/static/images/blogs/hill-climbing-llm-evals/skill-climb-trajectory.png": {
+    "sha256": "f782da3fc4850e7d0b73c8e4c286530a8dc41351d0e28703bea25de17d929041",
+    "size": 1208400,
+    "width": 1672,
+    "height": 941
+  },
+  "/static/images/blogs/how-to-build-an-ai-native-software-factory/blogHeader.png": {
+    "sha256": "003feef4b65f3b84de6cd8d409588ba21252f38aff9c508f8af104d46664a890",
+    "size": 1613879,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/how-to-build-an-ai-native-software-factory/cardImage.png": {
+    "sha256": "50dc709c02c65057465a60cdfb70fa82d388242711796fcaa9d5b72e3d4fcfe1",
+    "size": 3404745,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/how-to-build-an-ai-native-software-factory/stage-01-intake.png": {
+    "sha256": "41c4d2db1765b0e3407987da85a628b9fe4b2288857fa5efa76db088685ccc67",
+    "size": 2938177,
+    "width": 1586,
+    "height": 992
+  },
+  "/static/images/blogs/how-to-build-an-ai-native-software-factory/stage-02-context.png": {
+    "sha256": "f86267a71befb90f846a4a6b25af829fc7e98a10143345be4dcd77b0fbf92d2e",
+    "size": 2850213,
+    "width": 1586,
+    "height": 992
+  },
+  "/static/images/blogs/how-to-build-an-ai-native-software-factory/stage-03-plan.png": {
+    "sha256": "fbf6eae548a68a376ae46a7a4be278e0bb8f10d6f0d0c257f9454fd198316197",
+    "size": 2789070,
+    "width": 1586,
+    "height": 992
+  },
+  "/static/images/blogs/how-to-build-an-ai-native-software-factory/stage-04-build.png": {
+    "sha256": "a55f3feaa60948a4cfc29bc848a3a8191d2281f7258822887408e4fdad38e656",
+    "size": 3020133,
+    "width": 1586,
+    "height": 992
+  },
+  "/static/images/blogs/how-to-build-an-ai-native-software-factory/stage-05-verify.png": {
+    "sha256": "e391a377e8d3ec9e418c2c5fc8c66a924381e02100c07dbf3f27e4f6788838f1",
+    "size": 3143414,
+    "width": 1586,
+    "height": 992
+  },
+  "/static/images/blogs/how-to-build-an-ai-native-software-factory/stage-06-review.png": {
+    "sha256": "d1eb40da21155db8ded1698fcc72452664d893f5c541cce1cace3dbf3437f702",
+    "size": 3051229,
+    "width": 1586,
+    "height": 992
+  },
+  "/static/images/blogs/how-to-build-an-ai-native-software-factory/stage-07-improve.png": {
+    "sha256": "8b12876d48b6447ef545aeaca685349e5e8076716c03f8b2f2418ec6a30abf4b",
+    "size": 3142303,
+    "width": 1586,
+    "height": 992
+  },
+  "/static/images/blogs/how-to-train-llms/blogHeader.png": {
+    "sha256": "478b40bcde48e61178b8356443cc063050fa8d805f94492604e73ef2faf68a68",
+    "size": 1594069,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/how-to-train-llms/cardImage.png": {
+    "sha256": "4f8a7c20e643ab6e0ad037cacce679e38d35413f16d1855bf7e30b79640bfffe",
+    "size": 2888354,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/how-to-train-llms/grpo-feedback-loop.png": {
+    "sha256": "c0853efccb87b208e124b4d650d29d1b4b99b80c28ff7e3c64ca16d59e92872a",
+    "size": 2848278,
+    "width": 1536,
+    "height": 1024
+  },
+  "/static/images/blogs/how-to-train-llms/independent-verification.png": {
+    "sha256": "3f5a999d4f80834e991cdd42f9ec34ff754f1de6faa21d87916f9e2067fe8f94",
+    "size": 2331469,
+    "width": 1254,
+    "height": 1254
+  },
+  "/static/images/blogs/how-to-train-llms/learning-from-demonstrations.png": {
+    "sha256": "5738d1c3ea18642ede982b019ec8e4b704134f3dd358ccdbb4d8b0051b09a127",
+    "size": 2303283,
+    "width": 1254,
+    "height": 1254
+  },
+  "/static/images/blogs/how-to-train-llms/llm-training-stages.png": {
+    "sha256": "67a8cb747d71738abdc194b7dabcb9c0b489ae91db8354234164c82068cd6dbd",
+    "size": 3103719,
+    "width": 1536,
+    "height": 1024
+  },
+  "/static/images/blogs/how-to-train-llms/lora-adaptation.png": {
+    "sha256": "1019dd6980d6706300d13481f62a94d2bbcb52cfa54d91fc563fe6b1e3ad7c1c",
+    "size": 2283482,
+    "width": 1254,
+    "height": 1254
+  },
+  "/static/images/blogs/how-to-train-llms/next-token-prediction.png": {
+    "sha256": "7854ce3b8748a4217747bdb7bf5ecaa6afb698ead31f4c37879d0e5626a585dc",
+    "size": 2364176,
+    "width": 1536,
+    "height": 1024
+  },
+  "/static/images/blogs/how-to-train-llms/pretraining-targets.png": {
+    "sha256": "f28b616ec810c727965bdc181be10a0c9d6c9b268c6c480c3ce070e348f8fffe",
+    "size": 2197249,
+    "width": 1254,
+    "height": 1254
+  },
+  "/static/images/blogs/how-to-train-llms/training-parallelism.png": {
+    "sha256": "eddbf41f044e59206e15505d3f669d518522c91e31f812902f6deb7a3202f188",
+    "size": 2965804,
+    "width": 1536,
+    "height": 1024
+  },
+  "/static/images/blogs/how-to-train-llms/training-update-loop.png": {
+    "sha256": "c820493a1971286868764e71fc1c6439b2ac5173fd65313feeec09f4ffb076b8",
+    "size": 2264067,
+    "width": 1536,
+    "height": 1024
+  },
+  "/static/images/blogs/instruction-hierarchy-in-llms/blogHeader.png": {
+    "sha256": "36cf349e09114aa49f6ebec022f31ec0b1089f7fee0b1864abbe9340019001bc",
+    "size": 1745552,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/instruction-hierarchy-in-llms/cardImage.png": {
+    "sha256": "0e9e3bd3d9ae49a176e2d8b8867b7a9d2891cd582a793c7733cc8e228c14e1a4",
+    "size": 3862806,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/key-elements-of-multi-agent-systems/blogHeader.png": {
+    "sha256": "e193cec108baed5d394abd17c5a19056f8939fd5158ba17447a439a779ea681d",
+    "size": 1817708,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/key-elements-of-multi-agent-systems/cardImage.png": {
+    "sha256": "e4edebcd954a9dbfab14e90ce76cea0bdcdb0d79a812e3612d3b4483cf479076",
+    "size": 4098416,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/llm-evaluation-methods/blogHeader.png": {
+    "sha256": "8b85304242a9f639bbc762b59805ae81e4f9ccdc9d054e942d2b95a96cd3532e",
+    "size": 1505330,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/llm-evaluation-methods/cardImage.png": {
+    "sha256": "ad77be4d9e4eb60ee65346f948fd83ec32999df9f922904d850f7d4409b87a71",
+    "size": 3205938,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/llm-wiki/blogHeader.png": {
+    "sha256": "44e772351fd248a5ef82740d9c1664ec9d3028801f0714811ad45765b938e04f",
+    "size": 1499562,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/llm-wiki/cardImage.png": {
+    "sha256": "9302347b6ccdb02beb8e09126d3150fc06671462da3605ac51001d4d0db31338",
+    "size": 3408548,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/llm-wiki/llm-wiki-architecture.png": {
+    "sha256": "180ea583f2d2b602414f7bf3619ae25f5bbcf9976e5fdf573145d3e7977f67d2",
+    "size": 2448211,
+    "width": 1672,
+    "height": 941
+  },
+  "/static/images/blogs/llm-wiki/llm-wiki-failure-modes-guardrails.png": {
+    "sha256": "30bc7649d31e3e3376ce6a4da2dcc590a40367105d2b283df6070587faf5a732",
+    "size": 2214908,
+    "width": 1672,
+    "height": 941
+  },
+  "/static/images/blogs/llm-wiki/llm-wiki-operating-contract.png": {
+    "sha256": "e682c3fea65f33099f8ac134b2cc9b08394f6251292e04346f2c14c7a5365578",
+    "size": 1875242,
+    "width": 1672,
+    "height": 941
+  },
+  "/static/images/blogs/llm-wiki/rag-vs-llm-wiki-writeback.png": {
+    "sha256": "52dd8b2e50dd608d542a96b2aa160d9fa1306b13185ccb5d52c04e05b8edc6fb",
+    "size": 2247620,
+    "width": 1672,
+    "height": 941
+  },
+  "/static/images/blogs/managed-agents/blogHeader.png": {
+    "sha256": "e8ce093194edd830d33031ca755ae8db4fd6b39a688f2873261922aceebaa6ee",
+    "size": 2374893,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/managed-agents/cardImage.png": {
+    "sha256": "64207bc205619aa9b8a5f8bc9e13c14343bbfbd21a46b2a3543f69e86c1edba5",
+    "size": 4974670,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/managed-agents/managed-agent-production-lifecycle.png": {
+    "sha256": "f99466571b8630bd98da7a5a3eafde2b4b96b3d47a0a5ac3dd1ccf3f7e5ccdd6",
+    "size": 1204936,
+    "width": 1774,
+    "height": 887
+  },
+  "/static/images/blogs/managed-agents/managed-agent-responsibility-stack.png": {
+    "sha256": "5442da683be1389a67f073ef5b2b08bfe26fc376dcb362ed7f2c332793698019",
+    "size": 1550032,
+    "width": 1536,
+    "height": 1024
+  },
+  "/static/images/blogs/managed-agents/managed-vs-built-vs-local.png": {
+    "sha256": "b52b32200f448f07ab493e14fa5365da51f280c11cd2d4e7373c3fb8a4b990ee",
+    "size": 1347782,
+    "width": 1774,
+    "height": 887
+  },
+  "/static/images/blogs/memgpt-llms-as-operating-systems/blogHeader.png": {
+    "sha256": "74ce870f1ede0caf0cd5e56317095f13ec0d007c0b16fc6f2f8c47ba04cf409c",
+    "size": 1543807,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/memgpt-llms-as-operating-systems/cardImage.png": {
+    "sha256": "bea9c6e22bdf8e66404e2c3fc11af0cdefd78015509ee204f4e05feb415a481d",
+    "size": 2727795,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/openclaw-on-aws/blogHeader.png": {
+    "sha256": "7ba982d41a6730f3d1c12742a9543128fbf5d4773e4db58642a26783806d0c80",
+    "size": 2179669,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/openclaw-on-aws/cardImage.png": {
+    "sha256": "b81f4db99a33f339495f6c4b6cee73a6fe16a4053662915be33160d1ad65615f",
+    "size": 3337054,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/openclaw-the-lobster-that-hook-over-silicon-valley/blogHeader.png": {
+    "sha256": "2ec4b1cf404dcdeeb0d13884cbc690e8ed81a94d30e4d7c2c6be29ffad1cdf17",
+    "size": 1635658,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/openclaw-the-lobster-that-hook-over-silicon-valley/cardImage.png": {
+    "sha256": "2aeacd200722aaf2a7313ad1c36417374cfe6286f9758c906ca0c45fa2706e39",
+    "size": 3653541,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/owasp-llm-top-10-2026/blogHeader.png": {
+    "sha256": "37e36d38aad5460704e80f1207660ee4d7fc7e67eea3287efcb252d16527e2f8",
+    "size": 1442535,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/owasp-llm-top-10-2026/cardImage.png": {
+    "sha256": "e650a7aa15151053caada578ff19924bb110844dc5b7954d364f47ec88d3ca00",
+    "size": 2041971,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/owasp-llm-top-10-2026/supply-chain-threat-model.png": {
+    "sha256": "caa8ef184a5d375586b88203ce8a6e07b00536fb05fa52cada371c6bcf8d5ee9",
+    "size": 716946,
+    "width": 2486,
+    "height": 1680
+  },
+  "/static/images/blogs/rag-triad-building-trust-in-rag-through-systematic-evaluation/blogHeader.png": {
+    "sha256": "dd81142076ca6e2243efefdfbc085b486560b54bb1e9515b0c92ba48ef4f9462",
+    "size": 1120512,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/rag-triad-building-trust-in-rag-through-systematic-evaluation/cardImage.png": {
+    "sha256": "fa3dee0f06ad72a213c296a1db936665dbd23a67c1365ca7017da2dbb440aeef",
+    "size": 1983495,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/rag-triad-building-trust-in-rag-through-systematic-evaluation/rag-diagram.png": {
+    "sha256": "8a426f54545c5ebc9ff98b94605fa15a3860d1f15af38373297ce7f0f0dc62b9",
+    "size": 64426,
+    "width": 1209,
+    "height": 853
+  },
+  "/static/images/blogs/react-reasoning-and-acting-in-language-models/blogHeader.png": {
+    "sha256": "6643d1e7c52a8365d5e4814ae9a66d99de1df4257c3c262bef2eb1ee9d612608",
+    "size": 1566910,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/react-reasoning-and-acting-in-language-models/cardImage.png": {
+    "sha256": "9f3c8a314689e321049d92330f6af9b4dbde460fc45f85a81872a8757c8d774a",
+    "size": 3349878,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/react-reasoning-and-acting-in-language-models/react-act-reason.png": {
+    "sha256": "721a795d2cada4bc34de81ab50d1614fe700b90f4b2703507d4dcc6367dfb2dd",
+    "size": 38147,
+    "width": 595,
+    "height": 560
+  },
+  "/static/images/blogs/react-reasoning-and-acting-in-language-models/react-hotpot-qa-example.png": {
+    "sha256": "06d49502ff29b47448b12e28457dfb4401a68a828671ef5ae3fbc1c714e77975",
+    "size": 109112,
+    "width": 629,
+    "height": 776
+  },
+  "/static/images/blogs/the-unreasonable-effectiveness-of-html-for-agent-output/blogHeader.png": {
+    "sha256": "9a41887d496cfede60370359a0ed98255af35cd379d93494335217b4817470dc",
+    "size": 1820838,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/the-unreasonable-effectiveness-of-html-for-agent-output/cardImage.png": {
+    "sha256": "6e7eb309d57073949cf38d3ed726a3bd8930b7898ee1a2dfcdd1630f20997783",
+    "size": 3146756,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/unlocking-enterprise-pdfs-with-docling/architecture.png": {
+    "sha256": "e871e4e1f91a0f168d3c1239e3e900da6ab05efad95681a36866d2a697381c1e",
+    "size": 467135,
+    "width": 4152,
+    "height": 1902
+  },
+  "/static/images/blogs/unlocking-enterprise-pdfs-with-docling/blogHeader.png": {
+    "sha256": "d8ebaf8fbe2c0c36849a511d1da8645c0a36dc7e082701b1fce3f6b69019a258",
+    "size": 1344906,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/unlocking-enterprise-pdfs-with-docling/cardImage.png": {
+    "sha256": "cf5ac3602ec076005536fa5c0b80e75708290f4a4bf904bf4770dc5e121d1478",
+    "size": 2341164,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/unlocking-enterprise-pdfs-with-docling/docling-conversion-flow.png": {
+    "sha256": "f9588cc9a4d21d07624a69f4df57cd18238e4fb2beba5c6d42715043a919d324",
+    "size": 48923,
+    "width": 693,
+    "height": 486
+  },
+  "/static/images/blogs/unlocking-enterprise-pdfs-with-docling/docling-ecosystem-flow.png": {
+    "sha256": "0d9b5e8923fc2cab5e4bce16d0c7b34b6499c8121d73b0f20b4e0b3b856c5113",
+    "size": 20236,
+    "width": 784,
+    "height": 192
+  },
+  "/static/images/blogs/unlocking-enterprise-pdfs-with-docling/doctags.png": {
+    "sha256": "b09e9f944b0cb400ed26d401fc19f998c0ec4d74d1404cd828449b20ed9b6737",
+    "size": 1011224,
+    "width": 1432,
+    "height": 805
+  },
+  "/static/images/blogs/unlocking-enterprise-pdfs-with-docling/integrations.png": {
+    "sha256": "fe8b729d8be7052f4f7018dbc8f534d686bc97062aaba0246292ce53db12def7",
+    "size": 238404,
+    "width": 2016,
+    "height": 976
+  },
+  "/static/images/blogs/vllm-inference-engine-explained/blogHeader.png": {
+    "sha256": "7ead89ccc8e272fd740c3e7b5a633eea6e8583dd602b7ee8a3a0588f3c45474a",
+    "size": 1822603,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/vllm-inference-engine-explained/cardImage.png": {
+    "sha256": "704e110ce1ec8794b0433ceecb9febb2515d1e17109d0c6b89628ec1b23bb823",
+    "size": 3588222,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/vllm-inference-engine-explained/continuous-batching-scheduler.png": {
+    "sha256": "3cb62be37109eff05b4e49a313c1c6f6314964222fd95cb374f57b86571baf82",
+    "size": 1347828,
+    "width": 1774,
+    "height": 887
+  },
+  "/static/images/blogs/vllm-inference-engine-explained/kv-cache-function.png": {
+    "sha256": "922c9a9c32bcce9541fbfc17a73bacb500f6825c504e38959b5fa52f76c87f4a",
+    "size": 1289932,
+    "width": 1774,
+    "height": 887
+  },
+  "/static/images/blogs/vllm-inference-engine-explained/pagedattention-block-mapping.png": {
+    "sha256": "8f84b9271d211be4790b4073d27924e4e70bbac4fa6c98032ea8a2e3e40b64bf",
+    "size": 1922620,
+    "width": 1536,
+    "height": 1024
+  },
+  "/static/images/blogs/vllm-inference-engine-explained/prefill-decode-workload.png": {
+    "sha256": "6e7b7b01fc12e15e2d1ccd988fd6e6c64e75e4b6b195b81d499084f58ca1aaf0",
+    "size": 1686866,
+    "width": 1536,
+    "height": 1024
+  },
+  "/static/images/blogs/vllm-inference-engine-explained/prefix-cache-reuse.png": {
+    "sha256": "cd16c88bbd0543390d08b7863e82d8071a9ab685bafff0bf642eea1a91859177",
+    "size": 1598028,
+    "width": 1536,
+    "height": 1024
+  },
+  "/static/images/blogs/vllm-inference-engine-explained/prompt-to-next-token.png": {
+    "sha256": "e8afba97cbe269dcd8d06761c8a6418fe442f666b538554800619281c30c8cf6",
+    "size": 1391542,
+    "width": 1774,
+    "height": 887
+  },
+  "/static/images/blogs/vllm-inference-engine-explained/vllm-v1-architecture.png": {
+    "sha256": "b0c6741e3b23181b1ab2448ce7bdfe5e1bde2fcc6a7929be5643f2f4ca3f5642",
+    "size": 1566643,
+    "width": 1536,
+    "height": 1024
+  },
+  "/static/images/blogs/xllm-cluster-architecture-ai-inference/blogHeader.png": {
+    "sha256": "078a8c4d2b0bff64f69b63db790f65551e485a5263deb87f54181f69463b0753",
+    "size": 1369398,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/xllm-cluster-architecture-ai-inference/cardImage.png": {
+    "sha256": "e80e1e46ee20795911d43bdc700e343870a8455723c58c7242a8bb0fcc3ed2aa",
+    "size": 2535866,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/xllm-cluster-architecture-ai-inference/graph-virtual-memory.png": {
+    "sha256": "91e627ef674f95adebc26a5bd27f3ca89542ee0d840a3080f7ebe12d02627e2e",
+    "size": 1815851,
+    "width": 1536,
+    "height": 1024
+  },
+  "/static/images/blogs/xllm-cluster-architecture-ai-inference/prefill-decode-kv-cache.png": {
+    "sha256": "b66abdd84bba4ca1fe0cb1086585ba8209583f04d9d88ee76829e118110d4dc2",
+    "size": 1689441,
+    "width": 1536,
+    "height": 1024
+  },
+  "/static/images/blogs/xllm-cluster-architecture-ai-inference/xllm-service-engine-plate.png": {
+    "sha256": "dc1093ff7f2440498c140a5f5defdf366adaaa66388c2d5eb29baf38a399c390",
+    "size": 1449682,
+    "width": 1536,
+    "height": 1024
+  },
+  "/static/images/projects/auto-diagram/demo.mp4": {
+    "sha256": "964f0db9d68b2a6e21565a8c7fdd6c3d9a52a60d486d2cf1ac185badcb9a3def",
+    "size": 2041052
+  },
+  "/static/images/projects/auto-diagram/flowchart-auto-diagram.png": {
+    "sha256": "4e52fea26117431c63725713f34ee1db88869eebc796ed3b3c3ee92384e352c7",
+    "size": 109301,
+    "width": 2042,
+    "height": 1410
+  },
+  "/static/images/projects/auto-diagram/homescreen-with-suggestion.png": {
+    "sha256": "d5e08decc4114a3fe3ad95cd21ed533a1baa98f9e2c03a51bbfe4308bc143050",
+    "size": 391422,
+    "width": 3024,
+    "height": 1964
+  },
+  "/static/images/projects/auto-diagram/homescreen.png": {
+    "sha256": "ceb3cf9cc6d8490b9326e420c3a48ba8affe8ea3330d3793cb6c3060fdeaff8f",
+    "size": 334323,
+    "width": 3024,
+    "height": 1964
+  },
+  "/static/images/projects/auto-diagram/session.png": {
+    "sha256": "e0953f4fb8d28548b05cb22f2fcb877f0131645c6282af8337a42a94cf621373",
+    "size": 300128,
+    "width": 3024,
+    "height": 1964
+  },
+  "/static/images/projects/davincis-notebook/app.png": {
+    "sha256": "5420fec7bd3346eba6157e61e4bf697597a1acb4c54b678402102bdef457d06f",
+    "size": 4131990,
+    "width": 3024,
+    "height": 1964
+  },
+  "/static/images/projects/davincis-notebook/demo.mp4": {
+    "sha256": "6252dc0004666028fd8816f42d50e722dfc7f967349f245519a5ecef5eef2a2b",
+    "size": 1860194
+  },
+  "/static/images/projects/davincis-notebook/ferrari-f1.png": {
+    "sha256": "61628edd26a4273a17b53f8e82f6ec8c4d34f81d73abe2777854f34250fd2cb5",
+    "size": 970477,
+    "width": 1376,
+    "height": 768
+  },
+  "/static/images/projects/davincis-notebook/iphone.png": {
+    "sha256": "ffacfab26561da71f3f4fa2c34932e61df5e1ed8ce48b0f8d5385c6c2e9f3656",
+    "size": 873847,
+    "width": 1264,
+    "height": 848
+  },
+  "/static/images/projects/davincis-notebook/taipei-101.png": {
+    "sha256": "bdcb70194a852b2d99810ab8ff15bc9572f455943838a51849b92296ee0862db",
+    "size": 1009749,
+    "width": 1408,
+    "height": 768
+  },
+  "/static/images/projects/deep-agent-studio/deep-agent.png": {
+    "sha256": "22bf2f5d523755940965fbb82f4e3488a28e70d07dfb8c72d9e590f00c8b5c4d",
+    "size": 51830,
+    "width": 1056,
+    "height": 460
+  },
+  "/static/images/projects/deep-agent-studio/demo.mp4": {
+    "sha256": "c6d2e9a8bc0860de78aae8de8edfc414d47cd3bb41dc15f5e65c69ce7ad195c5",
+    "size": 2169009
+  },
+  "/static/images/projects/deep-agent-studio/file-preview.png": {
+    "sha256": "1227b5422c4e39c8564ea0ee9ca026176ed2e5d809ef446a77eba478419447b0",
+    "size": 861062,
+    "width": 3024,
+    "height": 1964
+  },
+  "/static/images/projects/deep-agent-studio/file-system.png": {
+    "sha256": "3367cae304acff57facc09138e36400f1cc36e2e1fb5d08f19c0744deeda7ddd",
+    "size": 697720,
+    "width": 3024,
+    "height": 1964
+  },
+  "/static/images/projects/deep-agent-studio/main-interface.png": {
+    "sha256": "65eaf748bfe4d19dbc7ebfcc89674169e3ce49d5d4a52db0ee0a9fcf82ef5600",
+    "size": 275728,
+    "width": 3024,
+    "height": 1964
+  },
+  "/static/images/projects/deep-agent-studio/todo-list.png": {
+    "sha256": "7a7090b13d16a1e55ccc413c7a2456fea15a7dd3d7d9c5a24aa4d0503c344714",
+    "size": 487441,
+    "width": 3024,
+    "height": 1964
+  },
+  "/static/images/projects/langgraph-react-agent-studio/app-1.png": {
+    "sha256": "8838db2de540f9939d5fb0ba7b8496d2fc922f8b052f0f58ccdc442efb8a03d0",
+    "size": 72562,
+    "width": 1914,
+    "height": 951
+  },
+  "/static/images/projects/langgraph-react-agent-studio/app-2.png": {
+    "sha256": "d9d2d19535457d0a8881d974247e56afbff43ad020f510cad657162420900354",
+    "size": 118170,
+    "width": 1922,
+    "height": 949
+  },
+  "/static/images/projects/langgraph-react-agent-studio/app-3.png": {
+    "sha256": "3048e6e06c2b733a4f660c0f6bc6afcc369f86c6f1cdc5667171cfbad3af2415",
+    "size": 206033,
+    "width": 1911,
+    "height": 954
+  },
+  "/static/images/projects/langgraph-react-agent-studio/app-4.png": {
+    "sha256": "9b634e67ad11bb0572e2da0eb0f66255304abe302649098a7ba97025fd7394ce",
+    "size": 178413,
+    "width": 1788,
+    "height": 1244
+  },
+  "/static/images/projects/langgraph-react-agent-studio/architecture.png": {
+    "sha256": "f5f638d69fda276c015c2144e0b2e6123ee14acd643e474f36a2d0765aad9028",
+    "size": 278743,
+    "width": 2613,
+    "height": 1612
+  },
+  "/static/images/projects/langgraph-react-agent-studio/demo.mp4": {
+    "sha256": "1ac13561c8902999108fa97ffb5ad66b5bbd8dfe36b359b6db8cd65149054857",
+    "size": 873306
+  },
+  "/static/images/projects/langgraph-supervisor-cookbook/01_customer_support_swarm.png": {
+    "sha256": "9c4ba9f50f8694eb725507664c2c860e8024c133aa316b65f7d81143143f6717",
+    "size": 33344,
+    "width": 1106,
+    "height": 249
+  },
+  "/static/images/projects/langgraph-supervisor-cookbook/01_math_and_research.png": {
+    "sha256": "2a25f5c5a240a9ea8d2825a022c243f20b3d50906e417ee48f87e6104a1917df",
+    "size": 14680,
+    "width": 466,
+    "height": 249
+  },
+  "/static/images/projects/langgraph-supervisor-cookbook/02_customer_support_system.png": {
+    "sha256": "b276a8d86dcd2ad04c969b5438ce4a0901a6757c09c80b1533578f5c811419cc",
+    "size": 45963,
+    "width": 1463,
+    "height": 249
+  },
+  "/static/images/projects/langgraph-supervisor-cookbook/header-image.png": {
+    "sha256": "d561047ac3ce754372509cbf4ea4680227c206704012654243a5c6d6f8590412",
+    "size": 1368158,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/projects/open-deep-research-ui/app-research-complete.png": {
+    "sha256": "0da9a902355b93e3bd8010291bac0a503713a30c728bd304499bb460ff98d43d",
+    "size": 973019,
+    "width": 3024,
+    "height": 1964
+  },
+  "/static/images/projects/open-deep-research-ui/app-research-interactive.png": {
+    "sha256": "6738ff6de9ac9f8f1649a2406e94eb089103c8bf08d29846f823b9f38bddfefb",
+    "size": 897215,
+    "width": 3024,
+    "height": 1964
+  },
+  "/static/images/projects/open-deep-research-ui/app-settings.png": {
+    "sha256": "33789122ca93b8b86324d97a132eca946ca379de4b94272e7e01aa26bc61565e",
+    "size": 1897267,
+    "width": 3024,
+    "height": 1964
+  },
+  "/static/images/projects/open-deep-research-ui/demo.mp4": {
+    "sha256": "479ade270b39a7538c412316b3eead51ae4c9041d84f4bbb93160ef8e3792ca9",
+    "size": 2810275
+  },
+  "/static/images/projects/open-deep-research-ui/main-interface.png": {
+    "sha256": "76ab50c6e6ea325778fdf865c38244959a34907a969dbc2a67289d86f5537f10",
+    "size": 220446,
+    "width": 3024,
+    "height": 1964
+  },
+  "/static/images/projects/textura/app-1.png": {
+    "sha256": "63f8451bc99a65550f5e81df2f7ba8cbf4a0234d4e99f6af8c013de55bb518f0",
+    "size": 981711,
+    "width": 3024,
+    "height": 1964
+  },
+  "/static/images/projects/textura/app-2.png": {
+    "sha256": "d2dd8d4a4a642af6c2171b2639e2d39b929151cace22cfd0a5fce7db6df078a4",
+    "size": 1680093,
+    "width": 3024,
+    "height": 1964
+  },
+  "/static/images/projects/textura/demo.mp4": {
+    "sha256": "f3c38d82ad94e8acae4b30037320c27cf341528b45ec24512e776251b62da7f0",
+    "size": 2364090
+  }
+}

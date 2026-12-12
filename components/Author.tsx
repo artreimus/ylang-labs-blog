@@ -8,7 +8,7 @@ interface AuthorProps {
   className?: string
 }
 
-export default function Author({ author, className }: AuthorProps) {
+export default function Author({ author, className = '' }: AuthorProps) {
   return (
     <li className={`flex items-center space-x-2 ${className}`}>
       {author.avatar && (
@@ -16,7 +16,7 @@ export default function Author({ author, className }: AuthorProps) {
           src={author.avatar}
           width={38}
           height={38}
-          alt="avatar"
+          alt=""
           className="h-10 w-10 rounded-full"
         />
       )}
@@ -28,7 +28,7 @@ export default function Author({ author, className }: AuthorProps) {
           {author.twitter && (
             <Link
               href={author.twitter}
-              className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
+              className="text-primary-800 hover:text-primary-900 dark:text-primary-400 dark:hover:text-primary-300"
             >
               {author.twitter.replace('https://twitter.com/', '@').replace('https://x.com/', '@')}
             </Link>

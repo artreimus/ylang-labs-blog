@@ -93,7 +93,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         suppressHydrationWarning={true}
       >
         <ThemeProviders>
-          <Analytics analyticsConfig={siteMetadata.analytics as AnalyticsConfig} />
+          {process.env.NEXT_GOOGLE_ANALYTICS_ID?.trim() && (
+            <Analytics analyticsConfig={siteMetadata.analytics as AnalyticsConfig} />
+          )}
           <SectionContainer>
             <KBarSearchProvider kbarConfig={kbarConfig}>
               <a

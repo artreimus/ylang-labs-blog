@@ -1,6 +1,7 @@
 import 'css/prism.css'
 import 'katex/dist/katex.css'
 
+import { assetUrl } from '@/data/media'
 import { components } from '@/components/MDXComponents'
 import { MDXLayoutRenderer } from 'pliny/mdx-components'
 import { sortPosts, coreContent, allCoreContent } from 'pliny/utils/contentlayer'
@@ -22,35 +23,31 @@ const layouts = {
 
 const publishedBlogs = allBlogs.filter((post) => !post.draft)
 
+function imageListFor(post: Blog): string[] {
+  if (typeof post.images === 'string') return [post.images]
+  return post.images?.length ? post.images : [siteMetadata.socialBanner]
+}
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string[] }>
 }): Promise<Metadata | undefined> {
   const resolvedParams = await params
-  const slug = decodeURI(resolvedParams.slug.join('/'))
+  const slug = resolvedParams.slug.join('/')
   const post = publishedBlogs.find((p) => p.slug === slug)
-  const authorList = post?.authors || ['default']
+  if (!post) return notFound()
+  const authorList = post.authors || ['default']
   const authorDetails = authorList.map((author) => {
     const authorResults = allAuthors.find((p) => p.slug === author)
     return coreContent(authorResults as Authors)
   })
-  if (!post) {
-    return
-  }
 
   const publishedAt = new Date(post.date).toISOString()
   const modifiedAt = new Date(post.lastmod || post.date).toISOString()
   const authors = authorDetails.map((author) => author.name)
-  let imageList = [siteMetadata.socialBanner]
-  if (post.images) {
-    imageList = typeof post.images === 'string' ? [post.images] : post.images
-  }
-  const ogImages = imageList.map((img) => {
-    return {
-      url: img.includes('http') ? img : siteMetadata.siteUrl + img,
-    }
-  })
+  const imageList = imageListFor(post)
+  const ogImages = imageList.map((img) => new URL(assetUrl(img), siteMetadata.siteUrl).href)
 
   const postUrl = `${siteMetadata.siteUrl}/${post.path}`
 
@@ -58,7 +55,7 @@ export async function generateMetadata({
     title: post.title,
     description: post.summary,
     alternates: {
-      canonical: postUrl,
+      canonical: post.canonicalUrl || postUrl,
     },
     openGraph: {
       title: post.title,
@@ -76,7 +73,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title: post.title,
       description: post.summary,
-      images: imageList,
+      images: ogImages,
     },
   }
 }
@@ -87,8 +84,7 @@ export const generateStaticParams = async () => {
 
 export default async function Page({ params }: { params: Promise<{ slug: string[] }> }) {
   const resolvedParams = await params
-  const slug = decodeURI(resolvedParams.slug.join('/'))
-  // Filter out drafts in production
+  const slug = resolvedParams.slug.join('/')
   const sortedCoreContents = allCoreContent(sortPosts(publishedBlogs))
   const postIndex = sortedCoreContents.findIndex((p) => p.slug === slug)
   if (postIndex === -1) {
@@ -98,14 +94,16 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
   const prev = sortedCoreContents[postIndex + 1]
   const next = sortedCoreContents[postIndex - 1]
   const post = publishedBlogs.find((p) => p.slug === slug) as Blog
-  const authorList = post?.authors || ['default']
+  if (!post) return notFound()
+  const authorList = post.authors || ['default']
   const authorDetails = authorList.map((author) => {
     const authorResults = allAuthors.find((p) => p.slug === author)
     return coreContent(authorResults as Authors)
   })
-  const mainContent = coreContent(post)
+  const mainContent = { ...coreContent(post), images: imageListFor(post).map(assetUrl) }
   const jsonLd = {
     ...post.structuredData,
+    image: assetUrl(post.structuredData.image),
     author: authorDetails.map((author) => ({
       '@type': 'Person',
       name: author.name,
@@ -118,7 +116,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <Layout content={mainContent} authorDetails={authorDetails} next={next} prev={prev}>
         <MDXLayoutRenderer code={post.body.code} components={components} toc={post.toc} />

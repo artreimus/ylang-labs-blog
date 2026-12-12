@@ -1,4 +1,5 @@
 import React from 'react'
+import { assetUrl } from '@/data/media'
 import { DiagramImage, DiagramSubtitle } from './DiagramComponents'
 
 interface DiagramDisplayProps {
@@ -20,7 +21,13 @@ const DiagramDisplay: React.FC<DiagramDisplayProps> = ({
 }) => {
   return (
     <figure>
-      <DiagramImage src={src} alt={alt} width={width} height={height} className={className} />
+      <DiagramImage
+        src={assetUrl(src)}
+        alt={alt}
+        width={width}
+        height={height}
+        className={className}
+      />
       <DiagramSubtitle>{caption}</DiagramSubtitle>
     </figure>
   )

@@ -2,6 +2,7 @@ import { writeFileSync, mkdirSync, readFileSync } from 'fs'
 import path from 'path'
 import { slug } from 'github-slugger'
 import { escape } from 'pliny/utils/htmlEscaper.js'
+import buildFlags from '../data/build-flags.js'
 import siteMetadata from '../data/siteMetadata.js'
 import { sortPosts } from 'pliny/utils/contentlayer.js'
 import { allBlogs } from '../.contentlayer/generated/index.mjs'
@@ -11,7 +12,7 @@ const tagData = JSON.parse(
   readFileSync(new URL('../app/blog-tag-data.json', import.meta.url), 'utf-8')
 )
 
-const outputFolder = process.env.EXPORT ? 'out' : 'public'
+const outputFolder = buildFlags.staticExport ? 'out' : 'public'
 
 const getPostUrl = (config, post) => `${config.siteUrl}/${post.path || `blogs/${post.slug}`}`
 
@@ -22,10 +23,10 @@ const generateRssItem = (config, post) => {
     <guid>${postUrl}</guid>
     <title>${escape(post.title)}</title>
     <link>${postUrl}</link>
-    ${post.summary && `<description>${escape(post.summary)}</description>`}
+    ${post.summary ? `<description>${escape(post.summary)}</description>` : ''}
     <pubDate>${new Date(post.date).toUTCString()}</pubDate>
     <author>${config.email} (${config.author})</author>
-    ${post.tags && post.tags.map((t) => `<category>${t}</category>`).join('')}
+    ${post.tags && post.tags.map((t) => `<category>${escape(t)}</category>`).join('')}
   </item>
 `
 }
@@ -46,26 +47,19 @@ const generateRss = (config, posts, page = 'feed.xml') => `
   </rss>
 `
 
-async function generateRSS(config, allBlogs, page = 'feed.xml') {
-  const publishPosts = allBlogs.filter((post) => post.draft !== true)
-  // RSS for blog post
-  if (publishPosts.length > 0) {
-    const rss = generateRss(config, sortPosts(publishPosts))
-    writeFileSync(`./${outputFolder}/${page}`, rss)
-  }
+function generateRSS(config, allBlogs, page = 'feed.xml') {
+  const publishPosts = sortPosts(allBlogs.filter((post) => post.draft !== true))
+  if (!publishPosts.length) return
+  writeFileSync(`./${outputFolder}/${page}`, generateRss(config, publishPosts, page))
 
-  if (publishPosts.length > 0) {
-    for (const tag of Object.keys(tagData)) {
-      const filteredPosts = publishPosts.filter((post) =>
-        post.tags.map((t) => slug(t)).includes(tag)
-      )
-      if (filteredPosts.length === 0) continue
+  for (const tag of Object.keys(tagData)) {
+    const filteredPosts = publishPosts.filter((post) => post.tags.map((t) => slug(t)).includes(tag))
+    if (filteredPosts.length === 0) continue
 
-      const rss = generateRss(config, filteredPosts, `tags/${tag}/${page}`)
-      const rssPath = path.join(outputFolder, 'tags', tag)
-      mkdirSync(rssPath, { recursive: true })
-      writeFileSync(path.join(rssPath, page), rss)
-    }
+    const rss = generateRss(config, filteredPosts, `tags/${tag}/${page}`)
+    const rssPath = path.join(outputFolder, 'tags', tag)
+    mkdirSync(rssPath, { recursive: true })
+    writeFileSync(path.join(rssPath, page), rss)
   }
 }
 

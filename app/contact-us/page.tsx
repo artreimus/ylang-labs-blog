@@ -40,6 +40,7 @@ const GRID_CONFIG = {
 
 export default function ContactPage() {
   const { toast } = useToast()
+  const accessKey = env.NEXT_PUBLIC_WEB3_FORMS_ACCESS_KEY
 
   const form = useForm<FormSchemaType>({
     resolver: zodResolver(ContactUsFormSchema),
@@ -54,11 +55,12 @@ export default function ContactPage() {
   })
 
   const onSubmit = async (values: FormSchemaType) => {
+    if (!accessKey) return
     try {
       const formData = {
         ...values,
         name: `${values.firstName} ${values.lastName}`,
-        access_key: env.NEXT_PUBLIC_WEB3_FORMS_ACCESS_KEY,
+        access_key: accessKey,
       }
 
       const json = JSON.stringify(formData)
@@ -127,7 +129,12 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <p className="text-sm font-medium text-white/70">Email us</p>
-                    <p className="text-lg font-semibold">{siteMetadata.email}</p>
+                    <a
+                      className="break-all text-lg font-semibold underline"
+                      href={`mailto:${siteMetadata.email}`}
+                    >
+                      {siteMetadata.email}
+                    </a>
                   </div>
                 </div>
               </div>
@@ -170,7 +177,11 @@ export default function ContactPage() {
               <h3 className="text-3xl font-bold text-gray-900 dark:text-white">
                 Send us a message
               </h3>
-              <p className="mt-2 text-gray-600 dark:text-gray-400">We'll respond within 24 hours</p>
+              <p className="mt-2 text-gray-600 dark:text-gray-400">
+                {accessKey
+                  ? "We'll respond within 24 hours"
+                  : 'The form is unavailable. Please use the email link instead.'}
+              </p>
             </div>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
@@ -335,7 +346,7 @@ export default function ContactPage() {
                     type="submit"
                     size="lg"
                     className="h-11 w-full rounded-lg bg-primary-500 font-medium text-gray-950 shadow-lg transition-[background-color,box-shadow] duration-200 hover:bg-primary-600 focus:ring-2 focus:ring-primary-700 focus:ring-offset-2"
-                    disabled={form.formState.isSubmitting}
+                    disabled={!accessKey || form.formState.isSubmitting}
                     aria-busy={form.formState.isSubmitting}
                   >
                     {form.formState.isSubmitting ? (

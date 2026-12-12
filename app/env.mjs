@@ -3,7 +3,7 @@ import { z } from 'zod'
 
 export const env = createEnv({
   client: {
-    NEXT_PUBLIC_WEB3_FORMS_ACCESS_KEY: z.string(),
+    NEXT_PUBLIC_WEB3_FORMS_ACCESS_KEY: z.string().trim().optional(),
   },
   server: {},
   runtimeEnv: {

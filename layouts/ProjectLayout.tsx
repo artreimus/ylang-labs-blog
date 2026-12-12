@@ -5,6 +5,7 @@ import Link from '@/components/Link'
 import PageTitle from '@/components/PageTitle'
 import SectionContainer from '@/components/SectionContainer'
 import Image from '@/components/Image'
+import { getImageProps } from 'next/image'
 import siteMetadata from '@/data/siteMetadata'
 import ScrollTopAndComment from '@/components/ScrollTopAndComment'
 import Tags from '@/components/Tags'
@@ -33,7 +34,7 @@ export default function ProjectLayout({
   prev,
   children,
 }: LayoutProps) {
-  const { path, date, title, tags, description, image, github, demo } = content
+  const { path, date, title, tags, description, image, video, github, demo } = content
   const basePath = path.split('/')[0]
 
   return (
@@ -70,7 +71,7 @@ export default function ProjectLayout({
                   {github && (
                     <Link
                       href={github}
-                      className="inline-flex items-center gap-2 text-sm text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
+                      className="inline-flex items-center gap-2 text-sm text-primary-800 hover:text-primary-900 dark:text-primary-400 dark:hover:text-primary-300"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -81,7 +82,7 @@ export default function ProjectLayout({
                   {demo && (
                     <Link
                       href={demo}
-                      className="inline-flex items-center gap-2 text-sm text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
+                      className="inline-flex items-center gap-2 text-sm text-primary-800 hover:text-primary-900 dark:text-primary-400 dark:hover:text-primary-300"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -122,7 +123,7 @@ export default function ProjectLayout({
                     {github && (
                       <Link
                         href={github}
-                        className="grid grid-cols-[20px_1fr] items-center gap-2 text-sm text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
+                        className="grid grid-cols-[20px_1fr] items-center gap-2 text-sm text-primary-800 hover:text-primary-900 dark:text-primary-400 dark:hover:text-primary-300"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
@@ -133,7 +134,7 @@ export default function ProjectLayout({
                     {demo && (
                       <Link
                         href={demo}
-                        className="grid grid-cols-[20px_1fr] items-center gap-2 text-sm text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
+                        className="grid grid-cols-[20px_1fr] items-center gap-2 text-sm text-primary-800 hover:text-primary-900 dark:text-primary-400 dark:hover:text-primary-300"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
@@ -147,16 +148,34 @@ export default function ProjectLayout({
             </dl>
             <div className="divide-y divide-gray-200 dark:divide-gray-700 xl:col-span-3 xl:row-span-2 xl:pb-0">
               <div className="prose max-w-none pb-8 dark:prose-invert">
-                {image && (
-                  <div className="mb-8">
-                    <Image
-                      src={image}
-                      alt={title}
-                      className="rounded-lg"
-                      width={1200}
-                      height={630}
-                    />
-                  </div>
+                {video ? (
+                  <video
+                    className="mb-8 aspect-video w-full rounded-lg bg-gray-950"
+                    aria-label={`${title} demo`}
+                    controls
+                    muted
+                    playsInline
+                    loop
+                    preload="none"
+                    poster={
+                      image
+                        ? getImageProps({ src: image, width: 576, height: 324, alt: '' }).props.src
+                        : undefined
+                    }
+                    src={video.startsWith('/') ? (process.env.BASE_PATH || '') + video : video}
+                  />
+                ) : (
+                  image && (
+                    <div className="mb-8">
+                      <Image
+                        src={image}
+                        alt={title}
+                        className="rounded-lg"
+                        width={1200}
+                        height={630}
+                      />
+                    </div>
+                  )
                 )}
                 {children}
               </div>
@@ -171,7 +190,7 @@ export default function ProjectLayout({
                         <h2 className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
                           Previous Project
                         </h2>
-                        <div className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400">
+                        <div className="text-primary-800 hover:text-primary-900 dark:text-primary-400 dark:hover:text-primary-300">
                           <Link href={`/${prev.path}`}>{prev.title}</Link>
                         </div>
                       </div>
@@ -181,7 +200,7 @@ export default function ProjectLayout({
                         <h2 className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
                           Next Project
                         </h2>
-                        <div className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400">
+                        <div className="text-primary-800 hover:text-primary-900 dark:text-primary-400 dark:hover:text-primary-300">
                           <Link href={`/${next.path}`}>{next.title}</Link>
                         </div>
                       </div>
@@ -192,7 +211,7 @@ export default function ProjectLayout({
               <div className="pt-4 xl:pt-8">
                 <Link
                   href={`/${basePath}`}
-                  className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
+                  className="text-primary-800 hover:text-primary-900 dark:text-primary-400 dark:hover:text-primary-300"
                   aria-label="Back to projects"
                 >
                   &larr; Back to projects
