@@ -1,4 +1,4 @@
-# Has Your Agent Outgrown Its Instructions?
+# Should You Unhobble Your Agent?
 
 Reviewed 2026-12-12.
 
