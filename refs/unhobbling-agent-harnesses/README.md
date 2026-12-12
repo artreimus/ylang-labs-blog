@@ -1,4 +1,4 @@
-# Should You Unhobble Your Agent?
+# Unhobble Your Agent
 
 Reviewed 2026-12-12.
 
