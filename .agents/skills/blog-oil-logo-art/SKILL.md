@@ -20,7 +20,7 @@ For a normal blog cover request, create:
 - `public/static/images/blogs/<slug>/cardImage.png`: exactly `1080x1920` portrait crop.
 - `public/static/images/blogs/<slug>/blogHeader.png`: exactly `1260x700` wide crop.
 
-Keep the official logo as `tech-logo.png` only when the asset is appropriate for repository distribution and the source log records its provenance. Otherwise keep it in an ignored temporary staging directory and commit only the composites.
+Keep the official logo in a local working directory outside `public/` and record its provenance. Back up the branded master separately. For an authorized publication, follow [blog-media-storage](../blog-media-storage/SKILL.md) to sync reviewed delivery crops and include the updated manifest with the MDX. Keep source masters and raster files out of Git.
 
 ## First steps
 
@@ -33,11 +33,11 @@ Keep the official logo as `tech-logo.png` only when the asset is appropriate for
    - `.agents/skills/blog-logo-watermark/SKILL.md`
    - the built-in `imagegen` skill for raster generation and save-path handling
 
-If replacing an existing package, inspect the old source and crops first. Keep the old versions recoverable through Git or an explicitly untracked local backup; do not overwrite unrelated assets.
+If replacing an existing package, inspect the old source and crops first. Back up old versions outside the public tree and preserve unrelated assets.
 
 ## Source painting and branded master
 
-Generate an unbranded square painting as a temporary intermediate with the built-in image-generation tool through the oil-painting workflow. Then composite the official technology logo onto that square image and save the result as the committed `source-artwork.png` (or the established `source-image.png`). This branded square is the reusable source image for every downstream crop; there is no separate `postImage.png` output.
+Generate an unbranded square painting as a temporary intermediate with the built-in image-generation tool through the oil-painting workflow. Then composite the official technology logo onto that square image and save the result as the local `source-artwork.png` (or the established `source-image.png`). This branded square is the reusable source image for every downstream crop. Skip the separate `postImage.png` output.
 
 The prompt should specify:
 
@@ -112,7 +112,7 @@ Then derive `cardImage.png` and `blogHeader.png` from the branded source. Becaus
 
 ## Provenance and frontmatter
 
-Whenever an official logo is used, create and commit `refs/<slug>/README.md` as the source log, even if the slug did not already have a reference packet. Include the logo's exact source URL, repository/organization or publisher, access/review date, whether the asset is committed or temporary, and a short note about the generated artwork. This makes the provenance of the embedded mark auditable. Do not store private prompt transcripts or temporary generated-image paths in the public source log.
+Whenever an official logo is used, record the provenance in `refs/<slug>/README.md` as the source log, even if the slug did not already have a reference packet. Include the logo's exact source URL, repository/organization or publisher, access/review date, how the logo was used, and a short note about the generated artwork. This makes the provenance of the embedded mark auditable. Do not store private prompt transcripts or temporary generated-image paths in the public source log.
 
 The blog frontmatter should continue to reference:
 
@@ -134,10 +134,10 @@ Before finalizing:
 - The logo is legible at the final card/header display sizes.
 - The Ylang watermark has contrast and does not cover important content on the branded source and its crops.
 - The source artwork contains no accidental text, signatures, or watermarks.
-- All referenced image files exist under `public/static/images/blogs/<slug>/`.
+- Referenced crops resolve from local files or the media manifest.
 - The MDX frontmatter points to the final files.
 - `refs/<slug>/README.md` records provenance for every official logo used.
 - `git diff --check` passes.
-- Only task-owned assets, source-log entries, and frontmatter/components explicitly needed by the request are staged.
+- When a commit is requested, stage only the reviewed manifest changes, publication-safe source log, and required MDX and components.
 
 Visually inspect the branded source, card, and header with `view_image`. If any crop or logo placement feels accidental, adjust the source composition or crop and inspect again before committing.

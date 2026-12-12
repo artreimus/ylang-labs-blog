@@ -55,7 +55,9 @@ video: '${path}/demo.mp4'
   writeFileSync(cover, png)
   assert.throws(() => inventory(root), /Missing local file/)
   writeFileSync(join(root, 'public' + path, 'demo.mp4'), 'video')
-  const saved = new Map()
+  const saved = new Map([
+    ['ylang/seed', { pathname: 'ylang/seed', url: storage.origin + '/ylang/seed' }],
+  ])
   let fail = true
   const store = {
     list: async ({ cursor }) =>
@@ -133,11 +135,38 @@ video: '${path}/demo.mp4'
     files.map((file) => file.path),
     [path + '/demo.mp4']
   )
-  await assert.rejects(
-    publish(files, {
-      list: async () => ({ blobs: [{ url: 'https://example.com/unrelated' }] }),
-      put: async () => assert.fail('unexpected public upload'),
-    }),
-    /Unexpected Blob store/
-  )
+  let writes = 0
+  for (const blobs of [[], [{ url: 'https://example.com/unrelated' }]]) {
+    await assert.rejects(
+      publish(files, {
+        list: async () => ({ blobs }),
+        put: async () => {
+          writes++
+        },
+      }),
+      /Unexpected Blob store/
+    )
+  }
+  assert.equal(writes, 0)
+})
+
+test('inventory reads rendered static MDX references and ignores comments and examples', () => {
+  const folder = '/static/images/blogs/example'
+  const source = [
+    '{/* <Image src="' + folder + '/private.png" /> */}',
+    '`<Image src="' + folder + '/inline.png" />`',
+    '~~~mdx\n<Image src="' + folder + '/code.png" />\n~~~',
+    '<Image src = "' + folder + '/poster.png" />',
+    'Inline <Image src={"' + folder + '/inline-real.png"} />',
+    '[Download](' + folder + '/demo.mp4)',
+    '![Figure][plot]',
+    '[plot]: ' + folder + '/plot.png',
+    '[unused]: ' + folder + '/private.png',
+  ].join('\n\n')
+  assert.deepEqual(references(source), [
+    folder + '/poster.png',
+    folder + '/inline-real.png',
+    folder + '/demo.mp4',
+    folder + '/plot.png',
+  ])
 })

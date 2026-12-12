@@ -9,7 +9,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-No Vercel login or environment file is needed to view published media. The server resolves paths through [the manifest](../data/media-manifest.json). Images go through Next Image and video streams from the public `ylang-blog-public` store. Old site paths redirect to the matching Blob URL. Keep `UNOPTIMIZED` unset or false for responsive images.
+No Vercel login or environment file is needed to view published media. The server resolves paths through [the manifest](../data/media-manifest.json). Images go through Next Image and video streams from the public `ylang-blog-public` store. Old site paths redirect to the matching Blob URL. The six retired demo GIF URLs resolve to their still posters so existing image embeds keep working. Keep `UNOPTIMIZED` unset or false for responsive images.
 
 For a local production check, run `pnpm build` then `pnpm serve`. Run `pnpm typecheck` after the build generates Contentlayer types. Optional integrations are listed in `.env.example`. The contact form falls back to email without a Web3Forms key.
 
@@ -28,7 +28,7 @@ Pull skips existing files, checks size and SHA-256 before writing, and never nee
 
 ## Publish one article or project
 
-1. Keep the existing absolute site paths in MDX. For example, use `/static/images/projects/textura/demo.mp4`. Reference a blog's `images` and `cardImage`, or a project's still `image`, optional `video` and optional `cardImage`. The inventory also reads literal quoted `src` and `href` attributes and Markdown images.
+1. Keep the existing absolute site paths in MDX. For example, use `/static/images/projects/textura/demo.mp4`. Reference a blog's `images` and `cardImage`, or a project's still `image`, optional `video` and optional `cardImage`. The inventory parses Markdown images, links and static `src` and `href` strings in MDX. It skips comments and code examples. Use literal paths because sync never runs JavaScript expressions.
 2. Save final files under the matching local folder. Use letters, digits, underscores and hyphens in names. Nested folders work. Supported formats are PNG, JPEG, WebP, AVIF, MP4 and WebM. Use an H.264 MP4 with fast start for a demo. Keep SVGs, site branding and avatars in Git.
 3. Review the rendered page and the paths from `pnpm assets:check --slug <slug>`. Only sync when the files are approved for public access. The command skips drafts, source masters named `source-*`, unwatermarked variants and `postImage.*`. Untracked MDX with `draft: false` is eligible. Files placed in `public/` are locally accessible regardless of draft status.
 4. Run the following with the actual slug. The publishing skill handles this step when publishing is authorized.
@@ -56,7 +56,7 @@ Sync needs the linked project's development Blob credentials in ignored `.env.lo
 
 ## Recovery
 
-Each object has an immutable key of the form `ylang/<sha256>/<filename>`. Sync checks for existing objects, uploads only missing versions, then atomically updates the manifest with hashes, sizes and image dimensions. A failed sync can be retried. Revert the manifest and matching MDX to roll back. Keep old objects for deployed revisions and external links. Monitor storage and transfer in the Vercel dashboard.
+Each object has an immutable key of the form `ylang/<sha256>/<filename>`. Sync checks for existing objects, uploads only missing versions, then atomically updates the manifest with hashes, sizes and image dimensions. Sync stops before uploading if the existing `ylang/` objects are missing or belong to a different store. Check the linked project and development credentials before retrying. Revert the manifest and matching MDX to roll back. Keep old objects for deployed revisions and external links. Monitor storage and transfer in the Vercel dashboard.
 
 The initial migration preserved local originals, obsolete GIFs and working artwork in `.cache/ylang-originals/static/images/` on the migration machine. That folder is ignored and local only. Git history still contains previously committed files. Public Blob stores delivery files only. Keep private material outside public folders and back up new masters separately.
 

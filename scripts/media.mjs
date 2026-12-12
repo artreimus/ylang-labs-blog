@@ -11,19 +11,41 @@ import {
 import { dirname, resolve } from 'node:path'
 import matter from 'gray-matter'
 import imageSize from 'image-size'
+import { remark } from 'remark'
+import remarkGfm from 'remark-gfm'
+import remarkMath from 'remark-math'
+import remarkMdx from 'remark-mdx'
+import { visit } from 'unist-util-visit'
 import storage from '../data/media.js'
 
 const { blobKey, managed, origin } = storage
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex')
 
+const parser = remark().use(remarkMdx).use(remarkGfm).use(remarkMath)
+
 export function references(source) {
   const { data, content } = matter(source)
   if (data.draft === true) return []
   const paths = [data.cardImage, data.image, data.video, data.images].flat()
-  const body = content.replace(/^```[^]*?^```/gm, '')
-  for (const match of body.matchAll(/(?:\b(?:src|href)=["']|!\[[^\]]*\]\()([^"')\s]+)/g)) {
-    paths.push(match[1])
-  }
+  const tree = parser.parse(content)
+  const definitions = new Map()
+  visit(tree, 'definition', ({ identifier, url }) => {
+    if (!definitions.has(identifier)) definitions.set(identifier, url)
+  })
+  visit(tree, (node) => {
+    if (node.type === 'image' || node.type === 'link') paths.push(node.url)
+    if (node.type === 'imageReference' || node.type === 'linkReference') {
+      paths.push(definitions.get(node.identifier))
+    }
+    if (node.type !== 'mdxJsxFlowElement' && node.type !== 'mdxJsxTextElement') return
+    for (const { name, value } of node.attributes) {
+      if (name !== 'src' && name !== 'href') continue
+      if (typeof value === 'string') paths.push(value)
+      // Inspect static strings only. Never evaluate author expressions while publishing.
+      const expression = value?.data?.estree?.body[0]?.expression
+      if (expression?.type === 'Literal') paths.push(expression.value)
+    }
+  })
   return paths.filter((path) => typeof path === 'string' && managed(path))
 }
 
@@ -114,6 +136,8 @@ export async function publish(files, { list, put }) {
     }
     cursor = page.cursor
   } while (cursor)
+  // This store is already populated. An empty prefix cannot confirm the destination.
+  if (!known.size) throw new Error('Unexpected Blob store: no existing ylang/ objects')
   const manifest = {}
   let uploaded = 0
   async function upload({ path, file, size, key }) {

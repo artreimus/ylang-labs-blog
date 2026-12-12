@@ -1,4 +1,14 @@
-const { media } = require('./data/media')
+const { assetUrl, media } = require('./data/media')
+
+// Legacy image embeds need a still image even though the demos now use MP4.
+const legacyDemoPosters = {
+  'auto-diagram': 'homescreen.png',
+  'davincis-notebook': 'iphone.png',
+  'deep-agent-studio': 'main-interface.png',
+  'langgraph-react-agent-studio': 'app-1.png',
+  'open-deep-research-ui': 'main-interface.png',
+  textura: 'app-1.png',
+}
 const origins = [...new Set(Object.values(media).map((url) => new URL(url).origin))]
 const { withContentlayer } = require('next-contentlayer2')
 
@@ -88,7 +98,12 @@ module.exports = () => {
     },
     // Preserve existing public links and literal HTML references in MDX.
     async redirects() {
-      return Object.entries(media).map(([source, destination]) => ({
+      const routes = { ...media }
+      for (const [slug, poster] of Object.entries(legacyDemoPosters)) {
+        const base = '/static/images/projects/' + slug
+        routes[base + '/demo.gif'] = assetUrl(base + '/' + poster)
+      }
+      return Object.entries(routes).map(([source, destination]) => ({
         source,
         destination,
         permanent: false,
