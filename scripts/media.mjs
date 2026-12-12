@@ -46,7 +46,19 @@ export function references(source) {
       if (expression?.type === 'Literal') paths.push(expression.value)
     }
   })
-  return paths.filter((path) => typeof path === 'string' && managed(path))
+  return paths.filter((path) => {
+    if (typeof path !== 'string') return false
+    if (managed(path)) return true
+    // An ignored working image in published MDX would disappear on a clean deployment.
+    if (
+      /^\/static\/images\/(blogs|projects)\/.*\.(png|jpe?g|webp|avif|gif|mp4|webm)([?#].*)?$/i.test(
+        path
+      )
+    ) {
+      throw new Error('Unsupported delivery path: ' + path)
+    }
+    return false
+  })
 }
 
 function localFile(root, path) {

@@ -103,6 +103,9 @@ module.exports = () => {
         const base = '/static/images/projects/' + slug
         routes[base + '/demo.gif'] = assetUrl(base + '/' + poster)
       }
+      // This published diagram used a working filename before the Blob migration.
+      const gemma = '/static/images/blogs/gemma-4-open-models-edge-agent-workflows'
+      routes[gemma + '/source-artwork.png'] = assetUrl(gemma + '/gemma-4-deployment-ladder.png')
       return Object.entries(routes).map(([source, destination]) => ({
         source,
         destination,
