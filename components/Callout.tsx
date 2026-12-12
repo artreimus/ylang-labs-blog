@@ -113,7 +113,9 @@ const Callout: React.FC<CalloutProps> = ({ type = 'info', title, children }) => 
     <div className={`my-6 rounded-lg border p-4 shadow-sm ${currentStyle.containerClass}`}>
       <div className="mb-2 flex items-center">
         <div className={`mr-2 flex-shrink-0 ${currentStyle.iconClass}`}>{currentStyle.icon}</div>
-        {title && <h4 className={`m-0 font-medium ${currentStyle.titleClass}`}>{title}</h4>}
+        {title && (
+          <h2 className={`m-0 text-base font-medium ${currentStyle.titleClass}`}>{title}</h2>
+        )}
       </div>
       <div className="prose-sm w-full text-gray-700 dark:prose-invert dark:text-gray-300">
         {children}

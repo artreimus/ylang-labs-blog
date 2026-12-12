@@ -80,6 +80,7 @@ export default function BenchmarkChart({ figureNumber, subtitle }: BenchmarkChar
           <div className="w-full overflow-x-auto pb-4">
             <div className="min-w-full" style={{ width: '100%', minWidth: '800px' }}>
               <ChartContainer
+                id="deepseek-r1-benchmark"
                 config={{
                   'DeepSeek-R1': {
                     label: 'DeepSeek-R1',

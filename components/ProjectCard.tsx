@@ -1,15 +1,15 @@
 import Link from '@/components/Link'
 import Tag from '@/components/CardTag'
-import Image from 'next/image'
+import Image from '@/components/Image'
 import React from 'react'
-import type { Project } from 'contentlayer/generated'
+import type { ProjectSummary } from 'app/catalog'
 
-export default function ProjectCard({ project }: { project: Project }) {
+export default function ProjectCard({ project }: { project: ProjectSummary }) {
   const { slug, title, tags, cardImage, image } = project
   const displayImage = cardImage || image
 
   return (
-    <Link href={`/projects/${slug}`} className="group block h-[320px] w-[240px]">
+    <Link prefetch={false} href={`/projects/${slug}`} className="group block h-[320px] w-[240px]">
       <article className="relative h-full w-full overflow-hidden rounded-lg bg-gray-900">
         {/* Image */}
         {displayImage && (

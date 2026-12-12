@@ -1,6 +1,7 @@
 import { existsSync, readdirSync } from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
+import manifest from '../../data/media-manifest.json'
 import { imageSize } from 'image-size'
 
 const rootDir = process.cwd()
@@ -8,8 +9,9 @@ const blogsDir = path.join(rootDir, 'data/blogs')
 const authorsDir = path.join(rootDir, 'data/authors')
 const publicDir = path.join(rootDir, 'public')
 
-function publicPath(assetPath: string) {
-  return path.join(publicDir, assetPath.replace(/^\//, ''))
+function dimensions(assetPath: string) {
+  const file = path.join(publicDir, assetPath)
+  return existsSync(file) ? imageSize(file) : manifest[assetPath as keyof typeof manifest]
 }
 
 describe('blog content contracts', () => {
@@ -31,8 +33,8 @@ describe('blog content contracts', () => {
         expect(existsSync(path.join(authorsDir, `${author}.mdx`))).toBe(true)
       }
 
-      expect(existsSync(publicPath(data.cardImage))).toBe(true)
-      expect(existsSync(publicPath(data.images[0]))).toBe(true)
+      expect(dimensions(data.cardImage)).toHaveProperty('width')
+      expect(dimensions(data.images[0])).toHaveProperty('width')
     }
   })
 
@@ -41,15 +43,15 @@ describe('blog content contracts', () => {
       const { data } = matter.read(path.join(blogsDir, file))
       if (data.draft === true) continue
 
-      const cardImagePath = publicPath(data.cardImage)
-      const headerImagePath = publicPath(data.images[0])
+      const cardImagePath = data.cardImage
+      const headerImagePath = data.images[0]
 
       if (path.basename(cardImagePath) === 'cardImage.png') {
-        expect(imageSize(cardImagePath)).toMatchObject({ width: 1080, height: 1920 })
+        expect(dimensions(cardImagePath)).toMatchObject({ width: 1080, height: 1920 })
       }
 
       if (path.basename(headerImagePath) === 'blogHeader.png') {
-        expect(imageSize(headerImagePath)).toMatchObject({ width: 1260, height: 700 })
+        expect(dimensions(headerImagePath)).toMatchObject({ width: 1260, height: 700 })
       }
     }
   })

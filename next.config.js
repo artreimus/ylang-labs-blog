@@ -1,3 +1,5 @@
+const { media } = require('./data/media')
+const origins = [...new Set(Object.values(media).map((url) => new URL(url).origin))]
 const { withContentlayer } = require('next-contentlayer2')
 
 const withBundleAnalyzer = require('@next/bundle-analyzer')({
@@ -10,7 +12,7 @@ const ContentSecurityPolicy = `
   script-src 'self' 'unsafe-eval' 'unsafe-inline' www.googletagmanager.com www.google-analytics.com;
   style-src 'self' 'unsafe-inline';
   img-src * blob: data:;
-  media-src *.s3.amazonaws.com;
+  media-src 'self' *.s3.amazonaws.com ${origins.join(' ')};
   connect-src *;
   font-src 'self';
   frame-src giscus.app
@@ -54,9 +56,9 @@ const securityHeaders = [
   },
 ]
 
-const output = process.env.EXPORT ? 'export' : undefined
+const { staticExport, unoptimized } = require('./data/build-flags')
+const output = staticExport ? 'export' : undefined
 const basePath = process.env.BASE_PATH || undefined
-const unoptimized = process.env.UNOPTIMIZED ? true : undefined
 
 /**
  * @type {import('next/dist/next-server/server/config').NextConfig}
@@ -71,12 +73,26 @@ module.exports = () => {
     pageExtensions: ['ts', 'tsx', 'js', 'jsx', 'md', 'mdx'],
     images: {
       remotePatterns: [
+        ...origins.map((origin) => ({
+          protocol: 'https',
+          hostname: new URL(origin).hostname,
+          pathname: '/ylang/**',
+          search: '',
+        })),
         {
           protocol: 'https',
           hostname: 'picsum.photos',
         },
       ],
       unoptimized,
+    },
+    // Preserve existing public links and literal HTML references in MDX.
+    async redirects() {
+      return Object.entries(media).map(([source, destination]) => ({
+        source,
+        destination,
+        permanent: false,
+      }))
     },
     async headers() {
       return [

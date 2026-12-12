@@ -72,6 +72,7 @@ export default function XllmBenchmarkCharts() {
           </CardHeader>
           <CardContent className="pb-5">
             <ChartContainer
+              id="xllm-relative"
               config={relativeConfig}
               className="aspect-auto h-[240px] w-full min-w-0 sm:h-[280px]"
               role="img"
@@ -157,6 +158,7 @@ export default function XllmBenchmarkCharts() {
           </CardHeader>
           <CardContent className="pb-5">
             <ChartContainer
+              id="xllm-prefill-decode"
               config={pdConfig}
               className="aspect-auto h-[240px] w-full min-w-0 sm:h-[280px]"
               role="img"

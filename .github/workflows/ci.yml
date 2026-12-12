@@ -48,5 +48,11 @@ jobs:
       - name: Run unit tests
         run: pnpm test:unit
 
+      - name: Check published media
+        run: pnpm assets:check --strict
+
       - name: Build site
         run: pnpm build
+
+      - name: Typecheck application and tests
+        run: pnpm typecheck

@@ -1,6 +1,7 @@
 import 'css/prism.css'
 import 'katex/dist/katex.css'
 
+import { assetUrl } from '@/data/media'
 import { components } from '@/components/MDXComponents'
 import { MDXLayoutRenderer } from 'pliny/mdx-components'
 import { sortPosts, coreContent, allCoreContent } from 'pliny/utils/contentlayer'
@@ -19,16 +20,14 @@ export async function generateMetadata({
   params: Promise<{ slug: string[] }>
 }): Promise<Metadata | undefined> {
   const resolvedParams = await params
-  const slug = decodeURI(resolvedParams.slug.join('/'))
+  const slug = resolvedParams.slug.join('/')
   const project = publishedProjects.find((p) => p.slug === slug)
-  const authorList = project?.authors || ['default']
+  if (!project) return notFound()
+  const authorList = project.authors || ['default']
   const authorDetails = authorList.map((author) => {
     const authorResults = allAuthors.find((p) => p.slug === author)
     return coreContent(authorResults as Authors)
   })
-  if (!project) {
-    return
-  }
 
   const publishedAt = new Date(project.date).toISOString()
   const modifiedAt = new Date(project.lastmod || project.date).toISOString()
@@ -37,11 +36,7 @@ export async function generateMetadata({
   if (project.image) {
     imageList = [project.image]
   }
-  const ogImages = imageList.map((img) => {
-    return {
-      url: img.includes('http') ? img : siteMetadata.siteUrl + img,
-    }
-  })
+  const ogImages = imageList.map((img) => new URL(assetUrl(img), siteMetadata.siteUrl).href)
 
   const projectUrl = `${siteMetadata.siteUrl}/${project.path}`
 
@@ -67,7 +62,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title: project.title,
       description: project.description,
-      images: imageList,
+      images: ogImages,
     },
   }
 }
@@ -78,8 +73,7 @@ export const generateStaticParams = async () => {
 
 export default async function Page({ params }: { params: Promise<{ slug: string[] }> }) {
   const resolvedParams = await params
-  const slug = decodeURI(resolvedParams.slug.join('/'))
-  // Filter out drafts in production
+  const slug = resolvedParams.slug.join('/')
   const sortedCoreContents = allCoreContent(sortPosts(publishedProjects))
   const projectIndex = sortedCoreContents.findIndex((p) => p.slug === slug)
   if (projectIndex === -1) {
@@ -89,12 +83,17 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
   const prev = sortedCoreContents[projectIndex + 1]
   const next = sortedCoreContents[projectIndex - 1]
   const project = publishedProjects.find((p) => p.slug === slug) as Project
-  const authorList = project?.authors || ['default']
+  if (!project) return notFound()
+  const authorList = project.authors || ['default']
   const authorDetails = authorList.map((author) => {
     const authorResults = allAuthors.find((p) => p.slug === author)
     return coreContent(authorResults as Authors)
   })
-  const mainContent = coreContent(project)
+  const mainContent = {
+    ...coreContent(project),
+    image: assetUrl(project.image),
+    video: assetUrl(project.video),
+  }
 
   return (
     <>

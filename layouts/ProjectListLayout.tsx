@@ -2,9 +2,7 @@
 
 import { useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { CoreContent } from 'pliny/utils/contentlayer'
-import type { Project } from 'contentlayer/generated'
-import { allAuthors } from 'contentlayer/generated'
+import type { ProjectSummary } from 'app/catalog'
 import Link from '@/components/Link'
 import EmptyView from '@/components/EmptyView'
 import Image from '@/components/Image'
@@ -16,7 +14,7 @@ interface PaginationProps {
   currentPage: number
 }
 interface ProjectListLayoutProps {
-  projects: CoreContent<Project>[]
+  projects: ProjectSummary[]
   title: string
   pagination?: PaginationProps
 }
@@ -39,7 +37,7 @@ function Pagination({ totalPages, currentPage }: PaginationProps) {
             Previous
           </Link>
         ) : (
-          <span className="relative inline-flex items-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-300 dark:border-gray-600 dark:bg-gray-800">
+          <span className="relative inline-flex items-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-600 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-400">
             Previous
           </span>
         )}
@@ -52,7 +50,7 @@ function Pagination({ totalPages, currentPage }: PaginationProps) {
             Next
           </Link>
         ) : (
-          <span className="relative ml-3 inline-flex items-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-300 dark:border-gray-600 dark:bg-gray-800">
+          <span className="relative ml-3 inline-flex items-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-600 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-400">
             Next
           </span>
         )}
@@ -140,21 +138,15 @@ export default function ProjectListLayout({ projects, title, pagination }: Proje
   const [searchValue, setSearchValue] = useState('')
 
   const filteredProjects = projects.filter((project) => {
-    const searchContent = project.title + project.description + project.tags?.join(' ')
-    return searchContent.toLowerCase().includes(searchValue.toLowerCase())
+    const searchContent = [project.title, project.description, ...project.tags].join(' ')
+    return searchContent.toLowerCase().includes(searchValue.trim().toLowerCase())
   })
 
   const currentPage = pagination?.currentPage ?? 1
   const pageStart = PROJECTS_PER_PAGE * (currentPage - 1)
-  const displayProjects = searchValue
+  const displayProjects = searchValue.trim()
     ? filteredProjects
     : filteredProjects.slice(pageStart, pageStart + PROJECTS_PER_PAGE)
-
-  // Function to get author name from slug
-  const getAuthorName = (authorSlug: string) => {
-    const author = allAuthors.find((a) => a.slug === authorSlug)
-    return author?.name || authorSlug
-  }
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -204,7 +196,8 @@ export default function ProjectListLayout({ projects, title, pagination }: Proje
         <div className="relative w-full max-w-lg">
           <input
             aria-label="Search projects"
-            type="text"
+            type="search"
+            value={searchValue}
             onChange={(e) => setSearchValue(e.target.value)}
             placeholder="Search projects..."
             className="w-full rounded-full border border-gray-200 bg-white px-6 py-3 text-gray-900 shadow-sm transition-all focus:border-primary-500 focus:ring-2 focus:ring-primary-500 focus:ring-opacity-25 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:focus:border-primary-400"
@@ -248,19 +241,20 @@ export default function ProjectListLayout({ projects, title, pagination }: Proje
           initial="hidden"
           animate="visible"
         >
-          {displayProjects.map((project) => {
-            const { path, title, description, image, cardImage, github, demo, authors } = project
+          {displayProjects.map((project, index) => {
+            const { path, title, description, image, cardImage, github, demo, authorName } = project
             const displayImage = cardImage || image
             return (
               <motion.div key={path} variants={cardVariants}>
                 <div className="group flex h-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-2xl hover:shadow-primary-500/10 dark:border-gray-800 dark:bg-gray-950">
                   <div className="flex h-full flex-col">
-                    <Link href={`/${path}`} className="flex flex-1 flex-col">
+                    <Link prefetch={false} href={`/${path}`} className="flex flex-1 flex-col">
                       {displayImage && (
                         <div className="aspect-[16/9] w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
                           <Image
                             src={displayImage}
                             alt={title}
+                            loading={index === 0 ? 'eager' : 'lazy'}
                             width={800}
                             height={450}
                             sizes="(min-width: 1536px) 33vw, (min-width: 768px) 50vw, 100vw"
@@ -270,9 +264,9 @@ export default function ProjectListLayout({ projects, title, pagination }: Proje
                       )}
                       <div className="flex flex-1 flex-col p-4 pb-0">
                         <div>
-                          <h3 className="mb-2 text-base font-bold leading-tight tracking-tight text-gray-900 transition-colors duration-200 group-hover:text-primary-600 dark:text-gray-100 dark:group-hover:text-primary-400">
+                          <h2 className="mb-2 text-base font-bold leading-tight tracking-tight text-gray-900 transition-colors duration-200 group-hover:text-primary-600 dark:text-gray-100 dark:group-hover:text-primary-400">
                             {title}
-                          </h3>
+                          </h2>
                           <div className="prose mb-3 line-clamp-2 text-xs leading-relaxed text-gray-600 dark:text-gray-400">
                             {description}
                           </div>
@@ -284,9 +278,7 @@ export default function ProjectListLayout({ projects, title, pagination }: Proje
                     {(github || demo) && (
                       <div className="mt-auto flex flex-wrap items-center gap-4 border-t border-gray-100 p-6 pt-4 dark:border-gray-800">
                         <div className="text-xs text-gray-500 dark:text-gray-400">
-                          {authors && authors.length > 0 && (
-                            <span>By {getAuthorName(authors[0])}</span>
-                          )}
+                          {authorName && <span>By {authorName}</span>}
                         </div>
                         <div className="ml-auto flex gap-3">
                           {github && (
@@ -344,7 +336,7 @@ export default function ProjectListLayout({ projects, title, pagination }: Proje
       )}
 
       {/* Pagination */}
-      {pagination && pagination.totalPages > 1 && !searchValue && (
+      {pagination && pagination.totalPages > 1 && !searchValue.trim() && (
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
