@@ -269,6 +269,12 @@
     "width": 1080,
     "height": 1920
   },
+  "/static/images/blogs/gemma-4-open-models-edge-agent-workflows/gemma-4-deployment-ladder.png": {
+    "sha256": "2820e7ce265317bb2e52a1f80a32418ebf0dfe127161fe9563f595d35832d067",
+    "size": 1873799,
+    "width": 1672,
+    "height": 941
+  },
   "/static/images/blogs/gemma-4-open-models-edge-agent-workflows/gemma-4-model-map.png": {
     "sha256": "4464ac351addfcaa901e8b8bab1bf038bf7b69afa441ce89d3e4f97899c78356",
     "size": 1124201,

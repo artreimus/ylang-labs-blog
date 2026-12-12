@@ -21,8 +21,6 @@ draft: false
 images: ['${folder}/art/header.png']
 ---
 <Image src="${folder}/figure.png" />
-<Image src="${folder}/source-artwork.png" />
-<Image src="${folder}/../private.png" />
 ![sample](${folder}/plot.webp)
 `
   assert.deepEqual(references(mdx), [
@@ -31,6 +29,15 @@ images: ['${folder}/art/header.png']
     folder + '/plot.webp',
   ])
   assert.deepEqual(references(mdx.replace('false', 'true')), [])
+})
+
+test('published references to ignored working files fail before upload or deployment', () => {
+  const folder = '/static/images/blogs/example'
+  for (const filename of ['source-artwork.png', 'header-no-watermark.png', '../private.png']) {
+    const mdx = `<Image src="${folder}/${filename}" />`
+    assert.throws(() => references(mdx), /Unsupported delivery path/)
+    assert.deepEqual(references(`---\ndraft: true\n---\n${mdx}`), [])
+  }
 })
 
 test('retries reuse earlier uploads and a changed file gets a new immutable URL', async (t) => {

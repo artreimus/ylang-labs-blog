@@ -30,7 +30,7 @@ Pull skips existing files, checks size and SHA-256 before writing, and never nee
 
 1. Keep the existing absolute site paths in MDX. For example, use `/static/images/projects/textura/demo.mp4`. Reference a blog's `images` and `cardImage`, or a project's still `image`, optional `video` and optional `cardImage`. The inventory parses Markdown images, links and static `src` and `href` strings in MDX. It skips comments and code examples. Use literal paths because sync never runs JavaScript expressions.
 2. Save final files under the matching local folder. Use letters, digits, underscores and hyphens in names. Nested folders work. Supported formats are PNG, JPEG, WebP, AVIF, MP4 and WebM. Use an H.264 MP4 with fast start for a demo. Keep SVGs, site branding and avatars in Git.
-3. Review the rendered page and the paths from `pnpm assets:check --slug <slug>`. Only sync when the files are approved for public access. The command skips drafts, source masters named `source-*`, unwatermarked variants and `postImage.*`. Untracked MDX with `draft: false` is eligible. Files placed in `public/` are locally accessible regardless of draft status.
+3. Review the rendered page and the paths from `pnpm assets:check --slug <slug>`. Only sync when the files are approved for public access. The command skips drafts. If published MDX references a working file such as `source-*`, `*-no-watermark.*` or `postImage.*`, validation stops. Export a delivery copy with a descriptive filename and update the MDX path before syncing. Untracked MDX with `draft: false` is eligible. Files placed in `public/` are locally accessible regardless of draft status.
 4. Run the following with the actual slug. The publishing skill handles this step when publishing is authorized.
 
 ```sh
