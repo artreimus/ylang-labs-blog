@@ -1,6 +1,8 @@
 import 'css/prism.css'
 import 'katex/dist/katex.css'
 
+import { JsonLd } from 'app/seo'
+import { authorSchema } from 'app/authors/profiles'
 import { assetUrl } from '@/data/media'
 import { components } from '@/components/MDXComponents'
 import { MDXLayoutRenderer } from 'pliny/mdx-components'
@@ -97,6 +99,23 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
 
   return (
     <>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          name: project.title,
+          url: `${siteMetadata.siteUrl}/${project.path}`,
+          description: project.description,
+          author: authorDetails.map(authorSchema),
+          ...(project.github && {
+            about: {
+              '@type': 'SoftwareSourceCode',
+              name: project.title,
+              codeRepository: project.github,
+            },
+          }),
+        }}
+      />
       <ProjectLayout content={mainContent} authorDetails={authorDetails} next={next} prev={prev}>
         <MDXLayoutRenderer code={project.body.code} components={components} toc={project.toc} />
       </ProjectLayout>

@@ -25,7 +25,7 @@ const kbarConfig = getKbarConfig()
 export const metadata: Metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),
   title: {
-    default: siteMetadata.title,
+    default: 'Ylang Labs | AI Engineering Guides and Open Source Projects',
     template: `%s | ${siteMetadata.title}`,
   },
   description: siteMetadata.description,
@@ -68,7 +68,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang={siteMetadata.language}
-      className="scroll-smooth motion-reduce:scroll-auto"
+      style={{ '--header-height': '120px' } as CSSProperties}
+      data-scroll-behavior="smooth"
+      className="scroll-pt-[var(--header-height)] scroll-smooth motion-reduce:scroll-auto"
       suppressHydrationWarning
     >
       <link
@@ -89,7 +91,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <link rel="alternate" type="application/rss+xml" href={`${basePath}/feed.xml`} />
       <body
         className="bg-white pl-[calc(100vw-100%)] text-black antialiased dark:bg-gray-950 dark:text-white"
-        style={{ '--header-height': '120px' } as CSSProperties}
         suppressHydrationWarning={true}
       >
         <ThemeProviders>

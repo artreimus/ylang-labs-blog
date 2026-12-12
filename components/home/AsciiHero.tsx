@@ -1,7 +1,19 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import Image from '@/components/Image'
+import { getImageProps } from 'next/image'
+import type { CSSProperties } from 'react'
+
+function gardenStill(basePath: string, theme: string) {
+  const src = `${basePath}/static/images/home/ylang-garden-${theme}.webp`
+  const { props } = getImageProps({ src, alt: '', width: 1440, height: 810 })
+  if (!props.srcSet) return `url("${props.src}")`
+  const sources = props.srcSet.split(', ').map((entry) => {
+    const [url, density] = entry.split(' ')
+    return `url("${url}") ${density}`
+  })
+  return `image-set(${sources.join(', ')})`
+}
 
 type GardenController = {
   destroy: () => void
@@ -56,25 +68,20 @@ export default function AsciiHero({ basePath = '' }: { basePath?: string }) {
       className="relative left-1/2 -ml-[50vw] h-[calc(100svh-var(--header-height))] min-h-[28rem] w-screen overflow-hidden"
     >
       <h1 className="sr-only">Ylang Labs — AI Engineering</h1>
-      {(['light', 'dark'] as const).map((theme) => (
-        <picture
-          key={theme}
-          className={`pointer-events-none absolute inset-0 ${ready ? 'invisible' : theme === 'dark' ? 'invisible dark:visible' : 'visible dark:invisible'}`}
-        >
-          <source
-            media="(max-width: 767px)"
-            srcSet={`${basePath}/static/images/home/ylang-garden-mobile-${theme}.webp`}
-          />
-          <Image
-            src={`/static/images/home/ylang-garden-${theme}.webp`}
-            alt=""
-            fill
-            loading="eager"
-            sizes="100vw"
-            className="object-contain"
-          />
-        </picture>
-      ))}
+      {!ready && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[image:var(--mobile-light)] bg-contain bg-center bg-no-repeat dark:bg-[image:var(--mobile-dark)] md:bg-[image:var(--desktop-light)] dark:md:bg-[image:var(--desktop-dark)]"
+          style={
+            {
+              '--mobile-light': `url("${basePath}/static/images/home/ylang-garden-mobile-light.webp")`,
+              '--mobile-dark': `url("${basePath}/static/images/home/ylang-garden-mobile-dark.webp")`,
+              '--desktop-light': gardenStill(basePath, 'light'),
+              '--desktop-dark': gardenStill(basePath, 'dark'),
+            } as CSSProperties
+          }
+        />
+      )}
       <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />
       <div
         aria-hidden="true"

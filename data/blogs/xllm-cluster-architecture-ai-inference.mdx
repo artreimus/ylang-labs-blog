@@ -34,7 +34,7 @@ Each text-generation request has two main compute phases.
 
 These phases produce two user-facing metrics. **Time to first token (TTFT)** measures the delay to the first token. Queueing and prefill usually dominate it. **Time per output token (TPOT)** measures the interval between later tokens. A response can start quickly yet stream slowly, so both matter.
 
-The **KV cache** stores attention keys and values already calculated for previous tokens. It avoids recomputing the full history for every new token, but can consume much of the accelerator's memory with long contexts and high concurrency.
+The **[KV cache](/blogs/vllm-inference-engine-explained)** stores attention keys and values already calculated for previous tokens. It avoids recomputing the full history for every new token, but can consume much of the accelerator's memory with long contexts and high concurrency.
 
 **Continuous batching** lets requests enter and leave a batch between generation steps. It improves utilization, but the scheduler must admit new prefill work without delaying active decodes.
 

@@ -239,6 +239,8 @@ Memory and scheduling are the organizing ideas, but vLLM also has to execute mod
 
 More GPUs do not guarantee lower latency because communication can offset gains. If a model fits one device, replicas may beat splitting each request. Benchmark the topology.
 
+For a cluster-level view, see [how xLLM distributes inference across machines](/blogs/xllm-cluster-architecture-ai-inference).
+
 ## Start an OpenAI-compatible vLLM server
 
 The following quickstart is for Linux with a supported NVIDIA GPU and matches the official [vLLM quickstart](https://docs.vllm.ai/en/latest/getting_started/quickstart/) as reviewed on July 12, 2026. It is source-aligned, but it was not executed in this GPU-less writing environment.

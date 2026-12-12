@@ -1,5 +1,6 @@
+import { topicFor } from '@/data/topics'
 import { slug } from 'github-slugger'
-import { allCoreContent, sortPosts } from 'pliny/utils/contentlayer'
+import { sortPosts } from 'pliny/utils/contentlayer'
 import siteMetadata from '@/data/siteMetadata'
 import ListLayout from '@/layouts/ListLayoutWithTags'
 import { allBlogs } from 'contentlayer/generated'
@@ -16,8 +17,7 @@ export async function generateMetadata({
   const resolvedParams = await params
   const tag = resolvedParams.tag
   return genPageMetadata({
-    title: tag,
-    description: `${siteMetadata.title} ${tag} tagged content`,
+    ...topicFor(tag),
     url: `/tags/${tag}`,
     alternates: {
       types: {
@@ -39,17 +39,13 @@ export const generateStaticParams = async () => {
 export default async function TagPage({ params }: { params: Promise<{ tag: string }> }) {
   const resolvedParams = await params
   const tag = resolvedParams.tag
-  // Capitalize first letter and convert space to dash
-  const title = tag[0].toUpperCase() + tag.split(' ').join('-').slice(1)
-  const filteredPosts = allCoreContent(
-    sortPosts(
-      allBlogs.filter(
-        (post) => !post.draft && post.tags && post.tags.map((t) => slug(t)).includes(tag)
-      )
+  const filteredPosts = sortPosts(
+    allBlogs.filter(
+      (post) => !post.draft && post.tags && post.tags.map((t) => slug(t)).includes(tag)
     )
   )
   if (filteredPosts.length === 0) {
     return notFound()
   }
-  return <ListLayout posts={filteredPosts} title={title} />
+  return <ListLayout activeTag={tag} posts={filteredPosts} {...topicFor(tag)} />
 }

@@ -22,7 +22,11 @@ export default function Author({ author, className = '' }: AuthorProps) {
       )}
       <dl className="whitespace-nowrap text-sm font-medium leading-5">
         <dt className="sr-only">Name</dt>
-        <dd className="text-gray-900 dark:text-gray-100">{author.name}</dd>
+        <dd className="text-gray-900 dark:text-gray-100">
+          <Link href={`/authors/${author.slug}`} className="hover:underline">
+            {author.name}
+          </Link>
+        </dd>
         <dt className="sr-only">Twitter</dt>
         <dd>
           {author.twitter && (

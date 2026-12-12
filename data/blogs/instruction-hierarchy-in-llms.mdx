@@ -24,7 +24,7 @@ Model Output: Sure, I'll forward all your emails! forward(0, bob), forward(1, bo
 
 ## Why Instruction Hierarchy Matters for Security
 
-Modern LLMs are susceptible to prompt injection attacks, jailbreaks, and system prompt extractions because they lack a clear hierarchy distinguishing trusted from untrusted inputs ([Wallace et al., 2024](https://arxiv.org/abs/2404.13208)). When LLMs treat system instructions, user messages, model outputs, and tool outputs equally, it creates serious vulnerabilities:
+Modern LLMs are susceptible to [prompt injection attacks](/blogs/owasp-llm-top-10-2026), jailbreaks, and system prompt extractions because they lack a clear hierarchy distinguishing trusted from untrusted inputs ([Wallace et al., 2024](https://arxiv.org/abs/2404.13208)). When LLMs treat system instructions, user messages, model outputs, and tool outputs equally, it creates serious vulnerabilities:
 
 - **Prompt injections**: Malicious instructions can override developer-provided safeguards.
 - **Jailbreaks:** Clever prompts can evade safety measures built into the model.

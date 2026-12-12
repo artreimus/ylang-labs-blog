@@ -54,5 +54,8 @@ jobs:
       - name: Build site
         run: pnpm build
 
+      - name: Check rendered SEO and internal links
+        run: node scripts/check-seo.mjs
+
       - name: Typecheck application and tests
         run: pnpm typecheck

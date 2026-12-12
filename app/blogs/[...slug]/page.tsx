@@ -1,4 +1,7 @@
 import 'css/prism.css'
+import RelatedPosts from '@/components/RelatedPosts'
+import { authorSchema } from 'app/authors/profiles'
+import { JsonLd } from 'app/seo'
 import 'katex/dist/katex.css'
 
 import { assetUrl } from '@/data/media'
@@ -52,7 +55,7 @@ export async function generateMetadata({
   const postUrl = `${siteMetadata.siteUrl}/${post.path}`
 
   return {
-    title: post.title,
+    title: post.seoTitle?.trim() || post.title,
     description: post.summary,
     alternates: {
       canonical: post.canonicalUrl || postUrl,
@@ -103,23 +106,20 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
   const mainContent = { ...coreContent(post), images: imageListFor(post).map(assetUrl) }
   const jsonLd = {
     ...post.structuredData,
-    image: assetUrl(post.structuredData.image),
-    author: authorDetails.map((author) => ({
-      '@type': 'Person',
-      name: author.name,
-    })),
+    image: new URL(assetUrl(post.structuredData.image), siteMetadata.siteUrl).href,
+    mainEntityOfPage: post.canonicalUrl || post.structuredData.url,
+    publisher: { '@type': 'Organization', name: siteMetadata.title, url: siteMetadata.siteUrl },
+    author: authorDetails.map(authorSchema),
   }
 
   const Layout = layouts[post.layout || defaultLayout]
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
-      />
+      <JsonLd data={jsonLd} />
       <Layout content={mainContent} authorDetails={authorDetails} next={next} prev={prev}>
         <MDXLayoutRenderer code={post.body.code} components={components} toc={post.toc} />
+        <RelatedPosts post={post} />
       </Layout>
     </>
   )

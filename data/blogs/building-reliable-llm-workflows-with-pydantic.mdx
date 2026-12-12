@@ -1,7 +1,7 @@
 ---
 title: 'Building Reliable LLM Workflows with Pydantic'
 date: '2025-10-14'
-tags: ['AI/ML']
+tags: ['AI/ML', 'LLM Workflows']
 draft: false
 summary: 'Use Pydantic as your LLM contract: prompt with the actual schema, validate every boundary (including strict tool-call args), and turn ValidationErrors into structured retries rather than brittle prompt hacks; keep models provider-agnostic via thin wrappers (OpenAI structured outputs, Instructor, Pydantic AI), log like a flight recorder with prompts/model IDs/retry counts/versioned schemas, and evolve safely with explicit schema_version and migration validators, so rogue enums and bad JSON never touch production.'
 authors: ['arthur-reimus']
@@ -177,7 +177,7 @@ class CheckOrderStatusArgs(BaseModel):
 
 ```
 
-Every tool schema deserves the same scrutiny: strict patterns, enums for known options, optional fields annotated clearly. When GPT-5 suggests a tool call, you validate the arguments before hitting live systems. If validation fails, you hand the error back to the LLM for repair or fallback to a human.
+Every [tool schema](/blogs/bad-tool-design-token-tax) deserves the same scrutiny: strict patterns, enums for known options, optional fields annotated clearly. When GPT-5 suggests a tool call, you validate the arguments before hitting live systems. If validation fails, you hand the error back to the LLM for repair or fallback to a human.
 
 - **Practical guardrails:**
 
