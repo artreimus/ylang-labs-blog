@@ -10,7 +10,7 @@ This skill guides you through creating a new blog post for the `ylang-labs-blog`
 ## 1. Prerequisites
 
 - Blog posts are stored in `data/blogs/*.mdx`.
-- Static assets (images) are stored in `public/static/images/blogs/[slug]/`.
+- Author images locally in `public/static/images/blogs/[slug]/`. Use `blog-media-storage` for the Vercel Blob manifest and publication checks.
 - Blog research and source provenance are stored in `refs/[topic]/`, usually with `[topic]` matching the final blog slug.
 - Authors are defined in `data/authors/*.mdx`.
 - Calendar-tracked posts are represented by GitHub issues and Project items through `.agents/skills/content-calendar-management/SKILL.md`.
@@ -80,7 +80,7 @@ Follow these strict naming conventions for essential blog assets:
 - **`blogHeader.png`**: The large banner image displayed at the top of the post.
 - **Other Images**: Use descriptive names (e.g., `architecture-flow.png`, `benchmark-results.png`).
 
-Place all images in: `public/static/images/blogs/[slug]/`
+Keep absolute site paths in MDX. Local delivery files in `public/static/images/blogs/[slug]/` are ignored by Git. Include the reviewed manifest entries when publishing.
 
 Choose the visual that best helps the reader understand or remember the post:
 
@@ -250,11 +250,11 @@ The project uses `refs/[slug]/` as the source-of-truth workspace for research pr
 
 ## 5. Verification
 
-- Confirm the directory `public/static/images/blogs/[slug]/` exists.
+- Validate non-draft assets with `pnpm assets:check --slug <slug>`. For drafts, check the local files directly.
 - Confirm `refs/[slug]/README.md` exists when the post relies on external sources or research.
 - Confirm the file `data/blogs/[slug].mdx` exists with the correct frontmatter.
 - Confirm rendered citations in `data/references-data.bib` or the MDX `## References` section line up with the source log in `refs/[slug]/README.md`.
 - Confirm the draft passes `blog-writing-guide`: it uses the Pragmatic Engineer-inspired voice, opens with the problem or conclusion, stays at 5 minutes or less by default, uses the correct post-type scaffold, has specific headings, includes concrete technical detail, explains tradeoffs or limitations where relevant, avoids banned language, and ends with a useful next step.
 - Confirm the `title`, `summary`, and `tldr` are ambitious enough to sell the post while remaining defensible from the article body.
 - Confirm `PostBanner` posts do not duplicate the rendered "Key Takeaways" callout with a manual body section.
-- Confirm `cardImage.png` and `blogHeader.png` exist when frontmatter references them, or clearly report that the image assets still need to be created.
+- Confirm `cardImage.png` and `blogHeader.png` exist locally or in the media manifest when frontmatter references them, or clearly report that the image assets still need to be created.

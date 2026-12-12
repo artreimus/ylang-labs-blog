@@ -4,22 +4,19 @@ import {
   getPaginatedStaticParams,
   getValidPageNumber,
 } from '@/components/lib/pagination'
-import { allCoreContent, sortPosts } from 'pliny/utils/contentlayer'
-import { allBlogs } from 'contentlayer/generated'
+import { posts } from 'app/catalog'
 import { notFound, permanentRedirect } from 'next/navigation'
 import { genPageMetadata } from 'app/seo'
-
-const publishedBlogs = allBlogs.filter((post) => !post.draft)
-const isStaticExport = Boolean(process.env.EXPORT)
+import { staticExport as isStaticExport } from '@/data/build-flags'
 
 export const generateStaticParams = async () => {
-  const totalPages = Math.ceil(publishedBlogs.length / BLOGS_PER_PAGE)
+  const totalPages = Math.ceil(posts.length / BLOGS_PER_PAGE)
   return getPaginatedStaticParams(totalPages, { includeFirstPage: isStaticExport })
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ page: string }> }) {
   const { page } = await params
-  const totalPages = Math.ceil(publishedBlogs.length / BLOGS_PER_PAGE)
+  const totalPages = Math.ceil(posts.length / BLOGS_PER_PAGE)
 
   if (page === '1') {
     return genPageMetadata({
@@ -46,7 +43,6 @@ export default async function Page({ params }: { params: Promise<{ page: string 
     permanentRedirect('/blogs')
   }
 
-  const posts = allCoreContent(sortPosts(publishedBlogs))
   const totalPages = Math.ceil(posts.length / BLOGS_PER_PAGE)
   const pageNumber = getValidPageNumber(resolvedParams.page, totalPages)
 

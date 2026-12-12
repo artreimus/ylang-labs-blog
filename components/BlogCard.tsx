@@ -1,15 +1,15 @@
 import Link from '@/components/Link'
 import Tag from '@/components/CardTag'
-import Image from 'next/image'
+import Image from '@/components/Image'
 import React from 'react'
 
 export default function BlogCard({ post, variant = 'default' }) {
-  const { slug, title, tags, cardImage, summary, readingTime, images } = post
-  const headerImage = Array.isArray(images) ? images[0] : undefined
+  const { slug, title, tags, cardImage, summary, readingTime, image, images } = post
+  const headerImage = image ?? images?.[0]
 
   if (variant === 'grid') {
     return (
-      <Link href={`/blogs/${slug}`} className="group block h-full">
+      <Link prefetch={false} href={`/blogs/${slug}`} className="group block h-full">
         <article className="flex h-full flex-col overflow-hidden rounded-xl bg-white shadow-md ring-1 ring-gray-200 transition-all duration-300 group-hover:shadow-xl group-hover:ring-primary-200 dark:bg-gray-800 dark:ring-gray-600 dark:group-hover:ring-primary-600">
           {/* Image Container */}
           <div className="relative aspect-[16/10] overflow-hidden">
@@ -58,7 +58,7 @@ export default function BlogCard({ post, variant = 'default' }) {
 
   // Original horizontal scroll variant
   return (
-    <Link href={`/blogs/${slug}`} className="group block h-[320px] w-[240px]">
+    <Link prefetch={false} href={`/blogs/${slug}`} className="group block h-[320px] w-[240px]">
       <article className="relative h-full w-full overflow-hidden rounded-lg bg-gray-900">
         {/* Image */}
         <Image

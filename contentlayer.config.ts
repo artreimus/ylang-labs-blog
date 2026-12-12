@@ -25,7 +25,6 @@ import siteMetadata from './data/siteMetadata'
 import { sortPosts } from 'pliny/utils/contentlayer.js'
 
 const root = process.cwd()
-const isProduction = process.env.NODE_ENV === 'production'
 
 // heroicon mini link
 const icon = fromHtmlIsomorphic(
@@ -72,7 +71,7 @@ function writeGeneratedJson(filePath: string, data: Record<string, number>) {
 function createTagCount(allBlogs) {
   const tagCount: Record<string, number> = {}
   allBlogs.forEach((file) => {
-    if (file.tags && (!isProduction || file.draft !== true)) {
+    if (file.tags && file.draft !== true) {
       file.tags.forEach((tag) => {
         const formattedTag = slug(tag)
         if (formattedTag in tagCount) {
@@ -89,7 +88,7 @@ function createTagCount(allBlogs) {
 function createProjectTagCount(allProjects) {
   const tagCount: Record<string, number> = {}
   allProjects.forEach((file) => {
-    if (file.tags && (!isProduction || file.draft !== true)) {
+    if (file.tags && file.draft !== true) {
       file.tags.forEach((tag) => {
         const formattedTag = slug(tag)
         if (formattedTag in tagCount) {
@@ -192,6 +191,7 @@ export const Project = defineDocumentType(() => ({
     draft: { type: 'boolean' },
     description: { type: 'string' },
     image: { type: 'string' },
+    video: { type: 'string' },
     cardImage: { type: 'string', required: false },
     imageTheme: { type: 'string', default: 'white' },
     authors: { type: 'list', of: { type: 'string' } },
@@ -240,6 +240,7 @@ export const Company = defineDocumentType(() => ({
 
 export default makeSource({
   contentDirPath: 'data',
+  contentDirExclude: ['media-manifest.json'],
   documentTypes: [Blog, Authors, Company, Project],
   mdx: {
     cwd: process.cwd(),

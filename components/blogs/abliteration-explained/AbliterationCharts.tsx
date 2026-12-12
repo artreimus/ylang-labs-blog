@@ -87,7 +87,7 @@ export function AbliterationRefusalChart() {
         Anthropic-reported approximate percentages. Focus the chart and use left and right arrow
         keys to inspect each model, or open the data table below.
       </p>
-      <ChartContainer config={refusalConfig} className={chartClassName}>
+      <ChartContainer id="abliteration-refusal" config={refusalConfig} className={chartClassName}>
         <BarChart
           accessibilityLayer
           data={refusalData}
@@ -257,7 +257,11 @@ export function AbliterationEngagementChart() {
         Anthropic-reported simulation results, not successful attacks. Focus the chart and use left
         and right arrow keys to inspect conditions, or open the data table below.
       </p>
-      <ChartContainer config={engagementConfig} className={chartClassName}>
+      <ChartContainer
+        id="abliteration-engagement"
+        config={engagementConfig}
+        className={chartClassName}
+      >
         <BarChart
           accessibilityLayer
           data={engagementData}

@@ -52,7 +52,7 @@ export default function Home({ posts, projects, hasMorePosts, hasProjects, baseP
         <div className="mt-1 flex justify-end text-base font-medium leading-6">
           <Link
             href="/blogs"
-            className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
+            className="text-primary-800 hover:text-primary-900 dark:text-primary-400 dark:hover:text-primary-300"
             aria-label="All posts"
           >
             All Posts &rarr;
@@ -99,7 +99,7 @@ export default function Home({ posts, projects, hasMorePosts, hasProjects, baseP
         <div className="mt-1 flex justify-end text-base font-medium leading-6">
           <Link
             href="/projects"
-            className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
+            className="text-primary-800 hover:text-primary-900 dark:text-primary-400 dark:hover:text-primary-300"
             aria-label="All projects"
           >
             All Projects &rarr;

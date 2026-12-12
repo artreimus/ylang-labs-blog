@@ -1,0 +1,25 @@
+.env*
+.cache/*
+artifacts/
+refs/
+posts/
+pr-reviews/
+test-results/
+PLAN_*.md
+# Local raster images and videos. Keep SVGs in Git and in the deployment.
+public/static/images/blogs/**/*.png
+public/static/images/projects/**/*.png
+public/static/images/blogs/**/*.jpg
+public/static/images/projects/**/*.jpg
+public/static/images/blogs/**/*.jpeg
+public/static/images/projects/**/*.jpeg
+public/static/images/blogs/**/*.webp
+public/static/images/projects/**/*.webp
+public/static/images/blogs/**/*.avif
+public/static/images/projects/**/*.avif
+public/static/images/blogs/**/*.webm
+public/static/images/projects/**/*.webm
+public/static/images/blogs/**/*.mp4
+public/static/images/projects/**/*.mp4
+public/static/images/blogs/**/*.gif
+public/static/images/projects/**/*.gif

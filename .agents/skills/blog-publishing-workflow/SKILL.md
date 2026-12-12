@@ -1,6 +1,6 @@
 ---
 name: blog-publishing-workflow
-description: 'Coordinate the complete Ylang Labs blog publishing workflow from idea or draft through writing guidance, MDX setup, optional artwork or technical visuals, cropped card/header images, social copy, validation, draft PR publication, and optional content-calendar tracking. Use this skill whenever the user asks to create, publish, prepare, or turn a blog idea/draft into a full Ylang Labs blog post, especially when they want writing, assets, social posts, scheduling, GitHub issues/projects, or a PR handled together.'
+description: 'Coordinate the complete Ylang Labs blog publishing workflow from idea or draft through writing guidance, MDX setup, optional artwork or technical visuals, cropped card/header images, social copy, validation, PR publication, and optional content-calendar tracking. Use this skill whenever the user asks to create, publish, prepare, or turn a blog idea/draft into a full Ylang Labs blog post, especially when they want writing, assets, social posts, scheduling, GitHub issues/projects, or a PR handled together.'
 ---
 
 # Blog Publishing Workflow
@@ -35,8 +35,11 @@ Read and apply these skills in this order:
 8. `blog-social-copy`
    - Path: `.agents/skills/blog-social-copy/SKILL.md`
    - Purpose: create 2-3 short social post variations and save them under `posts/`.
-9. `github:yeet` when the user wants the workflow published as a PR.
-   - Purpose: commit only scoped task files, push the branch, and open a draft PR.
+9. `blog-media-storage` for checking local files and syncing reviewed delivery assets during authorized publication.
+   - Path: `.agents/skills/blog-media-storage/SKILL.md`
+10. `github-pr-chain` when the user wants the workflow published as a PR.
+
+- Purpose: commit only scoped task files, push the branch, and open a ready-for-review PR.
 
 If one of these skills is unavailable, continue with the closest repo-native workflow and clearly state the gap.
 
@@ -214,7 +217,7 @@ At minimum:
 
 - Confirm frontmatter fields are declared in `contentlayer.config.ts`.
 - Confirm `refs/<slug>/README.md` exists for sourced posts and that MDX citations trace back to it.
-- Confirm every referenced image path exists.
+- Confirm referenced images resolve through the manifest or local overrides. Use `blog-media-storage` for local validation.
 - Confirm `cardImage.png` is `1080x1920` when generated or cropped assets are used.
 - Confirm `blogHeader.png` is `1260x700` when generated or cropped assets are used.
 - Confirm the selected visual approach fits the post type: technical visuals for systems/evaluations/migrations unless a metaphor-led cover is intentional.
@@ -225,15 +228,16 @@ For code or component changes, also run `pnpm lint`.
 
 State exactly what validation ran and any gaps.
 
-### 9. Publish As A Draft PR
+### 9. Publish As A PR
 
 When publishing is requested as part of the task:
 
-- Use `github:yeet` for the PR flow.
+- Use `github-pr-chain` for the PR flow.
+- Follow `blog-media-storage` to sync reviewed changes for the target slug when public asset publication is authorized. Check the manifest with `pnpm assets:check --strict --slug <slug>`. Report pending assets for a private draft.
 - Check whether a PR already exists for the branch before creating a new one.
-- Commit only scoped files for the blog, `refs/<slug>` source packet, image assets, social post file, and any necessary references/components.
+- Commit only scoped files for the blog, `refs/<slug>` source packet, reviewed media manifest entries, requested social post file, and any necessary references/components.
 - Do not include unrelated generated files, scratch files, plans, or unrelated local changes.
-- Open the PR as a draft unless the user explicitly asks for ready-for-review.
+- Open the PR as ready for review.
 
 The PR description should include:
 
@@ -241,7 +245,7 @@ The PR description should include:
 ## Summary
 
 - Added `<title>` as a new Ylang Labs blog post.
-- Added blog visual assets and cropped card/header images.
+- Updated the media manifest for the published card, header and figures.
 - Added social post variations for launch copy.
 
 ## Social Post Options

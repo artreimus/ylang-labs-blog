@@ -1,10 +1,9 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import Image from 'next/image'
+import Image from '@/components/Image'
 import Link from '@/components/Link'
-import { CoreContent } from 'pliny/utils/contentlayer'
-import type { Blog } from 'contentlayer/generated'
+import type { BlogSummary } from 'app/catalog'
 import { formatDate } from 'pliny/utils/formatDate'
 import siteMetadata from '@/data/siteMetadata'
 import EmptyView from '@/components/EmptyView'
@@ -18,22 +17,10 @@ interface PaginationProps {
 }
 
 interface BlogCardLayoutProps {
-  posts: CoreContent<Blog>[]
+  posts: BlogSummary[]
   title: string
   pagination?: PaginationProps
   description?: string
-}
-
-function getDisplayImage(post: CoreContent<Blog>) {
-  if (Array.isArray(post.images) && post.images.length > 0) {
-    return post.images[0]
-  }
-
-  if (post.cardImage) {
-    return post.cardImage
-  }
-
-  return null
 }
 
 export default function BlogCardLayout({
@@ -47,16 +34,16 @@ export default function BlogCardLayout({
   const filteredBlogPosts = useMemo(() => {
     if (!searchValue) return posts
 
-    const lowerSearch = searchValue.toLowerCase()
+    const lowerSearch = searchValue.trim().toLowerCase()
     return posts.filter((post) => {
-      const searchContent = post.title + post.summary + post.tags?.join(' ')
+      const searchContent = [post.title, post.summary, ...post.tags].join(' ')
       return searchContent.toLowerCase().includes(lowerSearch)
     })
   }, [posts, searchValue])
 
   const currentPage = pagination?.currentPage ?? 1
   const pageStart = BLOGS_PER_PAGE * (currentPage - 1)
-  const displayPosts = searchValue
+  const displayPosts = searchValue.trim()
     ? filteredBlogPosts
     : filteredBlogPosts.slice(pageStart, pageStart + BLOGS_PER_PAGE)
 
@@ -114,10 +101,10 @@ export default function BlogCardLayout({
             />
           </div>
         ) : (
-          displayPosts.map((post) => {
+          displayPosts.map((post, index) => {
             const { slug, title: postTitle, summary, date, readingTime, tags = [] } = post
             const formattedDate = formatDate(date, siteMetadata.locale)
-            const displayImage = getDisplayImage(post)
+            const displayImage = post.image
 
             return (
               <article
@@ -134,6 +121,7 @@ export default function BlogCardLayout({
                 <div className="flex flex-1 flex-col gap-5">
                   {displayImage && (
                     <Link
+                      prefetch={false}
                       href={`/blogs/${slug}`}
                       className="group relative block overflow-hidden rounded-xl border border-gray-200 bg-gray-50 transition hover:-translate-y-1 hover:border-gray-300 hover:shadow-lg dark:border-gray-800 dark:bg-gray-900 dark:hover:border-gray-700"
                     >
@@ -144,7 +132,7 @@ export default function BlogCardLayout({
                           fill
                           className="object-cover transition duration-500 group-hover:scale-105"
                           sizes="(min-width: 1024px) 640px, 100vw"
-                          priority={false}
+                          loading={index === 0 ? 'eager' : 'lazy'}
                         />
                       </div>
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
@@ -153,6 +141,7 @@ export default function BlogCardLayout({
 
                   <div className="flex flex-col gap-3">
                     <Link
+                      prefetch={false}
                       href={`/blogs/${slug}`}
                       className="text-2xl font-semibold leading-snug text-gray-900 transition hover:text-gray-600 dark:text-gray-100 dark:hover:text-gray-300"
                     >
@@ -173,8 +162,9 @@ export default function BlogCardLayout({
                       <CardTag key={tag} text={tag} />
                     ))}
                     <Link
+                      prefetch={false}
                       href={`/blogs/${slug}`}
-                      className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-primary-600 transition hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-300 max-md:ml-0"
+                      className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-primary-800 transition hover:text-primary-900 dark:text-primary-400 dark:hover:text-primary-300 max-md:ml-0"
                     >
                       Read Blog
                       <svg
@@ -200,7 +190,7 @@ export default function BlogCardLayout({
         )}
       </section>
 
-      {pagination && pagination.totalPages > 1 && !searchValue && (
+      {pagination && pagination.totalPages > 1 && !searchValue.trim() && (
         <div className="mt-12">
           <BlogPagination currentPage={pagination.currentPage} totalPages={pagination.totalPages} />
         </div>

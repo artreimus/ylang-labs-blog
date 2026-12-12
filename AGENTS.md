@@ -14,6 +14,7 @@ This repo is the Ylang Labs content platform: a Next.js App Router site backed b
   - `blog-publishing-workflow` when asked to turn a blog idea or draft into a complete post with optional artwork, blog assets, social copy, and PR publication.
   - `blog-writing-guide` as the primary Ylang Labs writing, rewriting, editing, and editorial review standard for blog posts.
   - `blog-factuality-review` when asked to review, critique, fact-check, validate, or assess publication readiness for Ylang Labs blog drafts.
+  - `blog-media-storage` for local media overrides, Vercel Blob sync, offline downloads and pre-publication checks for posts and projects.
   - `blog-mdx-authoring` for creating or structuring new blog posts.
   - `oil-painting-image-generator` for oil-painting-style generated artwork and normal generated blog cover artwork, `cardImage.png`, `blogHeader.png`, and source artwork unless the user explicitly requests a different cover style.
   - `blog-oil-logo-art` for reusable cover packages that combine an oil-painting source, an official technology logo overlay, Ylang watermarking, and final card/header/post crops.
@@ -41,6 +42,9 @@ This repo is the Ylang Labs content platform: a Next.js App Router site backed b
 - Lint with `pnpm lint`.
 - Run unit tests with `pnpm test:unit`.
 - Analyze bundle output with `pnpm analyze`.
+- Check delivery media with `pnpm assets:check`. Use `--strict` on the clean release checkout.
+- Pull optional local copies with `pnpm assets:pull --slug <slug>`. Omit the slug to download all published files.
+- Publish reviewed media with `pnpm assets:sync --slug <slug>`. This makes files public immediately.
 
 Use `pnpm` because `package.json` pins `pnpm@9.12.2`. Do not switch package managers or edit lockfiles manually.
 
@@ -54,13 +58,23 @@ Use `pnpm` because `package.json` pins `pnpm@9.12.2`. Do not switch package mana
   - `data/projects/*.mdx` for project showcases.
   - `data/authors/*.mdx` for author profiles.
   - `data/company/*.mdx` for company metadata.
-  - `data/siteMetadata.js`, `data/headerNavLinks.ts`, `data/teamMembers.ts`, and `data/references-data.bib` for global site data.
-- `public/static/images/` contains all committed static assets:
+  - `data/siteMetadata.js`, `data/headerNavLinks.ts`, and `data/references-data.bib` for global site data.
+- `data/media-manifest.json` maps logical paths to SHA-256 hashes, byte counts and image dimensions. `data/media.js` resolves published media on the server.
+- `public/static/images/` contains local overrides and Git-managed site assets. The paths below are used for authoring.
   - `public/static/images/blogs/<slug>/` for blog artwork and figures.
   - `public/static/images/projects/<slug>/` for project screenshots, demos, and diagrams.
   - `public/static/images/avatars/` for author photos.
 - `contentlayer.config.ts` defines the canonical content schemas, computed fields, MDX plugin pipeline, tag JSON generation, and search-index generation.
 - `DESIGN.md` documents the Ylang Labs design system. Follow it for colors, typography, dark mode, spacing, cards, and editorial tone.
+
+## Media storage and publication
+
+Read [the media guide](docs/media-and-development.md) and use [blog-media-storage](.agents/skills/blog-media-storage/SKILL.md) when working with media.
+
+- Keep absolute site paths in MDX. A clean checkout reads published images and videos from Vercel Blob without credentials. Local files override the manifest on startup. Restart the dev server after adding or removing overrides.
+- Only download files when needed. Pull preserves local edits. Keep backups of original artwork outside the public tree. Git tracks site assets and SVGs. New blog and project rasters, demos and working files are ignored.
+- During authorized publication, inspect `pnpm assets:check --slug <slug>`, sync only the reviewed non-draft slug, then run `pnpm assets:check --strict --slug <slug>`. Never publish a private draft, unrelated changes, masters, or unpublished media merely to make a check pass. Public Blob URLs are accessible even if a preview requires login.
+- Include only the matching manifest changes and MDX in a requested content commit. Keep credentials, downloads and managed binaries out of Git. CI and deployments validate the manifest without uploads. Never delete old Blob versions as part of a normal sync.
 
 ## Contentlayer Contracts
 
@@ -118,7 +132,7 @@ Blog layout options:
 
 Blog asset standards:
 
-- Store assets in `public/static/images/blogs/<slug>/`.
+- Prepare local overrides in `public/static/images/blogs/<slug>/`.
 - Use `cardImage.png` for listing/card thumbnails.
 - Use `blogHeader.png` for the post banner.
 - Use `source-artwork.png` as the reusable master artwork for generated/cropped blog art. Keep it square (`1:1`), ideally `1536x1536` or larger when the generation tool allows it, unless the user explicitly requests another source format.
@@ -170,7 +184,8 @@ tags: ['AI/ML', 'Agents']
 lastmod: 'YYYY-MM-DD'
 draft: false
 description: 'Short project description for cards, SEO, and layout sidebar.'
-image: '/static/images/projects/<slug>/demo.gif'
+image: '/static/images/projects/<slug>/main-interface.png'
+video: '/static/images/projects/<slug>/demo.mp4'
 cardImage: '/static/images/projects/<slug>/main-interface.png'
 imageTheme: 'black'
 authors: ['arthur-reimus']
@@ -180,15 +195,15 @@ demo: 'https://example.com'
 ---
 ```
 
-Supported project fields are defined in `contentlayer.config.ts`: `title`, `date`, `tags`, `lastmod`, `draft`, `description`, `image`, `cardImage`, `imageTheme`, `authors`, `layout`, `github`, and `demo`.
+Supported project fields are defined in `contentlayer.config.ts`: `title`, `date`, `tags`, `lastmod`, `draft`, `description`, `image`, `video`, `cardImage`, `imageTheme`, `authors`, `layout`, `github`, and `demo`.
 
 Project asset standards:
 
-- Store assets in `public/static/images/projects/<slug>/`.
-- Use `image` for the primary hero/demo media shown in `ProjectLayout`.
+- Prepare local overrides in `public/static/images/projects/<slug>/`.
+- Use `image` for the still hero, video poster and social image. Use optional `video` for an MP4 or WebM demo.
 - Use `cardImage` for project listing cards; if absent, listings fall back to `image`.
 - Prefer real product screenshots, demos, architecture images, and concise diagrams over abstract decoration.
-- Use descriptive filenames like `main-interface.png`, `architecture.png`, `demo.gif`, or `session.png`.
+- Use descriptive filenames like `main-interface.png`, `architecture.png`, `demo.mp4`, or `session.png`.
 
 Project content standards:
 
@@ -203,7 +218,7 @@ Project content standards:
 - Author slugs must match `authors: [...]` values in blog and project frontmatter.
 - Author avatar paths should point into `/static/images/avatars/`.
 - Company metadata lives in `data/company/default.mdx`.
-- Team-member and navigation changes belong in `data/teamMembers.ts` and `data/headerNavLinks.ts`.
+- Navigation changes belong in `data/headerNavLinks.ts`. The former team route is retired.
 
 ## MDX Components
 
@@ -269,7 +284,7 @@ Blog-specific components live under `components/blogs/<slug>/`. Keep new post-sp
 For content-only changes:
 
 - Confirm frontmatter matches `contentlayer.config.ts`.
-- Confirm referenced images exist under `public/static/images/...`.
+- Confirm each referenced image resolves from the manifest or a local file. Run the scoped media check for changed delivery assets.
 - Confirm blog drafts stay at 5 minutes or less by default, or explicitly note that the user approved a longer post.
 - Before finalizing any new or materially changed blog post, use an available sub-agent to run an independent `blog-factuality-review` pass, then address or explicitly report the review findings. For beginner-facing explainers, include a teach-back of the mechanisms, transitions, and figure fit; label simulated comprehension reviews honestly. Recheck fixes against the final draft rather than reusing approval of an earlier version.
 - Run `pnpm build` when feasible, especially for new MDX, citations, components, or route-visible content.
@@ -308,6 +323,6 @@ Always state which validation ran and any validation that could not be run.
 - Before committing, inspect `git diff --cached --name-status` and reject accidental support artifacts such as `PLAN_*.md`, `posts/*-options.md`, `.DS_Store`, `.tmp`, `.bak`, `.orig`, `.rej`, `.next/`, `coverage/`, `test-results/`, and ignored generated files.
 - Treat `posts/social-media-<slug>.md` as publishable only when social launch copy is explicitly requested or the task is an end-to-end publishing package. Otherwise leave it untracked locally or remove it during cleanup.
 - Treat `refs/<slug>/README.md` as a publication-safe source log only when it lists visible/supporting sources for a sourced post. Do not commit private `refs` scratch files such as `deep-research.md`, transcript-derived notes, raw extracts, prompt transcripts, or image-generation prompts unless the user explicitly approves them for repo visibility.
-- For blog publication or cleanup PRs, compare `data/blogs/<slug>.mdx` with `public/static/images/blogs/<slug>/`, `refs/<slug>/`, and `posts/social-media-<slug>.md` on the target branch. Remove orphaned asset folders, stale social-copy files, and obsolete source packets only after confirming the matching MDX is absent or no longer references them.
+- For blog publication or cleanup PRs, compare `data/blogs/<slug>.mdx` with `data/media-manifest.json`, local overrides under `public/static/images/blogs/<slug>/`, `refs/<slug>/`, and `posts/social-media-<slug>.md` on the target branch. Remove orphaned asset folders, stale social-copy files, and obsolete source packets only after confirming the matching MDX is absent or no longer references them.
 - Keep generated churn such as `next-env.d.ts`, `app/*-tag-data.json`, and `public/search.json` out of commits unless the generated output is an intentional part of the task.
 - If unrelated files are already dirty, mention that they were left untouched.
