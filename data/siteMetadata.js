@@ -3,7 +3,8 @@ const siteMetadata = {
   title: 'Ylang Labs',
   author: 'Ylang Labs',
   headerTitle: 'Ylang Labs',
-  description: 'A place to read, write, and deepen your understanding of AI engineering.',
+  description:
+    'Learn how to build and evaluate AI systems with hands-on guides, research explainers and open source projects from Ylang Labs.',
   language: 'en-us',
   theme: 'light', // system, dark or light
   siteUrl: 'https://ylanglabs.com',

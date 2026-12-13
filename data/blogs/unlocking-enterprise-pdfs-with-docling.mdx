@@ -1,7 +1,7 @@
 ---
 title: 'Unlocking Enterprise PDFs with Docling'
 date: '2025-10-26'
-tags: ['AI/ML']
+tags: ['AI/ML', 'RAG']
 draft: false
 summary: 'Docling unlocks enterprise PDFs by converting them into a structured DoclingDocument with layout-aware pipelines, DocTags, and integrations that keep provenance intact for downstream AI and automation workflows.'
 authors: ['arthur-reimus']
@@ -66,7 +66,7 @@ result = DocumentConverter().convert("reports/sustainability.pdf")
 doc = result.document  # DoclingDocument
 ```
 
-Treat the DoclingDocument as a document DOM: traverse it to build custom chunkers, attach enrichments, redact PII by location, or generate breadcrumbs for RAG responses without re-running the converter.
+Treat the DoclingDocument as a document DOM: traverse it to build custom chunkers, attach enrichments, redact PII by location, or generate breadcrumbs for [RAG](/blogs/rag-triad-building-trust-in-rag-through-systematic-evaluation) responses without re-running the converter.
 
 ## Docling Pipelines
 

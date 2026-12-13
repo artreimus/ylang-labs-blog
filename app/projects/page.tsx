@@ -3,7 +3,12 @@ import { projects } from 'app/catalog'
 import { genPageMetadata } from 'app/seo'
 import { PROJECTS_PER_PAGE } from '@/components/lib/pagination'
 
-export const metadata = genPageMetadata({ title: 'Projects', url: '/projects' })
+export const metadata = genPageMetadata({
+  title: 'Open Source AI Projects',
+  description:
+    'Explore working AI applications, from research assistants to diagram generators, with demos, source code and setup instructions.',
+  url: '/projects',
+})
 
 export default function ProjectsPage() {
   const pageNumber = 1

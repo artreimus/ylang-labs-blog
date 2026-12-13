@@ -1,44 +1,15 @@
-'use client'
+const basePath = process.env.BASE_PATH || ''
 
-import { useTheme } from 'next-themes'
-import { useEffect, useState } from 'react'
-import Image from 'next/image'
-
-const DynamicLogo = () => {
-  const { theme, resolvedTheme } = useTheme()
-  const [currentTheme, setCurrentTheme] = useState('light')
-
-  useEffect(() => {
-    if (theme === 'system') {
-      setCurrentTheme(resolvedTheme || 'light')
-    } else {
-      setCurrentTheme(theme || 'light')
-    }
-  }, [theme, resolvedTheme])
-
+export default function DynamicLogo() {
   return (
-    <div className="relative flex h-10 items-center">
-      {currentTheme === 'dark' ? (
-        <Image
-          src="/static/images/logo-dark.svg"
-          alt="Ylang Labs Logo"
-          width={180}
-          height={40}
-          className="h-10 w-auto object-contain"
-          priority
+    <div role="img" aria-label="Ylang Labs Logo" className="h-10 w-[180px]">
+      {(['light', 'dark'] as const).map((theme) => (
+        <div
+          key={theme}
+          className={`h-full bg-contain bg-center bg-no-repeat ${theme === 'light' ? 'dark:hidden' : 'hidden dark:block'}`}
+          style={{ backgroundImage: `url("${basePath}/static/images/logo-${theme}.svg")` }}
         />
-      ) : (
-        <Image
-          src="/static/images/logo-light.svg"
-          alt="Ylang Labs Logo"
-          width={180}
-          height={40}
-          className="h-10 w-auto object-contain"
-          priority
-        />
-      )}
+      ))}
     </div>
   )
 }
-
-export default DynamicLogo

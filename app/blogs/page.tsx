@@ -3,7 +3,12 @@ import { posts } from 'app/catalog'
 import { genPageMetadata } from 'app/seo'
 import { BLOGS_PER_PAGE } from '@/components/lib/pagination'
 
-export const metadata = genPageMetadata({ title: 'Blog', url: '/blogs' })
+export const metadata = genPageMetadata({
+  title: 'AI Engineering Blog',
+  description:
+    'Read practical guides to AI agents, language model training, retrieval, inference and evaluation.',
+  url: '/blogs',
+})
 
 export default function BlogPage() {
   const pageNumber = 1

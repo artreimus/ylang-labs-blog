@@ -2,7 +2,7 @@
 title: 'How large language models are trained'
 date: '2026-11-15'
 lastmod: '2026-11-15'
-tags: ['AI/ML', 'Generative AI']
+tags: ['AI/ML', 'Generative AI', 'Model Training']
 draft: false
 summary: 'How pre-training, demonstrations, and reinforcement learning shape an LLM, from the first parameter update to evaluating a useful assistant.'
 tldr: |
@@ -240,7 +240,7 @@ The verifier only needs to supply a score. The training program calculates gradi
 
 This approach has real limits. If every attempt receives the same reward, there is no within-group signal about which was better. A score for a whole answer also does not establish that every intermediate step was sound. Weak tests can reward shortcuts, and improving the rewarded skill can come at the expense of other behavior.
 
-Reasoning does not require every model to undergo RL. Prompting and demonstrations can also elicit or teach step-by-step problem solving. **Distillation** trains a student model on outputs from a more capable teacher; the DeepSeek-R1 work includes students trained this way through SFT. At inference, a model may also spend more computation generating intermediate work before answering. That additional computation uses its trained parameters without ordinarily changing them.
+Reasoning does not require every model to undergo RL. Prompting and demonstrations can also elicit or teach step-by-step problem solving. **Distillation** trains a student model on outputs from a more capable teacher; the [DeepSeek-R1](/blogs/a-deep-dive-into-deepseek-r1-the-open-source-challenger-using-reinforcement-learning) work includes students trained this way through SFT. At inference, a model may also spend more computation generating intermediate work before answering. That additional computation uses its trained parameters without ordinarily changing them.
 
 ## Making training practical
 

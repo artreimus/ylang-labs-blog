@@ -21,7 +21,7 @@ Past a certain scale, reliability is not just a model problem. It is a context p
 
 Brad Abrams' Code w/ Claude 2026 session, ["Getting more out of the Claude Platform"](https://claude.com/code-with-claude/session/sf-getting-more-out-of-the-claude-platform), made that operational side concrete. The pattern is simple: cache what repeats, retrieve what is needed, filter what comes back, compact what gets old, and ask a stronger model only when the decision deserves it.
 
-Context engineering is the discipline behind that pattern. It decides what deserves to be in the model's active context, what should be retrieved just in time, what should be summarized, and what should stay outside the prompt entirely.
+[Context engineering](/blogs/context-engineering-for-ai-agents) is the discipline behind that pattern. It decides what deserves to be in the model's active context, what should be retrieved just in time, what should be summarized, and what should stay outside the prompt entirely.
 
 **The production pattern: cache, search, execute, compact, advise.** Cache the stable prefix, search the tool catalog, execute against bulky data outside the prompt, compact old turns into durable task state, and call an advisor model when the decision deserves stronger reasoning.
 
