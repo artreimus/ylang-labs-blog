@@ -1,0 +1,113 @@
+---
+title: 'Unhobble Your Agent'
+date: '2026-12-13'
+tags: ['AI/ML', 'Agents']
+draft: false
+summary: 'We spent years learning how to give AI better instructions. As models get smarter, some of our best prompting habits can make agents do more work for the same result.'
+tldr: |
+  - Anthropic shortened Claude Code’s system prompt by over 80% for newer models and saw no measurable drop on its coding tests.
+  - A reminder that once helped an agent catch mistakes can now make it repeat work it already did.
+  - When you upgrade, test which instructions you can retire. Keep the goals, permissions and checks that still matter.
+authors: ['arthur-reimus']
+cardImage: '/static/images/blogs/unhobbling-agent-harnesses/cardImage.png'
+images: ['/static/images/blogs/unhobbling-agent-harnesses/blogHeader.png']
+imageTheme: 'white'
+layout: 'PostBanner'
+---
+
+When Anthropic adapted its coding assistant, Claude Code, for newer models, the team cut **more than 80% of its system prompt**. Those are the instructions the assistant gets before you even type a request. On the team’s coding tests, models including Opus 5 and Fable 5 showed no measurable drop in performance.
+
+For years, getting better results from AI meant learning how to give it better instructions. We learned to ask it to think step by step, double-check its work and follow a plan. When a trick worked, we saved it for next time.
+
+Then we switched to smarter models and kept the same instructions. **How many of them are still helping?**
+
+## What happens when the model learns to do it on its own?
+
+In 2022, researchers showed that starting an answer with “Let’s think step by step” helped some AI models solve arithmetic problems they often got wrong. It was a compelling reason to learn prompt engineering, the practice of figuring out how to ask a model for better results.
+
+Consider another familiar prompt, “Double-check your work.” Earlier versions of Claude sometimes declared a task finished without checking the result. Anthropic found that starting with Opus 5, Claude began checking its work even when nobody asked.
+
+You might stop typing that reminder in a chat. But if you saved it as a standing instruction for an **AI agent**, it can follow you through every model upgrade.
+
+An agent can take actions, like looking up an order or running a test. The software around the model gives it instructions, runs the tools it asks for and returns the results. That software is the **agent harness**. When the harness requires the same steps on every task, even a model that knows a shorter route has to take the long one.
+
+Giving the agent room to use that judgment by removing outdated constraints is called **unhobbling**.
+
+## A short instruction can create a lot of work
+
+The expensive part of “check again” can be what happens next. The agent has to ask a tool for information, wait for the result and read it before it can answer. Each extra request can take time and add to the bill.
+
+In a customer support simulation, Anthropic gave Claude Opus 5.5 a rule. Every time the agent issued a refund or escalated a case, it had to look up the order again.
+
+<Image
+  alt="One refund path ends after the refund. The other requires an extra order lookup before it can finish."
+  src="/static/images/blogs/unhobbling-agent-harnesses/repeat-lookup.png"
+  width={1774}
+  height={887}
+  className="mx-auto rounded-md"
+/>
+
+<DiagramSubtitle figureNumber={1}>
+  The yellow step shows the extra lookup required after a refund.
+</DiagramSubtitle>
+
+Across 44 tickets, the extra rule raised average cost per ticket by **about 23%**. The team saw no improvement in performance on that test.
+
+So when would a second lookup be worth it? If the refund tool only says “Request received,” the agent still needs to find out whether the refund went through. If it returns a receipt confirming success, the agent may already have the evidence it needs.
+
+That’s a decision a capable agent can make if you give it the goal.
+
+> Tell the customer a refund is complete only when you have confirmation.
+
+## What a smarter model still needs from you
+
+An agent might know how to check a refund. How much is it allowed to refund? Who has to approve it? A better model won’t know your company’s policy unless you give it that information.
+
+Some rules matter enough to enforce in software. If a refund needs a manager’s approval, the refund tool should refuse to process it until approval arrives. That leaves the agent free to work out what happened while keeping the decision with the right person.
+
+When you revisit an old rule, ask **whether you wrote it because the model needed help or because you still need the guarantee.**
+
+## Try removing one rule
+
+Pick a prompt you’ve carried across model upgrades. Save a copy and remove one instruction you suspect the model has outgrown. Give both versions to the same new model in separate sessions with the same task, tools and permissions.
+
+<Image
+  alt="Run the same model and task with and without one rule, then compare the results."
+  src="/static/images/blogs/unhobbling-agent-harnesses/model-upgrade-test.png"
+  width={1774}
+  height={887}
+  className="mx-auto rounded-md"
+/>
+
+<DiagramSubtitle figureNumber={2}>
+  Keeping the model fixed helps you see what the instruction contributes.
+</DiagramSubtitle>
+
+Try the easy case and the one that originally went wrong. For the refund example, use two simulated orders, one with a receipt and one still pending. Does the agent skip the extra lookup when it has confirmation? Does it still catch the pending refund? Repeat the comparison and check the answers, the work the agent did and what it cost.
+
+## Find old rules with Unhobble
+
+We built [Unhobble](https://skills.sh/artreimus/unhobble/unhobble) to help you find a rule worth testing. The skill guides your agent through the instructions it receives, tracing where each rule comes from and what it protects.
+
+[Review the skill on GitHub](https://github.com/artreimus/unhobble). If you already have a skill named `unhobble`, back it up first. With Node.js installed, run this in your terminal to use Unhobble across projects.
+
+<div className="[&_pre]:whitespace-pre-wrap [&_pre]:pr-12">
+
+```sh
+npx skills add artreimus/unhobble --skill unhobble -g
+```
+
+</div>
+
+Omit `-g` to install it only in the current project. Then try this prompt.
+
+> Use Unhobble to find one rule we may have outgrown. Show me where it comes from and what could go wrong without it. Propose an exact edit and two tasks I can use to test it. Keep approvals and required checks intact. Leave my files unchanged.
+
+For years, the question was “What should I add to this prompt to make the model better?” On your next upgrade, try asking “What can I finally leave out?”
+
+## References
+
+- [The new rules of context engineering for Claude 5 generation models](https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/)
+- [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) by Lance Martin
+- [Large Language Models are Zero-Shot Reasoners](https://arxiv.org/abs/2205.11916)
+- [Matthew Berman on revisiting agent instructions](https://www.youtube.com/watch?v=wxKtyHbCT1w)

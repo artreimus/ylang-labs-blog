@@ -695,6 +695,30 @@
     "width": 1080,
     "height": 1920
   },
+  "/static/images/blogs/unhobbling-agent-harnesses/blogHeader.png": {
+    "sha256": "162c76bbcb8efaa226843a0c25e5710e50a78216a6ba3e7f72210754be7b4dfa",
+    "size": 2368118,
+    "width": 1260,
+    "height": 700
+  },
+  "/static/images/blogs/unhobbling-agent-harnesses/cardImage.png": {
+    "sha256": "6e28a7174663dc1b336c4f92aedf07bcd7a3bddb121ceb00bbd93582bd8234c1",
+    "size": 5504336,
+    "width": 1080,
+    "height": 1920
+  },
+  "/static/images/blogs/unhobbling-agent-harnesses/model-upgrade-test.png": {
+    "sha256": "70024a17e6ee7f9da59605a37fe392ff19277f5379faa39d6239f7314a5d7c48",
+    "size": 1196231,
+    "width": 1774,
+    "height": 887
+  },
+  "/static/images/blogs/unhobbling-agent-harnesses/repeat-lookup.png": {
+    "sha256": "829e6ae093be9d835c485574abde154e4ffe7020a195168fa04dc1d0567cd567",
+    "size": 1263020,
+    "width": 1774,
+    "height": 887
+  },
   "/static/images/blogs/unlocking-enterprise-pdfs-with-docling/architecture.png": {
     "sha256": "e871e4e1f91a0f168d3c1239e3e900da6ab05efad95681a36866d2a697381c1e",
     "size": 467135,
