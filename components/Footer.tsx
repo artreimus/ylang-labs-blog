@@ -23,6 +23,8 @@ export default function Footer() {
     ...headerNavLinks
       .filter((link) => link.href !== '/contact-us')
       .map((link) => ({ label: link.title, href: link.href })),
+    { label: 'Topics', href: '/tags' },
+    { label: 'About', href: '/about' },
     { label: 'Legal', href: '/legal' },
   ]
 

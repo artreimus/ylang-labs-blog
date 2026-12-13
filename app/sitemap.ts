@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { allBlogs, allProjects } from 'contentlayer/generated'
+import { profiles } from './authors/profiles'
 import tagData from './blog-tag-data.json'
 import siteMetadata from '@/data/siteMetadata'
 
@@ -31,6 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'about',
     'contact-us',
     'legal',
+    ...profiles.map(({ author }) => `authors/${author.slug}`),
     ...Object.keys(tagData).map((tag) => `tags/${tag}`),
   ]
   return [

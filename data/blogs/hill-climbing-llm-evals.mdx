@@ -1,7 +1,7 @@
 ---
 title: 'Build Better, Cheaper LLM Agents with Hill Climbing'
 date: '2026-11-08'
-tags: ['AI/ML', 'Agents']
+tags: ['AI/ML', 'Agents', 'AI Evaluation']
 draft: false
 summary: 'Use hill climbing to turn failed traces into measured gains in agent quality and cost. Reuse the same eval when the next model arrives.'
 tldr: |
@@ -84,6 +84,8 @@ Run the current agent several times with the same settings to see how much its s
     Illustrative scores at different token budgets. A useful eval leaves room to improve.
   </figcaption>
 </figure>
+
+For help choosing a grader, compare [pointwise and pairwise evaluation methods](/blogs/llm-evaluation-methods).
 
 ## Hill climb on training failures
 

@@ -1,12 +1,12 @@
 import Link from '@/components/Link'
-import Tag from '@/components/Tag'
-import { slug } from 'github-slugger'
+import { topicFor } from '@/data/topics'
 import tagData from 'app/blog-tag-data.json'
 import { genPageMetadata } from 'app/seo'
 
 export const metadata = genPageMetadata({
-  title: 'Blog Tags',
-  description: 'Blog topics by post count',
+  title: 'AI Engineering Topics',
+  description:
+    'Browse Ylang Labs articles by topic, including AI agents, RAG, security and model evaluation.',
   url: '/tags',
 })
 
@@ -15,31 +15,26 @@ export default async function Page() {
   const tagKeys = Object.keys(tagCounts)
   const sortedTags = tagKeys.sort((a, b) => tagCounts[b] - tagCounts[a])
   return (
-    <>
-      <div className="flex flex-col items-start justify-start divide-y divide-gray-200 dark:divide-gray-700 md:mt-24 md:flex-row md:items-center md:justify-center md:space-x-6 md:divide-y-0">
-        <div className="space-x-2 pb-8 pt-6 md:space-y-5">
-          <h1 className="text-3xl font-extrabold leading-9 tracking-tight text-gray-900 dark:text-gray-100 sm:text-4xl sm:leading-10 md:border-r-2 md:px-6 md:text-6xl md:leading-14">
-            Blog Tags
-          </h1>
-        </div>
-        <div className="flex max-w-lg flex-wrap">
-          {tagKeys.length === 0 && 'No tags found.'}
-          {sortedTags.map((t) => {
-            return (
-              <div key={t} className="mb-2 mr-5 mt-2">
-                <Tag text={t} />
-                <Link
-                  href={`/tags/${slug(t)}`}
-                  className="-ml-2 text-sm font-semibold uppercase text-gray-600 dark:text-gray-300"
-                  aria-label={`View blog posts tagged ${t}`}
-                >
-                  {` (${tagCounts[t]})`}
+    <section className="py-12">
+      <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">AI Engineering Topics</h1>
+      <ul className="mt-8 divide-y divide-gray-200 dark:divide-gray-700">
+        {sortedTags.map((tag) => {
+          const { title, description } = topicFor(tag)
+          return (
+            <li key={tag} className="py-6">
+              <h2 className="text-2xl font-bold tracking-tight">
+                <Link href={`/tags/${tag}`} className="hover:underline">
+                  {title}
                 </Link>
-              </div>
-            )
-          })}
-        </div>
-      </div>
-    </>
+                <span className="ml-3 text-sm font-medium text-secondary-700 dark:text-secondary-400">
+                  {tagCounts[tag]} {tagCounts[tag] === 1 ? 'article' : 'articles'}
+                </span>
+              </h2>
+              <p className="mt-2 max-w-2xl text-gray-600 dark:text-gray-400">{description}</p>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
   )
 }

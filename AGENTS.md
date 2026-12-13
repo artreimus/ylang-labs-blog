@@ -37,7 +37,7 @@ This repo is the Ylang Labs content platform: a Next.js App Router site backed b
 
 - Install dependencies with `pnpm install`.
 - Start local development with `pnpm dev`.
-- Build with `pnpm build`.
+- Build with `pnpm build`. Run `node scripts/check-seo.mjs` against the production build to verify metadata, headings, internal links and sitemap reachability.
 - Serve a production build with `pnpm serve`.
 - Lint with `pnpm lint`.
 - Run unit tests with `pnpm test:unit`.
@@ -122,7 +122,7 @@ layout: 'PostBanner'
 ---
 ```
 
-Supported blog fields are defined in `contentlayer.config.ts`: `title`, `date`, `tags`, `lastmod`, `draft`, `summary`, `tldr`, `images`, `cardImage`, `imageTheme`, `authors`, `layout`, `bibliography`, and `canonicalUrl`.
+Supported blog fields are defined in `contentlayer.config.ts`: `title`, `seoTitle`, `date`, `tags`, `lastmod`, `draft`, `summary`, `tldr`, `images`, `cardImage`, `imageTheme`, `authors`, `layout`, `bibliography`, and `canonicalUrl`.
 
 Blog layout options:
 
@@ -168,6 +168,9 @@ Blog writing standards:
 - Do not add a manual "Key Takeaways" section to the article body when using `PostBanner`; the layout already renders `tldr` or `summary` as "Key Takeaways".
 - For formal references, add entries to `data/references-data.bib`, set `bibliography: references-data.bib`, and cite with `[@citationKey]`.
 - A final manual `## References` section is the default for standalone explainers; use formal citations when requested or otherwise needed.
+- Use optional `seoTitle` when an editorial title needs context in search. Keep `title` for the visible headline and sharing. The site appends the brand automatically.
+- Link relevant phrases to published articles using `/blogs/<slug>`. The page layout provides the H1. Start MDX sections at H2 for blogs and projects.
+- Topic descriptions live in `data/topics.ts`. Profiles at `/authors/<slug>` appear only for credited authors of published work.
 - Keep `summary` concise for listing/search/SEO. Use `tldr` for multi-bullet takeaways in `PostBanner`.
 
 ## Project Standards
