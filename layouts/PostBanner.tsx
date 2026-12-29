@@ -1,3 +1,4 @@
+import { imageSource } from '@/data/media'
 import { ReactNode } from 'react'
 import Image from '@/components/Image'
 import Bleed from 'pliny/ui/Bleed'
@@ -40,7 +41,7 @@ export default function PostBanner({ content, authorDetails, next, prev, childre
               <Bleed>
                 <div className="relative aspect-[2/1] w-full">
                   <Image
-                    src={displayImage}
+                    src={imageSource(displayImage)}
                     alt={title}
                     fill
                     sizes="100vw"

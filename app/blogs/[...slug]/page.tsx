@@ -4,7 +4,7 @@ import { authorSchema } from 'app/authors/profiles'
 import { JsonLd } from 'app/seo'
 import 'katex/dist/katex.css'
 
-import { assetUrl } from '@/data/media'
+import { socialUrl } from '@/data/media'
 import { components } from '@/components/MDXComponents'
 import { MDXLayoutRenderer } from 'pliny/mdx-components'
 import { sortPosts, coreContent, allCoreContent } from 'pliny/utils/contentlayer'
@@ -50,7 +50,7 @@ export async function generateMetadata({
   const modifiedAt = new Date(post.lastmod || post.date).toISOString()
   const authors = authorDetails.map((author) => author.name)
   const imageList = imageListFor(post)
-  const ogImages = imageList.map((img) => new URL(assetUrl(img), siteMetadata.siteUrl).href)
+  const ogImages = imageList.map((img) => new URL(socialUrl(img), siteMetadata.siteUrl).href)
 
   const postUrl = `${siteMetadata.siteUrl}/${post.path}`
 
@@ -103,10 +103,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
     const authorResults = allAuthors.find((p) => p.slug === author)
     return coreContent(authorResults as Authors)
   })
-  const mainContent = { ...coreContent(post), images: imageListFor(post).map(assetUrl) }
+  const mainContent = { ...coreContent(post), images: imageListFor(post) }
   const jsonLd = {
     ...post.structuredData,
-    image: new URL(assetUrl(post.structuredData.image), siteMetadata.siteUrl).href,
+    image: new URL(socialUrl(post.structuredData.image), siteMetadata.siteUrl).href,
     mainEntityOfPage: post.canonicalUrl || post.structuredData.url,
     publisher: { '@type': 'Organization', name: siteMetadata.title, url: siteMetadata.siteUrl },
     author: authorDetails.map(authorSchema),

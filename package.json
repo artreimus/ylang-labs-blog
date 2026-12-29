@@ -15,7 +15,7 @@
     "prepare": "husky",
     "assets:check": "node scripts/assets.mjs --check",
     "assets:pull": "node scripts/assets.mjs --pull",
-    "assets:sync": "node --env-file-if-exists=.env.local scripts/assets.mjs --sync",
+    "assets:sync": "node scripts/assets.mjs --sync",
     "build:site": "cross-env INIT_CWD=$PWD next build --webpack && cross-env NODE_OPTIONS='--experimental-json-modules' node ./scripts/postbuild.mjs",
     "typecheck": "tsc --noEmit --tsBuildInfoFile .next/cache/typecheck.tsbuildinfo"
   },
@@ -89,7 +89,6 @@
     "@types/react": "^19.1.10",
     "@typescript-eslint/eslint-plugin": "^8.50.1",
     "@typescript-eslint/parser": "^8.50.1",
-    "@vercel/blob": "^2.9.0",
     "cross-env": "^7.0.3",
     "eslint": "^9.39.2",
     "eslint-config-next": "16.1.1",
@@ -102,6 +101,7 @@
     "prettier": "^3.0.0",
     "prettier-plugin-tailwindcss": "^0.5.11",
     "remark-mdx": "^3.1.1",
+    "sharp": "^0.35.6",
     "ts-node": "^10.9.2",
     "typescript": "^5.1.3"
   },

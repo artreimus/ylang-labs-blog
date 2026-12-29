@@ -1,3 +1,4 @@
+import { imageSource } from '@/data/media'
 import { notFound } from 'next/navigation'
 import Image from '@/components/Image'
 import Link from '@/components/Link'
@@ -47,7 +48,7 @@ export default async function ProfilePage({ params }: Props) {
       <header className="flex items-center gap-5">
         {author.avatar && (
           <Image
-            src={author.avatar}
+            src={imageSource(author.avatar)}
             alt=""
             width={88}
             height={88}

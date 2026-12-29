@@ -1,3 +1,4 @@
+import { imageSource } from '@/data/media'
 import Image from '@/components/Image'
 import Link from '@/components/Link'
 import { CoreContent } from 'pliny/utils/contentlayer'
@@ -13,7 +14,7 @@ export default function Author({ author, className = '' }: AuthorProps) {
     <li className={`flex items-center space-x-2 ${className}`}>
       {author.avatar && (
         <Image
-          src={author.avatar}
+          src={imageSource(author.avatar)}
           width={38}
           height={38}
           alt=""

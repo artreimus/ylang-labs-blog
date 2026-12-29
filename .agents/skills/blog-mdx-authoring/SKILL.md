@@ -10,7 +10,7 @@ This skill guides you through creating a new blog post for the `ylang-labs-blog`
 ## 1. Prerequisites
 
 - Blog posts are stored in `data/blogs/*.mdx`.
-- Author images locally in `public/static/images/blogs/[slug]/`. Use `blog-media-storage` for the Vercel Blob manifest and publication checks.
+- Author images locally in `public/static/images/blogs/[slug]/`. Use `blog-media-storage` for local encoding, the media manifest and publication checks.
 - Blog research and source provenance are stored in `refs/[topic]/`, usually with `[topic]` matching the final blog slug.
 - Authors are defined in `data/authors/*.mdx`.
 - Calendar-tracked posts are represented by GitHub issues and Project items through `.agents/skills/content-calendar-management/SKILL.md`.
@@ -80,7 +80,7 @@ Follow these strict naming conventions for essential blog assets:
 - **`blogHeader.png`**: The large banner image displayed at the top of the post.
 - **Other Images**: Use descriptive names (e.g., `architecture-flow.png`, `benchmark-results.png`).
 
-Keep absolute site paths in MDX. Local delivery files in `public/static/images/blogs/[slug]/` are ignored by Git. Include the reviewed manifest entries when publishing.
+Keep absolute site paths in MDX. Local delivery files in `public/static/images/blogs/[slug]/` are ignored by Git. Include the reviewed manifest entries and matching `public/media/` files when publishing.
 
 Choose the visual that best helps the reader understand or remember the post:
 

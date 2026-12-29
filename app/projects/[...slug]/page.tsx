@@ -3,7 +3,7 @@ import 'katex/dist/katex.css'
 
 import { JsonLd } from 'app/seo'
 import { authorSchema } from 'app/authors/profiles'
-import { assetUrl } from '@/data/media'
+import { socialUrl } from '@/data/media'
 import { components } from '@/components/MDXComponents'
 import { MDXLayoutRenderer } from 'pliny/mdx-components'
 import { sortPosts, coreContent, allCoreContent } from 'pliny/utils/contentlayer'
@@ -38,7 +38,7 @@ export async function generateMetadata({
   if (project.image) {
     imageList = [project.image]
   }
-  const ogImages = imageList.map((img) => new URL(assetUrl(img), siteMetadata.siteUrl).href)
+  const ogImages = imageList.map((img) => new URL(socialUrl(img), siteMetadata.siteUrl).href)
 
   const projectUrl = `${siteMetadata.siteUrl}/${project.path}`
 
@@ -91,11 +91,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
     const authorResults = allAuthors.find((p) => p.slug === author)
     return coreContent(authorResults as Authors)
   })
-  const mainContent = {
-    ...coreContent(project),
-    image: assetUrl(project.image),
-    video: assetUrl(project.video),
-  }
+  const mainContent = coreContent(project)
 
   return (
     <>

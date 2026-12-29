@@ -1,5 +1,5 @@
 import React from 'react'
-import { assetUrl } from '@/data/media'
+import { imageSource } from '@/data/media'
 import { DiagramImage, DiagramSubtitle } from './DiagramComponents'
 
 interface DiagramDisplayProps {
@@ -22,7 +22,8 @@ const DiagramDisplay: React.FC<DiagramDisplayProps> = ({
   return (
     <figure>
       <DiagramImage
-        src={assetUrl(src)}
+        src={imageSource(src)}
+        sizes="(min-width: 1280px) 1024px, 100vw"
         alt={alt}
         width={width}
         height={height}

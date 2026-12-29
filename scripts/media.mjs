@@ -8,7 +8,7 @@ import {
   realpathSync,
   writeFileSync,
 } from 'node:fs'
-import { dirname, resolve } from 'node:path'
+import { dirname, resolve, sep } from 'node:path'
 import matter from 'gray-matter'
 import imageSize from 'image-size'
 import { remark } from 'remark'
@@ -18,8 +18,8 @@ import remarkMdx from 'remark-mdx'
 import { visit } from 'unist-util-visit'
 import storage from '../data/media.js'
 
-const { blobKey, managed, origin } = storage
-const digest = (bytes) => createHash('sha256').update(bytes).digest('hex')
+const { deliveryPath, managed, video } = storage
+export const digest = (bytes) => createHash('sha256').update(bytes).digest('hex')
 
 const parser = remark().use(remarkMdx).use(remarkGfm).use(remarkMath)
 
@@ -39,9 +39,9 @@ export function references(source) {
     }
     if (node.type !== 'mdxJsxFlowElement' && node.type !== 'mdxJsxTextElement') return
     for (const { name, value } of node.attributes) {
-      if (name !== 'src' && name !== 'href') continue
+      if (name !== 'src' && name !== 'href' && name !== 'poster') continue
       if (typeof value === 'string') paths.push(value)
-      // Inspect static strings only. Never evaluate author expressions while publishing.
+      // Inspect static strings only. Never evaluate author expressions when preparing files.
       const expression = value?.data?.estree?.body[0]?.expression
       if (expression?.type === 'Literal') paths.push(expression.value)
     }
@@ -61,9 +61,11 @@ export function references(source) {
   })
 }
 
-function localFile(root, path) {
+export function localFile(root, path, directory = 'public') {
   const dir = realpathSync(root)
-  const file = resolve(dir, 'public' + path)
+  const file = resolve(dir, directory + path)
+  if (!file.startsWith(resolve(dir, directory) + sep))
+    throw new Error('Invalid media path: ' + path)
   for (let part = file; part !== dir; part = dirname(part)) {
     if (lstatSync(part, { throwIfNoEntry: false })?.isSymbolicLink()) {
       throw new Error('Refusing media symlink: ' + path)
@@ -72,107 +74,157 @@ function localFile(root, path) {
   return file
 }
 
-export function inventory(root = process.cwd(), manifest = {}, slug) {
+// Site portraits and the About logo are tracked sources. Do not include them in a post sync.
+function siteImages(root) {
   const paths = new Set()
-  for (const kind of ['blogs', 'projects']) {
+  for (const kind of ['authors', 'company']) {
     const folder = resolve(root, 'data', kind)
-    for (const file of readdirSync(folder, { recursive: true })) {
-      if (!file.endsWith('.mdx') || (slug && file !== slug + '.mdx')) continue
-      for (const path of references(readFileSync(resolve(folder, file), 'utf8'))) {
-        if (!slug || path.startsWith('/static/images/' + kind + '/' + slug + '/')) paths.add(path)
+    if (!existsSync(folder)) continue
+    for (const file of readdirSync(folder).filter((name) => name.endsWith('.mdx'))) {
+      const { data } = matter.read(resolve(folder, file))
+      const path = kind === 'authors' ? data.avatar : data.logo
+      if (/^\/static\/images\/(?:avatars\/)?[\w-]+\.(png|jpe?g|webp|avif)$/i.test(path))
+        paths.add(path)
+    }
+  }
+  return paths
+}
+
+export function inventory(root = process.cwd(), manifest = {}, slug, siteOnly = false) {
+  const paths = slug ? new Set() : siteImages(root)
+  const previews = new Set()
+  if (!siteOnly) {
+    for (const kind of ['blogs', 'projects']) {
+      const folder = resolve(root, 'data', kind)
+      for (const file of readdirSync(folder, { recursive: true })) {
+        if (!file.endsWith('.mdx') || (slug && file !== slug + '.mdx')) continue
+        const source = readFileSync(resolve(folder, file), 'utf8')
+        const { data } = matter(source)
+        if (data.draft === true) continue
+        for (const path of [data.image, data.images].flat()) {
+          if (typeof path === 'string' && managed(path)) {
+            if (video(path)) throw new Error('Use a still image for social previews: ' + path)
+            previews.add(path)
+          }
+        }
+        for (const path of references(source)) {
+          if (!slug || path.startsWith('/static/images/' + kind + '/' + slug + '/')) paths.add(path)
+        }
       }
     }
   }
   if (slug && !paths.size) throw new Error('No non-draft delivery media for ' + slug)
   return [...paths].sort().map((path) => {
-    const file = localFile(root, path)
+    const file = localFile(root, path, managed(path) ? 'public' : 'assets')
+    const social = previews.has(path)
     const previous = manifest[path]
+    if (!managed(path) && !existsSync(file)) throw new Error('Missing site image source: ' + file)
     let entry = previous
     if (existsSync(file)) {
       const bytes = readFileSync(file)
-      entry = { sha256: digest(bytes), size: bytes.length }
-      if (!/\.(mp4|webm)$/i.test(path)) {
-        const { width, height } = imageSize(bytes)
-        Object.assign(entry, { width, height })
+      const sha256 = digest(bytes)
+      const image = !video(path) && imageSize(bytes)
+      if (
+        sha256 !== previous?.sha256 ||
+        (social && !previous.social) ||
+        (image && !previous.variants?.length)
+      ) {
+        entry = { sha256, size: bytes.length }
+        if (image) Object.assign(entry, { width: image.width, height: image.height })
+      } else if (
+        bytes.length !== previous.size ||
+        (image && (image.width !== previous.width || image.height !== previous.height))
+      ) {
+        throw new Error('Source metadata mismatch: ' + path)
       }
     }
     if (!entry) throw new Error('Missing local file and manifest entry: ' + path)
-    return {
-      path,
-      file,
-      entry,
-      size: entry.size,
-      key: blobKey(path, entry),
-      changed: entry.sha256 !== previous?.sha256,
+    if (social && entry === previous && !entry.social) {
+      throw new Error('Restore the original before generating a social preview: ' + path)
     }
+    return { path, file, entry, social, changed: entry !== previous }
   })
 }
 
-async function batches(items, operation) {
-  for (let i = 0; i < items.length; i += 4) {
-    await Promise.all(items.slice(i, i + 4).map(operation))
+export function verifyBytes(bytes, entry, path) {
+  if (bytes.length !== entry.size || digest(bytes) !== entry.sha256) {
+    throw new Error('Size or SHA-256 mismatch: ' + path)
   }
 }
 
-export async function pull(root, manifest, slug, request = fetch) {
-  const entries = Object.entries(manifest).filter(([path]) => !slug || path.split('/')[4] === slug)
-  if (!entries.length) throw new Error('No matching manifest entries')
-  let downloaded = 0
-  await batches(entries, async ([path, entry]) => {
-    const key = blobKey(path, entry)
+// Restore verified originals from an offline backup. Never overwrite a local edit.
+export function pull(root, manifest, slug, from) {
+  if (!from) throw new Error('Provide an offline backup with --from <directory>')
+  const paths = Object.keys(manifest).filter(
+    (path) => managed(path) && (!slug || path.split('/')[4] === slug)
+  )
+  if (!paths.length) throw new Error('No matching manifest entries')
+  let count = 0
+  for (const path of paths) {
     const file = localFile(root, path)
-    if (existsSync(file)) return
-    const response = await request(origin + '/' + key, {
-      redirect: 'error',
-      signal: AbortSignal.timeout(60000),
-    })
-    if (!response.ok) throw new Error('Download failed: ' + response.status + ' ' + path)
-    const bytes = Buffer.from(await response.arrayBuffer())
-    if (bytes.length !== entry.size || digest(bytes) !== entry.sha256)
-      throw new Error('Invalid download: ' + path)
+    if (existsSync(file)) continue
+    const bytes = readFileSync(resolve(from, '.' + path))
+    verifyBytes(bytes, manifest[path], path)
     mkdirSync(dirname(file), { recursive: true })
     writeFileSync(file, bytes, { flag: 'wx' })
-    downloaded++
-  })
-  return downloaded
+    count++
+  }
+  return count
 }
 
-export async function publish(files, { list, put }) {
-  const known = new Map()
-  let cursor
-  do {
-    const page = await list({ prefix: 'ylang/', cursor })
-    for (const blob of page.blobs) {
-      if (new URL(blob.url).origin !== origin) throw new Error('Unexpected Blob store')
-      known.set(blob.pathname, blob)
+function positive(n) {
+  return Number.isSafeInteger(n) && n > 0
+}
+
+export function validateDelivery(root, files) {
+  const outputs = new Map()
+  for (const { path, entry } of files) {
+    const isVideo = video(path)
+    if (!/^[a-f0-9]{64}$/.test(entry.sha256) || !positive(entry.size)) {
+      throw new Error('Invalid source metadata: ' + path)
     }
-    cursor = page.cursor
-  } while (cursor)
-  // This store is already populated. An empty prefix cannot confirm the destination.
-  if (!known.size) throw new Error('Unexpected Blob store: no existing ylang/ objects')
-  const manifest = {}
-  let uploaded = 0
-  async function upload({ path, file, size, key }) {
-    let blob = known.get(key)
-    if (!blob) {
-      const bytes = readFileSync(file)
-      if (!key.startsWith('ylang/' + digest(bytes) + '/')) {
-        throw new Error('Media changed during upload: ' + path)
+    if (
+      !isVideo &&
+      (!positive(entry.width) || !positive(entry.height) || !entry.variants?.length)
+    ) {
+      throw new Error('Missing dimensions or WebP variants: ' + path)
+    }
+    if (entry.social) {
+      const url = deliveryPath(path, entry.social, true)
+      const bytes = readFileSync(localFile(root, url))
+      verifyBytes(bytes, entry.social, url)
+      const { type, width, height } = imageSize(bytes)
+      if (type !== 'jpg' || width !== entry.social.width || height !== entry.social.height) {
+        throw new Error('Invalid social preview: ' + url)
       }
-      blob = await put(key, bytes, {
-        access: 'public',
-        addRandomSuffix: false,
-        allowOverwrite: false,
-        cacheControlMaxAge: 31536000,
-      })
-      known.set(key, blob)
-      uploaded++
+      outputs.set(url, bytes.length)
     }
-    if (blob.url !== origin + '/' + key || (blob.size != null && blob.size !== size)) {
-      throw new Error('Unexpected Blob result for ' + path)
+    let lastWidth = 0
+    for (const variant of isVideo ? [entry] : entry.variants) {
+      const url = deliveryPath(path, variant)
+      const bytes = readFileSync(localFile(root, url))
+      verifyBytes(bytes, variant, url)
+      if (isVideo) {
+        const magic = path.toLowerCase().endsWith('.mp4')
+          ? bytes.toString('ascii', 4, 8) === 'ftyp'
+          : bytes.subarray(0, 4).toString('hex') === '1a45dfa3'
+        if (!magic) throw new Error('Invalid video container: ' + path)
+      } else {
+        const { type, width, height } = imageSize(bytes)
+        if (
+          type !== 'webp' ||
+          width !== variant.width ||
+          height !== variant.height ||
+          width <= lastWidth ||
+          width > entry.width ||
+          Math.abs(height - (width * entry.height) / entry.width) > 1
+        ) {
+          throw new Error('Invalid responsive image dimensions: ' + url)
+        }
+        lastWidth = width
+      }
+      outputs.set(url, bytes.length)
     }
   }
-  await batches([...new Map(files.map((item) => [item.key, item])).values()], upload)
-  for (const { path, entry } of files) manifest[path] = entry
-  return { manifest, uploaded }
+  return outputs
 }

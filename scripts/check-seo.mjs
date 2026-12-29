@@ -4,6 +4,7 @@ import { fromHtmlIsomorphic } from 'hast-util-from-html-isomorphic'
 import { visit } from 'unist-util-visit'
 import { allBlogs, allProjects } from '../.contentlayer/generated/index.mjs'
 import site from '../data/siteMetadata.js'
+import media from '../data/media.js'
 
 const root = '.next/server/app'
 // A local server may cache 404 HTML. Only accept paths emitted by the build.
@@ -36,6 +37,15 @@ for (const path of linked) {
   const tags = []
   visit(tree, 'element', (node) => {
     tags.push(node)
+    const { src, srcSet, poster, imageSrcSet, sizes } = node.properties
+    for (const source of [src, srcSet, poster, imageSrcSet]) {
+      if (source && /\/_next\/image\?|\.blob\.vercel-storage\.com\//i.test(source)) {
+        errors.push(`${path} requests metered media: ${source}`)
+      }
+    }
+    if (node.tagName === 'img' && src?.startsWith('/media/') && (!srcSet || !sizes)) {
+      errors.push(`${path} missing responsive attributes on ${src}`)
+    }
     if (node.tagName !== 'a' || !node.properties.href) return
     const target = new URL(node.properties.href, url)
     if (target.origin !== url.origin) return
@@ -60,6 +70,15 @@ for (const path of linked) {
   if (tags.filter((node) => node.tagName === 'h1').length !== 1) errors.push(`${path} needs one H1`)
   if (document?.draft) errors.push(`${path} links to a draft`)
   if (document) {
+    const hero =
+      document.image ?? (Array.isArray(document.images) ? document.images[0] : document.images)
+    if (hero && media.managed(hero)) {
+      const expectedImage = new URL(media.socialUrl(hero), site.siteUrl).href
+      const og = head.find((node) => node.properties?.property === 'og:image')
+      if (og?.properties.content !== expectedImage || meta('twitter:image') !== expectedImage) {
+        errors.push(`${path} incorrect social preview`)
+      }
+    }
     const schema = tags.find((node) => node.properties.type === 'application/ld+json')
     const article = schema && JSON.parse(schema.children[0].value)
     if (

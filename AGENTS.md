@@ -14,7 +14,7 @@ This repo is the Ylang Labs content platform: a Next.js App Router site backed b
   - `blog-publishing-workflow` when asked to turn a blog idea or draft into a complete post with optional artwork, blog assets, social copy, and PR publication.
   - `blog-writing-guide` as the primary Ylang Labs writing, rewriting, editing, and editorial review standard for blog posts.
   - `blog-factuality-review` when asked to review, critique, fact-check, validate, or assess publication readiness for Ylang Labs blog drafts.
-  - `blog-media-storage` for local media overrides, Vercel Blob sync, offline downloads and pre-publication checks for posts and projects.
+  - `blog-media-storage` for local media overrides, responsive static delivery, offline recovery and pre-publication checks for posts and projects.
   - `blog-mdx-authoring` for creating or structuring new blog posts.
   - `oil-painting-image-generator` for oil-painting-style generated artwork and normal generated blog cover artwork, `cardImage.png`, `blogHeader.png`, and source artwork unless the user explicitly requests a different cover style.
   - `blog-oil-logo-art` for reusable cover packages that combine an oil-painting source, an official technology logo overlay, Ylang watermarking, and final card/header/post crops.
@@ -43,8 +43,8 @@ This repo is the Ylang Labs content platform: a Next.js App Router site backed b
 - Run unit tests with `pnpm test:unit`.
 - Analyze bundle output with `pnpm analyze`.
 - Check delivery media with `pnpm assets:check`. Use `--strict` on the clean release checkout.
-- Pull optional local copies with `pnpm assets:pull --slug <slug>`. Omit the slug to download all published files.
-- Publish reviewed media with `pnpm assets:sync --slug <slug>`. This makes files public immediately.
+- Restore original sources only when needed with `pnpm assets:pull --from <offline-backup> --slug <slug>`.
+- Generate reviewed media locally with `pnpm assets:sync --slug <slug>`. Use `--site` for the tracked portraits and About logo.
 
 Use `pnpm` because `package.json` pins `pnpm@9.12.2`. Do not switch package managers or edit lockfiles manually.
 
@@ -59,11 +59,12 @@ Use `pnpm` because `package.json` pins `pnpm@9.12.2`. Do not switch package mana
   - `data/authors/*.mdx` for author profiles.
   - `data/company/*.mdx` for company metadata.
   - `data/siteMetadata.js`, `data/headerNavLinks.ts`, and `data/references-data.bib` for global site data.
-- `data/media-manifest.json` maps logical paths to SHA-256 hashes, byte counts and image dimensions. `data/media.js` resolves published media on the server.
+- `data/media-manifest.json` records original SHA-256 hashes, byte counts and dimensions separately from the WebP variants and JPEG previews. `data/media.js` resolves published media on the server.
 - `public/static/images/` contains local overrides and Git-managed site assets. The paths below are used for authoring.
   - `public/static/images/blogs/<slug>/` for blog artwork and figures.
   - `public/static/images/projects/<slug>/` for project screenshots, demos, and diagrams.
-  - `public/static/images/avatars/` for author photos.
+- `assets/static/images/` holds Git-managed originals for author portraits and the About logo. Keep their existing `/static/images/...` paths in MDX.
+- `public/media/` holds the reviewed content-addressed WebPs, social JPEGs and videos shipped by the static CDN.
 - `contentlayer.config.ts` defines the canonical content schemas, computed fields, MDX plugin pipeline, tag JSON generation, and search-index generation.
 - `DESIGN.md` documents the Ylang Labs design system. Follow it for colors, typography, dark mode, spacing, cards, and editorial tone.
 
@@ -71,10 +72,11 @@ Use `pnpm` because `package.json` pins `pnpm@9.12.2`. Do not switch package mana
 
 Read [the media guide](docs/media-and-development.md) and use [blog-media-storage](.agents/skills/blog-media-storage/SKILL.md) when working with media.
 
-- Keep absolute site paths in MDX. A clean checkout reads published images and videos from Vercel Blob without credentials. Local files override the manifest on startup. Restart the dev server after adding or removing overrides.
-- Only download files when needed. Pull preserves local edits. Keep backups of original artwork outside the public tree. Git tracks site assets and SVGs. New blog and project rasters, demos and working files are ignored.
-- During authorized publication, inspect `pnpm assets:check --slug <slug>`, sync only the reviewed non-draft slug, then run `pnpm assets:check --strict --slug <slug>`. Never publish a private draft, unrelated changes, masters, or unpublished media merely to make a check pass. Public Blob URLs are accessible even if a preview requires login.
-- Include only the matching manifest changes and MDX in a requested content commit. Keep credentials, downloads and managed binaries out of Git. CI and deployments validate the manifest without uploads. Never delete old Blob versions as part of a normal sync.
+- Keep absolute site paths in MDX. A clean checkout serves published media directly without credentials. Restart development after editing local sources.
+- Keep backups outside the public tree. The source folders ignore new blog and project rasters and videos. Keep SVGs in Git.
+- Before publication, inspect `pnpm assets:check --slug <slug>`, sync only the reviewed non-draft slug, then run `pnpm assets:check --strict`. Never publish private drafts, unrelated media or working masters.
+- Include matching manifest entries and reviewed `public/media/` files with the MDX. Check for obsolete variants and shared references. CI and deployments validate the package without uploads. Keep existing Blob objects and deployment history.
+- Use `imageSource` server-side and pass its result to the shared Image component. Keep responsive images, video sources and posters off Blob and `/_next/image`. Use `socialUrl` for metadata.
 
 ## Contentlayer Contracts
 

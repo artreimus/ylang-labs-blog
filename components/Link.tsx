@@ -7,7 +7,11 @@ const CustomLink = ({ href, ...rest }: LinkProps & AnchorHTMLAttributes<HTMLAnch
   const isAnchorLink = href && href.startsWith('#')
 
   if (isInternalLink) {
-    return <Link className="break-words" href={href} {...rest} />
+    // Prefetching a static article also downloads its banner on text-only indexes.
+    const article = /^\/blogs\/[^/?#]+\/?(?:[?#]|$)/.test(href)
+    return (
+      <Link className="break-words" href={href} prefetch={article ? false : undefined} {...rest} />
+    )
   }
 
   if (isAnchorLink) {

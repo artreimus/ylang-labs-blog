@@ -1,3 +1,4 @@
+import { imageSource } from '@/data/media'
 import { ReactNode } from 'react'
 import type { Company } from 'contentlayer/generated'
 import SocialIcon from '@/components/social-icons'
@@ -88,7 +89,8 @@ export default function CompanyLayout({ children, content }: Props) {
                     <div className="absolute -inset-4 rounded-2xl bg-gradient-to-r from-primary-600 to-secondary-600 opacity-25 blur transition duration-500 group-hover:opacity-40" />
                     <div className="relative h-80 w-80 overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-gray-200 dark:bg-gray-800 dark:ring-gray-700">
                       <Image
-                        src={logo}
+                        src={imageSource(logo)}
+                        sizes="320px"
                         alt="company logo"
                         fill
                         className="object-cover object-center transition-transform duration-500 group-hover:scale-105"

@@ -33,11 +33,11 @@ Our platform covers:
 
 ## Development and media
 
-Use Node.js 22, run `pnpm install --frozen-lockfile`, then `pnpm dev`. Published blog images and project demos load from Vercel Blob without credentials. Files under the same local paths take precedence after restarting the server.
+Use Node.js 22, run `pnpm install --frozen-lockfile`, then `pnpm dev`. A clean checkout serves prebuilt images and project demos from the site's static CDN. No media credentials or download step are required.
 
-- Run `pnpm assets:pull --slug goal` for an optional offline copy of one post.
-- Run `pnpm assets:check --slug <slug>` to review local media changes.
-- For approved public media, run `pnpm assets:sync --slug <slug>`. Include the updated manifest with your MDX in Git.
+- Keep stable MDX URLs. Place reviewed raster sources and videos under the matching local slug in `public/static/images/`.
+- Run `pnpm assets:check --slug <slug>` and `pnpm assets:sync --slug <slug>` to inspect and prepare local delivery files. No upload occurs.
+- Run `pnpm assets:check --strict`. Include the matching `public/media/` files and `data/media-manifest.json` changes with your MDX. Keep the original sources in an offline backup.
 
 See [local development, publishing and rollback](docs/media-and-development.md).
 
