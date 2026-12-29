@@ -12,7 +12,8 @@ import {
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import storage from '../../data/media.js'
-import { inventory, publish, pull, references } from '../../scripts/media.mjs'
+import { encode } from '../../scripts/encode-media.mjs'
+import { inventory, pull, references, validateDelivery } from '../../scripts/media.mjs'
 
 test('only public delivery media is eligible, including nested covers and inline figures', () => {
   const folder = '/static/images/blogs/example'
@@ -31,7 +32,7 @@ images: ['${folder}/art/header.png']
   assert.deepEqual(references(mdx.replace('false', 'true')), [])
 })
 
-test('published references to ignored working files fail before upload or deployment', () => {
+test('published references to ignored working files fail before encoding or deployment', () => {
   const folder = '/static/images/blogs/example'
   for (const filename of ['source-artwork.png', 'header-no-watermark.png', '../private.png']) {
     const mdx = `<Image src="${folder}/${filename}" />`
@@ -40,84 +41,7 @@ test('published references to ignored working files fail before upload or deploy
   }
 })
 
-test('retries reuse earlier uploads and a changed file gets a new immutable URL', async (t) => {
-  const root = mkdtempSync(join(tmpdir(), 'ylang-test-'))
-  t.after(() => rmSync(root, { recursive: true, force: true }))
-  const path = '/static/images/projects/demo'
-  for (const dir of ['data/blogs', 'data/projects', 'public' + path]) {
-    mkdirSync(join(root, dir), { recursive: true })
-  }
-  writeFileSync(
-    join(root, 'data/projects/demo.mdx'),
-    `---
-image: '${path}/cover.png'
-video: '${path}/demo.mp4'
----`
-  )
-  const cover = join(root, 'public' + path, 'cover.png')
-  const png = Buffer.from(
-    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=',
-    'base64'
-  )
-  writeFileSync(cover, png)
-  assert.throws(() => inventory(root), /Missing local file/)
-  writeFileSync(join(root, 'public' + path, 'demo.mp4'), 'video')
-  const saved = new Map([
-    ['ylang/seed', { pathname: 'ylang/seed', url: storage.origin + '/ylang/seed' }],
-  ])
-  let fail = true
-  const store = {
-    list: async ({ cursor }) =>
-      cursor ? { blobs: [...saved.values()] } : { blobs: [], cursor: 'next' },
-    put: async (key, bytes, options) => {
-      assert.equal(options.allowOverwrite, false)
-      assert.equal(saved.has(key), false)
-      if (fail && key.endsWith('.mp4')) throw new Error('offline')
-      const blob = {
-        pathname: key,
-        size: bytes.length,
-        url: storage.origin + '/' + key,
-      }
-      saved.set(key, blob)
-      return blob
-    },
-  }
-  await assert.rejects(publish(inventory(root), store), /offline/)
-  fail = false
-  const retry = await publish(inventory(root), store)
-  assert.equal(retry.uploaded, 1)
-  assert.equal((await publish(inventory(root), store)).uploaded, 0)
-  writeFileSync(cover, Buffer.concat([png, Buffer.from('second')]))
-  const updated = await publish(inventory(root), store)
-  assert.equal(updated.uploaded, 1)
-  assert.notDeepEqual(updated.manifest[path + '/cover.png'], retry.manifest[path + '/cover.png'])
-
-  rmSync(cover)
-  const cloud = inventory(root, updated.manifest, 'demo')
-  assert.equal(
-    cloud.some((file) => file.changed),
-    false
-  )
-  assert.equal(cloud[0].entry.width, 1)
-  assert.throws(() => inventory(root, updated.manifest, 'other'), /No non-draft/)
-  await assert.rejects(
-    pull(root, updated.manifest, 'demo', async () => new Response('corrupt')),
-    /Invalid download/
-  )
-  assert.equal(existsSync(cover), false)
-  const video = join(root, 'public' + path, 'demo.mp4')
-  writeFileSync(video, 'local edit')
-  const count = await pull(root, retry.manifest, 'demo', async () => new Response(png))
-  assert.equal(count, 1)
-  assert.deepEqual(readFileSync(cover), png)
-  assert.equal(readFileSync(video, 'utf8'), 'local edit')
-  rmSync(cover)
-  symlinkSync(video, cover)
-  await assert.rejects(pull(root, retry.manifest, 'demo'), /symlink/)
-  assert.throws(() => inventory(root, retry.manifest), /symlink/)
-})
-
-test('a sync scoped to one slug cannot include a different post or a foreign store', async (t) => {
+test('a sync scoped to one slug cannot include a different post', (t) => {
   const root = mkdtempSync(join(tmpdir(), 'ylang-scope-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const path = '/static/images/projects/demo'
@@ -142,19 +66,7 @@ video: '${path}/demo.mp4'
     files.map((file) => file.path),
     [path + '/demo.mp4']
   )
-  let writes = 0
-  for (const blobs of [[], [{ url: 'https://example.com/unrelated' }]]) {
-    await assert.rejects(
-      publish(files, {
-        list: async () => ({ blobs }),
-        put: async () => {
-          writes++
-        },
-      }),
-      /Unexpected Blob store/
-    )
-  }
-  assert.equal(writes, 0)
+  assert.throws(() => inventory(root, {}, 'other-slug'), /No non-draft/)
 })
 
 test('inventory reads rendered static MDX references and ignores comments and examples', () => {
@@ -165,6 +77,7 @@ test('inventory reads rendered static MDX references and ignores comments and ex
     '~~~mdx\n<Image src="' + folder + '/code.png" />\n~~~',
     '<Image src = "' + folder + '/poster.png" />',
     'Inline <Image src={"' + folder + '/inline-real.png"} />',
+    '<video poster="' + folder + '/still.png" />',
     '[Download](' + folder + '/demo.mp4)',
     '![Figure][plot]',
     '[plot]: ' + folder + '/plot.png',
@@ -173,7 +86,121 @@ test('inventory reads rendered static MDX references and ignores comments and ex
   assert.deepEqual(references(source), [
     folder + '/poster.png',
     folder + '/inline-real.png',
+    folder + '/still.png',
     folder + '/demo.mp4',
     folder + '/plot.png',
   ])
+})
+
+test('a clean checkout resolves real image candidates, posters and unchanged videos locally', () => {
+  const base = '/static/images/projects/textura'
+  const path = base + '/app-1.png'
+  const original = storage.manifest[path]
+  const image = storage.imageSource(path)
+  assert.equal(image.width, original.width)
+  assert.equal(image.height, original.height)
+  assert.equal(image.src, storage.assetUrl(path))
+  assert.equal(
+    image.srcSet,
+    original.variants.map((v) => '/media/' + v.sha256 + '.webp ' + v.width + 'w').join(', ')
+  )
+  assert.equal(
+    storage.assetUrl(path, 1080),
+    '/media/' + original.variants.find((v) => v.width === 1080).sha256 + '.webp'
+  )
+  assert(!image.src.includes(original.sha256))
+  assert.equal(storage.socialUrl(path), '/media/' + original.social.sha256 + '.jpg')
+  const video = base + '/demo.mp4'
+  assert.equal(storage.assetUrl(video), '/media/' + storage.manifest[video].sha256 + '.mp4')
+  for (const other of ['/static/icons/logo.svg', 'https://example.com/p.png', undefined]) {
+    assert.equal(storage.assetUrl(other), other)
+  }
+})
+
+test('published URLs, legacy GIF posters and the old Gemma diagram redirect in one hop', () => {
+  const routes = storage.mediaRedirects()
+  const redirects = new Map(
+    routes.map(({ source, destination, permanent }) => {
+      assert.equal(permanent, false)
+      assert.match(destination, /^\/media\/[a-f0-9]{64}\.(webp|mp4|webm)$/)
+      assert(existsSync('public' + destination))
+      return [source, destination]
+    })
+  )
+  assert.equal(redirects.size, routes.length)
+  for (const path of Object.keys(storage.manifest)) {
+    assert.equal(redirects.get(path), storage.assetUrl(path))
+  }
+  const posters = {
+    'auto-diagram': 'homescreen.png',
+    'davincis-notebook': 'iphone.png',
+    'deep-agent-studio': 'main-interface.png',
+    'langgraph-react-agent-studio': 'app-1.png',
+    'open-deep-research-ui': 'main-interface.png',
+    textura: 'app-1.png',
+  }
+  for (const [slug, name] of Object.entries(posters)) {
+    const base = '/static/images/projects/' + slug
+    assert.equal(redirects.get(base + '/demo.gif'), redirects.get(base + '/' + name))
+  }
+  const gemma = '/static/images/blogs/gemma-4-open-models-edge-agent-workflows/'
+  assert.equal(
+    redirects.get(gemma + 'source-artwork.png'),
+    redirects.get(gemma + 'gemma-4-deployment-ladder.png')
+  )
+})
+
+test('generating a version is idempotent, detects corruption and refuses changed inputs', async (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'ylang-encode-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const path = '/static/images/projects/demo/screen.png'
+  for (const dir of ['data/blogs', 'data/projects', 'public/static/images/projects/demo']) {
+    mkdirSync(join(root, dir), { recursive: true })
+  }
+  writeFileSync(join(root, 'data/projects/demo.mdx'), '---\nimage: ' + path + '\n---')
+  const file = join(root, 'public', path)
+  assert.throws(() => inventory(root), /Missing local file/)
+  const png = readFileSync('public/static/favicons/web-app-manifest-512x512.png')
+  writeFileSync(file, png)
+  const [item] = inventory(root)
+  const encoded = await encode(root, item)
+  assert.deepEqual(await encode(root, item), encoded)
+  assert.notEqual(encoded.sha256, encoded.variants[0].sha256)
+  assert(encoded.social && encoded.social.sha256 !== encoded.variants[0].sha256)
+  writeFileSync(file, Buffer.concat([png, Buffer.from('edit')]))
+  await assert.rejects(encode(root, item), /mismatch/)
+  rmSync(file)
+  const restored = inventory(root, { [path]: encoded })
+  assert.equal(restored[0].changed, false)
+  const outputs = validateDelivery(root, restored)
+  const target = join(root, 'public', outputs.keys().next().value)
+  const bytes = readFileSync(target)
+  bytes[0] ^= 1
+  writeFileSync(target, bytes)
+  assert.throws(() => validateDelivery(root, restored), /mismatch/)
+  rmSync(target)
+  assert.throws(() => validateDelivery(root, restored), /ENOENT/)
+})
+
+test('offline recovery rejects invalid bytes and symlinks, and preserves local edits', (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'ylang-pull-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const path = '/static/images/projects/textura/demo.mp4'
+  const entry = storage.manifest[path]
+  const manifest = { [path]: entry }
+  const backup = join(root, 'backup')
+  const file = join(root, 'public', path)
+  mkdirSync(join(backup, 'static/images/projects/textura'), { recursive: true })
+  writeFileSync(join(backup, path), 'corrupt')
+  assert.throws(() => pull(root, manifest, 'textura'), /offline backup/)
+  assert.throws(() => pull(root, manifest, 'textura', backup), /mismatch/)
+  assert.equal(existsSync(file), false)
+  writeFileSync(join(backup, path), readFileSync('public' + storage.assetUrl(path)))
+  assert.equal(pull(root, manifest, 'textura', backup), 1)
+  writeFileSync(file, 'local edit')
+  assert.equal(pull(root, manifest, 'textura', backup), 0)
+  assert.equal(readFileSync(file, 'utf8'), 'local edit')
+  rmSync(file)
+  symlinkSync(join(backup, path), file)
+  assert.throws(() => pull(root, manifest, 'textura', backup), /symlink/)
 })

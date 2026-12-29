@@ -1,19 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { getImageProps } from 'next/image'
 import type { CSSProperties } from 'react'
-
-function gardenStill(basePath: string, theme: string) {
-  const src = `${basePath}/static/images/home/ylang-garden-${theme}.webp`
-  const { props } = getImageProps({ src, alt: '', width: 1440, height: 810 })
-  if (!props.srcSet) return `url("${props.src}")`
-  const sources = props.srcSet.split(', ').map((entry) => {
-    const [url, density] = entry.split(' ')
-    return `url("${url}") ${density}`
-  })
-  return `image-set(${sources.join(', ')})`
-}
 
 type GardenController = {
   destroy: () => void
@@ -76,8 +64,8 @@ export default function AsciiHero({ basePath = '' }: { basePath?: string }) {
             {
               '--mobile-light': `url("${basePath}/static/images/home/ylang-garden-mobile-light.webp")`,
               '--mobile-dark': `url("${basePath}/static/images/home/ylang-garden-mobile-dark.webp")`,
-              '--desktop-light': gardenStill(basePath, 'light'),
-              '--desktop-dark': gardenStill(basePath, 'dark'),
+              '--desktop-light': `url("${basePath}/static/images/home/ylang-garden-light.webp")`,
+              '--desktop-dark': `url("${basePath}/static/images/home/ylang-garden-dark.webp")`,
             } as CSSProperties
           }
         />

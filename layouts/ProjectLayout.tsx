@@ -5,7 +5,7 @@ import Link from '@/components/Link'
 import PageTitle from '@/components/PageTitle'
 import SectionContainer from '@/components/SectionContainer'
 import Image from '@/components/Image'
-import { getImageProps } from 'next/image'
+import { imageSource, assetUrl } from '@/data/media'
 import siteMetadata from '@/data/siteMetadata'
 import ScrollTopAndComment from '@/components/ScrollTopAndComment'
 import Tags from '@/components/Tags'
@@ -35,6 +35,7 @@ export default function ProjectLayout({
   children,
 }: LayoutProps) {
   const { path, date, title, tags, description, image, video, github, demo } = content
+  const mediaBase = process.env.BASE_PATH || ''
   const basePath = path.split('/')[0]
 
   return (
@@ -157,18 +158,15 @@ export default function ProjectLayout({
                     playsInline
                     loop
                     preload="none"
-                    poster={
-                      image
-                        ? getImageProps({ src: image, width: 576, height: 324, alt: '' }).props.src
-                        : undefined
-                    }
-                    src={video.startsWith('/') ? (process.env.BASE_PATH || '') + video : video}
+                    poster={image ? mediaBase + assetUrl(image, 1080) : undefined}
+                    src={mediaBase + assetUrl(video)}
                   />
                 ) : (
                   image && (
                     <div className="mb-8">
                       <Image
-                        src={image}
+                        src={imageSource(image)}
+                        sizes="(min-width: 768px) 720px, 100vw"
                         alt={title}
                         className="rounded-lg"
                         width={1200}

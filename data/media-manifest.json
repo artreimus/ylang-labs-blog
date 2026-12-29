@@ -1,849 +1,3121 @@
 {
+  "/static/images/avatars/arthur-reimus.jpeg": {
+    "sha256": "c02273575aadb95d1c482f4ece90dedbd7ea44aac719e8d53c33df811694efe1",
+    "size": 1362174,
+    "width": 1600,
+    "height": 1600,
+    "variants": [
+      {
+        "sha256": "31e437d9a45a8c5aefeb303b9688f1aac9e569b92415641662fd43ccd766c33b",
+        "size": 3054,
+        "width": 96,
+        "height": 96
+      },
+      {
+        "sha256": "3ed3e8fb3480f7c5ee6e5aa8acf7f10e18236059ce9ab9becf1eb9375decfbd4",
+        "size": 12754,
+        "width": 256,
+        "height": 256
+      },
+      {
+        "sha256": "4c050d8e0f2165fd7b4627dadfefb3550d55effd89470dbdf36358d0dd15365e",
+        "size": 77322,
+        "width": 1024,
+        "height": 1024
+      }
+    ]
+  },
+  "/static/images/avatars/christopher-caysido.jpg": {
+    "sha256": "87603cab67ef2cd266a87377a08382024d2d1b3995cccc13d5bcafe10887a59e",
+    "size": 2264573,
+    "width": 4533,
+    "height": 4541,
+    "variants": [
+      {
+        "sha256": "b6b1d59064ebc0e05b848e44ab1d8c5f5376f5a23f5d4b27ff455b3e9604410c",
+        "size": 1800,
+        "width": 96,
+        "height": 96
+      },
+      {
+        "sha256": "7649927f72da10efe841bffd6c383fe81b584cdcfad70469edf067b525b235eb",
+        "size": 6394,
+        "width": 256,
+        "height": 256
+      },
+      {
+        "sha256": "d4a92943963dbc2274e587aebb9182fc2fdffa3e0ec8ed97c414e115812bac92",
+        "size": 47640,
+        "width": 1024,
+        "height": 1026
+      }
+    ]
+  },
+  "/static/images/avatars/ezekiel-mariano.jpg": {
+    "sha256": "5cc6e8c16c780da77553c5edd88c298dc6d9ec9f7b0e82b60ad880f198ee05d3",
+    "size": 71002,
+    "width": 800,
+    "height": 800,
+    "variants": [
+      {
+        "sha256": "3e661dc0f9b41facde30aaa36e03b797a77897e7b0392d1cf80bf7ae9ea023a2",
+        "size": 1474,
+        "width": 96,
+        "height": 96
+      },
+      {
+        "sha256": "2512feab5db604fac236b5c505348a26590630a4bdd8228c8454ec387f84a069",
+        "size": 5008,
+        "width": 256,
+        "height": 256
+      },
+      {
+        "sha256": "9bb666e767ce167a0fab05e15519ca2265611409ca9ec3d451db8ae04d224fdd",
+        "size": 27134,
+        "width": 800,
+        "height": 800
+      }
+    ]
+  },
+  "/static/images/avatars/van-panugan.jpg": {
+    "sha256": "649eecbc74f06ea7254e04c2415b2abc9300c7e29d0acd3fb3579a624feba565",
+    "size": 2107059,
+    "width": 3999,
+    "height": 4000,
+    "variants": [
+      {
+        "sha256": "d70f30a1c6a00846a3c14d2f4c5dc0f8197e4a66bd783e98b8a61623a26b312b",
+        "size": 1594,
+        "width": 96,
+        "height": 96
+      },
+      {
+        "sha256": "1ebb2b5bb4133f00a279436dc74df3a0dda848b372acfe0703c3bbfadcf35aad",
+        "size": 5998,
+        "width": 256,
+        "height": 257
+      },
+      {
+        "sha256": "ed41c2f60a986526f753f88407a2d356cb1ee7b32e5ee26e2df6b3e341eed9ab",
+        "size": 50116,
+        "width": 1024,
+        "height": 1025
+      }
+    ]
+  },
   "/static/images/blogs/a-deep-dive-into-deepseek-r1-the-open-source-challenger-using-reinforcement-learning/blogHeader.png": {
     "sha256": "fc03f0887c8897cadce917392717ee757b0971623a90f38266f886bea57576e3",
     "size": 1505344,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "ee809b2ab9e39110f79e50fcb6153e9b6f950a339fa47c985f0fec4773882071",
+        "size": 46122,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "fb841a0cc6150aef9f8f0595a04e4a6b9e271838fb57c8b27912cb280847abcb",
+        "size": 120358,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "21655d63eabb43262043c5ecfe911243331763c847659bb855ca8ad32a64318a",
+      "size": 134537,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/a-deep-dive-into-deepseek-r1-the-open-source-challenger-using-reinforcement-learning/cardImage.png": {
     "sha256": "0ba31e96cf35cb623ea032311548ff1d2c87a123116c98a290eb20494ef11a5d",
     "size": 2895302,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "c9d4a34257493e3c2d436e840ba2216dd6e06acdc6dbdaf39bd72f8a030209bf",
+        "size": 19156,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "595d7c5c9ce1b4c6786a2c4c460daef7dd946d43af45b5586c23f69f5e128950",
+        "size": 71666,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/abliteration-explained/candidate-direction-testing-branded.png": {
     "sha256": "5351fedca84d459474ab8252ba98138c1d46c41bbd8aa1a8612d32637f31f95b",
     "size": 1305424,
     "width": 1536,
-    "height": 1024
+    "height": 1024,
+    "variants": [
+      {
+        "sha256": "e88e78df29e3c1c5c1a70b81fe45b615d85d5aceae7a9a6d2b4532667583f1d4",
+        "size": 19072,
+        "width": 720,
+        "height": 480
+      },
+      {
+        "sha256": "1bb2c17506b4a8bb00a997af3d650e6011a462f7a5fcc0fca144d2f1fad87456",
+        "size": 45462,
+        "width": 1536,
+        "height": 1024
+      }
+    ]
   },
   "/static/images/blogs/abliteration-explained/directional-projection-branded.png": {
     "sha256": "e0adba185069f5e4d2ad0ee590dd954443141969bd631f6c4c20072a17a428ab",
     "size": 912057,
     "width": 1536,
-    "height": 1024
+    "height": 1024,
+    "variants": [
+      {
+        "sha256": "e42049852d1bda37645de7cc943fff72d161f181e74e3864d68b4e0a20443db9",
+        "size": 13266,
+        "width": 720,
+        "height": 480
+      },
+      {
+        "sha256": "952138458851a7a532f3b007d2d7e007d4e71dacef624a98b8a6bc13e524d937",
+        "size": 33552,
+        "width": 1536,
+        "height": 1024
+      }
+    ]
   },
   "/static/images/blogs/abliteration-explained/forbidden-spark-branded/blogHeader.png": {
     "sha256": "74cd90814536d237985a70ed7ed7b8fea3b9716d190df34b108d01ccfaf2f59d",
     "size": 1579937,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "0c9980b308d6039ca18a8114a0738099c7f758d60b394e9e9954d0c2ac2eea8f",
+        "size": 25872,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "09d753fe03cc171555c32e16ffe0a83ffaad22bdb44317aa0c983b8b3ebf4ab9",
+        "size": 117390,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "e90c1aa0685f7ac1e3727cecd52eb56fd76de1a22131e0006e0292ab009eb2b5",
+      "size": 96618,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/abliteration-explained/forbidden-spark-branded/cardImage.png": {
     "sha256": "73b453a6eab94e37cfd4b65d0fc8a520dbffc966369ddc4baccefa0b0761cc53",
     "size": 3020372,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "5270dabbb0f42f682c496e950cb4728be1be456685b8aba878505e048be85b35",
+        "size": 7648,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "f1b9635bd0d0173a0e2775f62bdbac154b4c150bb5fee4636c930fe86b0a4653",
+        "size": 63872,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/agent-skills/agent-skills-architecture.png": {
     "sha256": "567157dff65d5a94e318552d61b336974e9c50977afafbda5f6d64c46494832d",
     "size": 579522,
     "width": 2048,
-    "height": 1153
+    "height": 1153,
+    "variants": [
+      {
+        "sha256": "df05676c6c4c832f4fc424ab31203add392736097f2e69af3567d753a8dee849",
+        "size": 20906,
+        "width": 720,
+        "height": 405
+      },
+      {
+        "sha256": "827d2adc020c9bc3f81aada13bbf7139c538124fefab7c1bb581d9febb88cd1c",
+        "size": 75776,
+        "width": 2048,
+        "height": 1153
+      }
+    ]
   },
   "/static/images/blogs/agent-skills/blogHeader.png": {
     "sha256": "4d00d0843d30bff7f5f0cc6b15e434012e958decb34b0640ebfb721891a8fa3f",
     "size": 711909,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "697ad4a9b01660dff6e0b4fa9834d2af0cba9ce8d4d8aa6bffb4fc888ce34a69",
+        "size": 11806,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "d118fbb7fd1e7db619c08b338ed5e99aa59df7729cf4e0a5db6c9893f75e2615",
+        "size": 41038,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "32ddb9c011edbf231c45f32b70e062516f7888252d315c809e9231da1eaf7992",
+      "size": 48782,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/agent-skills/cardImage.png": {
     "sha256": "05d8bc6cf263a7ccdc5d5b34c6722124a4ff351087118bc3ee3cd0784025e647",
     "size": 1659561,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "734b2a49f6b82821ca9df97f4886e1fb9c6b3f62631c5039698a9fafefb1673f",
+        "size": 5950,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "0b8eb3f0f4bacd8e0542ca6b7123082f6786d733ba73d6a00dbde7ed9e129c0f",
+        "size": 31916,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/agent-skills/skills-and-the-context-window.png": {
     "sha256": "bfa9ac22af1f057d70ca24aa4782527a4ae612deb783af6421dea5d32b7e5ee4",
     "size": 556449,
     "width": 2048,
-    "height": 1154
+    "height": 1154,
+    "variants": [
+      {
+        "sha256": "3f32c13fb2e8d549b1eef4f4701a9753a189ab56e8ec6ae7f2456677d643f107",
+        "size": 20752,
+        "width": 720,
+        "height": 406
+      },
+      {
+        "sha256": "29ecebfbb8abbc3c437380c2bbdd3f8b681d3a2d8b9c98ef602083e717f0ad46",
+        "size": 78228,
+        "width": 2048,
+        "height": 1154
+      }
+    ]
   },
   "/static/images/blogs/bad-tool-design-token-tax/blogHeader.png": {
     "sha256": "fdc72f008304fb1a17e9080dac30cdfbe84f4d56ee86f4a3c57ceb46504d7bf8",
     "size": 1552007,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "e0789136d42eb1836dcf91cb50e7100a1a77d5d7769def003434cece73a9fa1a",
+        "size": 49752,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "e7a8cddd7bf428523eeceeea0eecd5b621332c90d3f30060de4be16b2f41b6b4",
+        "size": 138644,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "f18637eaebbbcc0a232fbf74e62a303ef95fe40f297eda5213e37ab3c672358b",
+      "size": 138860,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/bad-tool-design-token-tax/cardImage.png": {
     "sha256": "2d9ee7b4e2513983898edb4eb4103f02469e61e03ca30f67ab6a5b0869d61dfb",
     "size": 2629349,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "2274942b8001652821259c5cc7dc44906853ff8056de1deca14bf3fbed6a8f6f",
+        "size": 19554,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "0a8362bcc70c74bd778e0ae69c8b1c65710dec0d76d88a6ae85584b0d52de02f",
+        "size": 95906,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/bad-tool-design-token-tax/payload-shaping-comparison.png": {
     "sha256": "ee0eefe1d057a2b606393d2277e6bf3592564737b519a975d99395ad6f4441e5",
     "size": 1639851,
     "width": 1672,
-    "height": 941
+    "height": 941,
+    "variants": [
+      {
+        "sha256": "3af25a77175eeea21d852170762caefe4a768beb8d719f1dde0dc809de9694ca",
+        "size": 29764,
+        "width": 720,
+        "height": 405
+      },
+      {
+        "sha256": "f6029996270ecefbf1955a45a750212442eddbc0d2b5d43b4ae1d80dac17e1ac",
+        "size": 105638,
+        "width": 1672,
+        "height": 941
+      }
+    ]
   },
   "/static/images/blogs/bad-tool-design-token-tax/tool-loop-comparison.png": {
     "sha256": "9f9099b8dbc60c5645134c5eafc68cb2332a92d1451d5c65c62a6cf121070edd",
     "size": 1370634,
     "width": 1672,
-    "height": 941
+    "height": 941,
+    "variants": [
+      {
+        "sha256": "5c2ac868ae79a62f904b2b156698b9fd6afdb65f35126c24c59e43b361523f7b",
+        "size": 31188,
+        "width": 720,
+        "height": 405
+      },
+      {
+        "sha256": "70d1f20b340023b8236eaeaf64c1b1d4ff4a21100033d1c268f75fc977630b0f",
+        "size": 100412,
+        "width": 1672,
+        "height": 941
+      }
+    ]
   },
   "/static/images/blogs/building-reliable-llm-workflows-with-pydantic/blogHeader.png": {
     "sha256": "794786229ebb6834096da942c47893f5da09946964b2ed10b342a850cea1338a",
     "size": 1330237,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "a90bbaf84de772999a6db1ff17e375208744f13d93f76ebc250a77f1051a73d9",
+        "size": 27662,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "0e5668018b94275a470f435a21ede9eb08a1f20755e216e5b433f03de96ea8ea",
+        "size": 90520,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "7f3b573570a151e6fe3f309e08286371affec6de1d7830351e7772c588a378a6",
+      "size": 91675,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/building-reliable-llm-workflows-with-pydantic/cardImage.png": {
     "sha256": "113b5bf0c9ef73b16f795280cb34664af316bc00a6413f766bb0bfda23d3cde8",
     "size": 2500747,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "7c024a8019707990446289fe402b8c054abbd11d505675034c3574749da655ff",
+        "size": 9642,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "111ef0d2284cf4827246d3229207bcbcdcf887ca36491961321092af9092675f",
+        "size": 43834,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/building-reliable-llm-workflows-with-pydantic/tool-calling-validation-flow.png": {
     "sha256": "ef05ce89b7bf776c865d5c10d2a4e8fb77989f5a60200116c9a3eb4312f2dea8",
     "size": 138404,
     "width": 2028,
-    "height": 1410
+    "height": 1410,
+    "variants": [
+      {
+        "sha256": "d0416cc4b19105f30075ee88cc3e6c5fcddd1b08bd062e12159b79416de52b16",
+        "size": 12014,
+        "width": 720,
+        "height": 501
+      },
+      {
+        "sha256": "877d33f3b1f18ffa49e756d48f4c066e10fbbed5c841ec13e2d9dde3d4dc6a7e",
+        "size": 21250,
+        "width": 2028,
+        "height": 1410
+      }
+    ]
   },
   "/static/images/blogs/context-engineering-for-ai-agents/anthropic-multi-agent-system.png": {
     "sha256": "84c641109940389fdce2d2306c278c6fc6e21529136d6425b43263a50f7a05e1",
     "size": 1250519,
     "width": 3840,
-    "height": 2160
+    "height": 2160,
+    "variants": [
+      {
+        "sha256": "ac130c8841a7ee5ae63d36b398b9ca0e67e2d685b05a10a4ee4ac814af13ba78",
+        "size": 22460,
+        "width": 720,
+        "height": 405
+      },
+      {
+        "sha256": "6988379c3d96d6c253cf41512b6298aac0014642ea9292cfb499853470a7f73d",
+        "size": 130508,
+        "width": 3840,
+        "height": 2160
+      }
+    ]
   },
   "/static/images/blogs/context-engineering-for-ai-agents/anthropic_prompt-engineering-vs-context-engineering.png": {
     "sha256": "0613d7365b7e9c9924d82fffe536aefa2c1ef40fd243401ad1a0d5ae371c7722",
     "size": 239388,
     "width": 942,
-    "height": 523
+    "height": 523,
+    "variants": [
+      {
+        "sha256": "f0f0c03524b760798300ef411bc128f5b73b9998f9ce8a5cc08424b9441ec727",
+        "size": 26366,
+        "width": 720,
+        "height": 400
+      },
+      {
+        "sha256": "81f59bf8eaaf850a2df4a623aa521e24b010d81bb88911d6339122f5b651c8ec",
+        "size": 35014,
+        "width": 942,
+        "height": 523
+      }
+    ]
   },
   "/static/images/blogs/context-engineering-for-ai-agents/anthropic_sample_skill.png": {
     "sha256": "33258a1f8d1c5f732651f400cf5ec7f42c4c1ee9371bd883651421aa30ba3966",
     "size": 370863,
     "width": 1650,
-    "height": 929
+    "height": 929,
+    "variants": [
+      {
+        "sha256": "e3dc192f8ebe7cc3d4363d0339ec4beb87d8e5c4cfc69564c8215bd66c405cc1",
+        "size": 16316,
+        "width": 720,
+        "height": 405
+      },
+      {
+        "sha256": "74fd02e3511311b38f9db8f5157733362cb0a2d4b8223580d45035a80951b3f3",
+        "size": 44246,
+        "width": 1650,
+        "height": 929
+      }
+    ]
   },
   "/static/images/blogs/context-engineering-for-ai-agents/anthropic_skills.png": {
     "sha256": "e5a7d95594f52f454b4ea0e1d209494f8bfcf6a2aa4952b835977b592cb65a9a",
     "size": 456366,
     "width": 1650,
-    "height": 929
+    "height": 929,
+    "variants": [
+      {
+        "sha256": "25caec41966c19aa0dcc48055bcbbe573806356a388844ceeb8551aa71b26359",
+        "size": 21298,
+        "width": 720,
+        "height": 405
+      },
+      {
+        "sha256": "3312849787fc1c23913a5fee1863da3e8d1ee0868406629ebf66330768ebed39",
+        "size": 53278,
+        "width": 1650,
+        "height": 929
+      }
+    ]
   },
   "/static/images/blogs/context-engineering-for-ai-agents/anthropic_tool-search.png": {
     "sha256": "3b8ac09769e2c16aa7e7934d79a81a28fb7a9962fa81a0241522645349066b32",
     "size": 262244,
     "width": 1999,
-    "height": 1125
+    "height": 1125,
+    "variants": [
+      {
+        "sha256": "35eac08911a46b48d53d02fca0fa64c8c69ccc5d9c9ec2d32fe75e77150b37e8",
+        "size": 15728,
+        "width": 720,
+        "height": 405
+      },
+      {
+        "sha256": "0a8afef1a4ede93406cfbbc8d0e11026bb368418e32ec3dc311ddd0c879173fa",
+        "size": 43922,
+        "width": 1999,
+        "height": 1125
+      }
+    ]
   },
   "/static/images/blogs/context-engineering-for-ai-agents/blogHeader.png": {
     "sha256": "1376a6ea7a64e697186b9bc33d3a5b8ac5e8a82b1d777bc1347bb34435c86bed",
     "size": 2287277,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "7f7d13bdb860cc339069b2ab7982e3028fb23cb45c54f81cc568e04a14ceee3f",
+        "size": 62638,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "78c595df9e7fb0500d0d8cea3f367e2b09d801b61ab840c3663eec34eca7ddcd",
+        "size": 217360,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "d85052270e57e9bf58e3ccc91c1be3526f50e6d9970ccae87e99bdca7da342e9",
+      "size": 167498,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/context-engineering-for-ai-agents/cardImage.png": {
     "sha256": "87fd6d9ed98cbe40304732fa32e71ba9bc8adf9ae59e1ded710b2f471701bfbe",
     "size": 4951363,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "6e7e55704ef1156b9bbdd0f6893350913ec277f5fb65883207ac8ecaa5f41272",
+        "size": 29378,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "f85113f1e630543975424189da652f68a2d943238f4a648972c2266273dccd95",
+        "size": 138408,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/context-engineering-for-ai-agents/compaction-and-summarization.png": {
     "sha256": "2e1805626a52e992da2f2f3d031b24250b82b2c0c2ba63b7bd68fdce3fb4c648",
     "size": 265532,
     "width": 1497,
-    "height": 840
+    "height": 840,
+    "variants": [
+      {
+        "sha256": "1f54e641fa3789074c48104056e610aa8c0e3bab91802b1781b5da786eaa4e37",
+        "size": 18584,
+        "width": 720,
+        "height": 404
+      },
+      {
+        "sha256": "6cba23ef446e6488f978479fec5dd8de28380b6f5a3e895cd1e672c00f0286ca",
+        "size": 39922,
+        "width": 1497,
+        "height": 840
+      }
+    ]
   },
   "/static/images/blogs/context-engineering-for-ai-agents/metr_length-of-ai-task.png": {
     "sha256": "53d30d668a1e0edd5538412fdcb2205d36f3394dff31418be627826c3321a7f2",
     "size": 222341,
     "width": 1300,
-    "height": 776
+    "height": 776,
+    "variants": [
+      {
+        "sha256": "90452396877022567d49b6b4b1774b95d4cc788db00f43f350f44de710bd69e9",
+        "size": 20226,
+        "width": 720,
+        "height": 430
+      },
+      {
+        "sha256": "f27d2be2577d6c6c45119b989d239b1877dae085d78b7e06aedd8919889d63e0",
+        "size": 55266,
+        "width": 1300,
+        "height": 776
+      }
+    ]
   },
   "/static/images/blogs/context-engineering-for-ai-agents/pruning-with-provence-example.png": {
     "sha256": "98a5c2c447842f97d90d846a1db6f9be104d15da85b89405db1d939bce890e46",
     "size": 400426,
     "width": 1400,
-    "height": 574
+    "height": 574,
+    "variants": [
+      {
+        "sha256": "6bd0ad71430ee349a514408e2a940afd74f0b1daa4fbb421ecd5b86cd5214ae8",
+        "size": 36424,
+        "width": 720,
+        "height": 295
+      },
+      {
+        "sha256": "2d9372c670043a33937dd62af763849cdc3bbc45172267c6362549f06d00a721",
+        "size": 79588,
+        "width": 1400,
+        "height": 574
+      }
+    ]
   },
   "/static/images/blogs/context-engineering-for-ai-agents/tool_compaction.png": {
     "sha256": "408c65b5632f243954ffd4ab34bf2438d6112d50abb6e79fffe106759d050927",
     "size": 418250,
     "width": 1695,
-    "height": 783
+    "height": 783,
+    "variants": [
+      {
+        "sha256": "6337d12443227d939372178fb21b6696c79fb8dfd079fec188fc52196f12e2ad",
+        "size": 22228,
+        "width": 720,
+        "height": 333
+      },
+      {
+        "sha256": "3ec89df2c1e3ddeafcfe370ab9edf51c2538b0985fdba6292ce8a0561a4d6a3e",
+        "size": 71216,
+        "width": 1695,
+        "height": 783
+      }
+    ]
   },
   "/static/images/blogs/context-engineering-production-claude-agents/blogHeader.png": {
     "sha256": "a56028b9bb7f3558739bdba344fc11d756a1f89edd2039ec044920e6786dbcc1",
     "size": 1644941,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "cf82d080bfe82dae65493cb9df5f1383fbe51c773a247e3c4b582c499e4e55b0",
+        "size": 44904,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "0f9f0ed7dd3973ff90c9d1945ad36805734ed2ab71dd9b09b83b9db2f105851f",
+        "size": 201362,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "cf26d1ffa045cea1257bffc23552f1a1ce9e9b3a5dd70819071acc09b1d8d91c",
+      "size": 149851,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/context-engineering-production-claude-agents/cardImage.png": {
     "sha256": "b4cc532947f56bddbd6143901b3682437f2c522480935b39fa0b0836f0a0b1fa",
     "size": 3525323,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "dfdcf26c4f9a8c96c23f30cfb2e904d6e9e969ea617e135d87710ddfd6b16e35",
+        "size": 15350,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "3ecfc273be70d101299035411315ff92d14d9d00fb2acd4144411399b9233f29",
+        "size": 158272,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/context-engineering-production-claude-agents/production-pattern.png": {
     "sha256": "78ad9f6fefd5db9ade41c9b5c5345d997cde9fe91465f559fff0a4fcc7f3ca7b",
     "size": 1079102,
     "width": 1600,
-    "height": 900
+    "height": 900,
+    "variants": [
+      {
+        "sha256": "ccd5f6a2428adf1704a6ae33e7b5eff2d5392c663a9918d633ed8234d9fc4859",
+        "size": 23894,
+        "width": 720,
+        "height": 405
+      },
+      {
+        "sha256": "cc01562c0f07096b545545dd746088ef4c61a86be2611a7cb64d3b827586fe26",
+        "size": 73304,
+        "width": 1600,
+        "height": 900
+      }
+    ]
   },
   "/static/images/blogs/context-graphs-ai-trillion-dollar-opportunity/blogHeader.png": {
     "sha256": "202a315774a1ca6a0e56c998c3534563f5fe65b402d887072549739f81153cd5",
     "size": 1652372,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "98b0a7897ae8272a8fab6873bed56fdf333f984eac68a8c41f2c27867543d7ef",
+        "size": 40474,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "b3939522e97f8559a9d43aaf3167ed66c43a90246309ecdb9b2467a9ae60eaa7",
+        "size": 152484,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "d442efb28890fe7784aa39a7102f3b4dd2c1785837d53287c693f465bf395cf8",
+      "size": 130158,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/context-graphs-ai-trillion-dollar-opportunity/cardImage.png": {
     "sha256": "0af45e4b1fe85b860e17f5dbd8c9df9cedda95cfeb0f59949791f06bd278aeee",
     "size": 2490602,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "c39b0d42441a9841f9b38ae834b86843f173b44212128d0e6ea101491af03bab",
+        "size": 17564,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "56e016c893f81bc57a428b0b21845f197f43fb0f03e9c52b46c6007deeb69940",
+        "size": 86312,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/context-graphs-ai-trillion-dollar-opportunity/context-graph-decision-trace.png": {
     "sha256": "51b299a514c4e9f7fbc1355e2d3acdf26a1b4ffd3f93845358770e194e9fe19d",
     "size": 1459498,
     "width": 1672,
-    "height": 941
+    "height": 941,
+    "variants": [
+      {
+        "sha256": "f0c6af001a4fd61780009195c6ff3e16ea868ce5a0331ba2e3aa21d811ca9669",
+        "size": 25438,
+        "width": 720,
+        "height": 405
+      },
+      {
+        "sha256": "ae1ff06eab52703c5c7c277a1f123b62c1d5a616f0810672a4c437088a48737d",
+        "size": 95996,
+        "width": 1672,
+        "height": 941
+      }
+    ]
   },
   "/static/images/blogs/context-graphs-ai-trillion-dollar-opportunity/trace-memory-lifecycle.png": {
     "sha256": "8e254d5d360f0112a54a46a267740b60f486363c1b99fbfd2969425e57b0e976",
     "size": 1203745,
     "width": 1672,
-    "height": 941
+    "height": 941,
+    "variants": [
+      {
+        "sha256": "cad9aefc43202ac30020e27f6e4e6b79b96c0d2a50d2427423eb26bb4b55c84c",
+        "size": 17090,
+        "width": 720,
+        "height": 405
+      },
+      {
+        "sha256": "2c1012476c73a422cfb9edfa2daadf95bac21d44da8d4f298674660a62ee69b6",
+        "size": 49234,
+        "width": 1672,
+        "height": 941
+      }
+    ]
   },
   "/static/images/blogs/design-md-the-design-contract-for-ai-agents/blogHeader.png": {
     "sha256": "6782ad24642a75cf69bdaaa81bbe1ef9b0415bd83909b26266411972930ab30e",
     "size": 1360257,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "98fa4354b4a53c98ff503abaa8074285c99a4c8eb27a6456b6c1e1a680756142",
+        "size": 50088,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "085c45e749cbc366993a741b1639555edb2df5d2c96e9d6dd6939f8a4fedef3a",
+        "size": 136850,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "80a9e0ac0557d0bbed4a263e3c3ef5c79fb0e403b8c1cfe304a0758c5217374f",
+      "size": 138477,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/design-md-the-design-contract-for-ai-agents/cardImage.png": {
     "sha256": "f978839c4716ed40ce1e4059925356139dac14eb7911e25c6918794c6c6d9549",
     "size": 2414706,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "31bf1351d9ffd6e758b03032ce59119d321b36075857a05ed0704b82b4d5d5fc",
+        "size": 19832,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "24c0d7c6635a1aeb1542680c33845b8681d38b520fa8c4c0a51c5bc5c8867c15",
+        "size": 81326,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/design-md-the-design-contract-for-ai-agents/design-md-hero.png": {
     "sha256": "a614440e2a2cdf453da320e2587b6e6763c536d9a53f8a26c68b934c3de2161e",
     "size": 1582854,
     "width": 1672,
-    "height": 941
+    "height": 941,
+    "variants": [
+      {
+        "sha256": "b50aaec7fbf3f348ae237af5c2b44b3e625fa97f8de2fb747ef6d0ea73dfa7dc",
+        "size": 31722,
+        "width": 720,
+        "height": 405
+      },
+      {
+        "sha256": "87470dfca3ba4dc99ecd7904723cab59d028dd3c385c55828c0ff3f78099d381",
+        "size": 96712,
+        "width": 1672,
+        "height": 941
+      }
+    ]
   },
   "/static/images/blogs/design-md-the-design-contract-for-ai-agents/getdesign-md.png": {
     "sha256": "4c06c6159b8005ba91a3839d1745024dae26624c09281677c374ff5fbfd4a8ac",
     "size": 242529,
     "width": 1901,
-    "height": 990
+    "height": 990,
+    "variants": [
+      {
+        "sha256": "3b0624c54e2f49a59447eca54761bcc729c0e70f1d1cb8f99fd1c8ec0dd7ac95",
+        "size": 22958,
+        "width": 720,
+        "height": 375
+      },
+      {
+        "sha256": "c8d1241ae7438823e3cc4a3483ad055a6f3eb0ee973641ab6dd90ed5c583a36e",
+        "size": 74884,
+        "width": 1901,
+        "height": 990
+      }
+    ]
   },
   "/static/images/blogs/dspy-programming-not-prompting-your-lms/blogHeader.png": {
     "sha256": "080d89d0d435cfe7102463cda6a4a34b30030c10b5dc3a1303a4fd79dc9ede04",
     "size": 1790335,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "da3d6b2675b55451d54e7a59857e130221d7415dbf98ee8c7c99c85ce6eaaeb9",
+        "size": 54464,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "40d106219bce6a6faa8c9802fb0a357231f541d4ca7b3e235730b078228dd50f",
+        "size": 151276,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "d667c002469bfd50e16b33e1e37c812d6b5e56713aefc2505997d3d4dbc42cee",
+      "size": 158654,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/dspy-programming-not-prompting-your-lms/cardImage.png": {
     "sha256": "d883f70712b139f90c06fcc4aa676bf8894f31ca0f578a491c8da804cdf3b380",
     "size": 3076702,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "43a073cb240b8b02a6b7ed55f6c2082663df9fbbcab0a1632620dad3e112e003",
+        "size": 18506,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "379b686650a3f24a0b1bb89e5c08d291789b1c7ee251f93a55e3eeaf9bad2a7f",
+        "size": 83526,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/empowering-ai-systems-with-mcp/blogHeader.png": {
     "sha256": "32333688d746dfd2890fbb4b856b090bfd78dfb93546fac6862eba99d62b8f25",
     "size": 1844430,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "80d7c04a3831639c60367654aaad6b428808e10862885c45ac92956b8f3149c6",
+        "size": 52674,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "4f446a995ae558b3390d6b9189bbfdf784114a72098c279daae750b7459c8587",
+        "size": 197102,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "d944343e0104073435e3725c443fb3caa8faca61e4dd9a6cf7fa0c97603bc452",
+      "size": 154045,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/empowering-ai-systems-with-mcp/cardImage.png": {
     "sha256": "14918778b1f34d7fdfdda6b2671a17960d93bd5e4cd3c6385d9244f2e7e6bb33",
     "size": 3480921,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "7823a3aa4173f9716d3293d5234f37b2da8b00b583fc57078293a2536aebd50a",
+        "size": 15000,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "50b00282148fe62602c2bd9c82b9ac7321b6c40943d400e3a5ea3533fd30300d",
+        "size": 87486,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/gemma-4-open-models-edge-agent-workflows/blogHeader.png": {
     "sha256": "6fd7a50836374955b058dabcee414bc113da0ef31651e83e8972eb99b8a4e0d1",
     "size": 410824,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "80d8967f5457073f38bfb3c6296b3e3b34ad9fff1ebdb6f14472585ff95a44a1",
+        "size": 27298,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "95f49039217924ba831c76dc63f9368852c594fe34f67938b674704e2a09ddd1",
+        "size": 65614,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "2799f3204848a1041a78064889c19a31dc798b3158f29fafa95919deaad9dc4d",
+      "size": 76360,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/gemma-4-open-models-edge-agent-workflows/cardImage.png": {
     "sha256": "a813d507d8ce064bd1e606a0fcc58173b820fd960572d926e3529d122f29f0b4",
     "size": 706221,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "cd228e22d33df5429f079cb467a96dbc340362d54a00f7837cf10d486790b672",
+        "size": 14118,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "057a4c58fca836744d85db9e08917cdb33b12a62fc0f2659c6cf96e58014cf67",
+        "size": 51278,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/gemma-4-open-models-edge-agent-workflows/gemma-4-deployment-ladder.png": {
     "sha256": "2820e7ce265317bb2e52a1f80a32418ebf0dfe127161fe9563f595d35832d067",
     "size": 1873799,
     "width": 1672,
-    "height": 941
+    "height": 941,
+    "variants": [
+      {
+        "sha256": "a2c1b2063c448a3a8b40bb88d54371ce9e7dc5a4f8d09cbf79cb4998a08f1f85",
+        "size": 39146,
+        "width": 720,
+        "height": 405
+      },
+      {
+        "sha256": "4095d73a9cb2f91202ca08b7186f6228afd4e9ff64c712b80f0e89f7356ee1b0",
+        "size": 145228,
+        "width": 1672,
+        "height": 941
+      }
+    ]
   },
   "/static/images/blogs/gemma-4-open-models-edge-agent-workflows/gemma-4-model-map.png": {
     "sha256": "4464ac351addfcaa901e8b8bab1bf038bf7b69afa441ce89d3e4f97899c78356",
     "size": 1124201,
     "width": 1400,
-    "height": 820
+    "height": 820,
+    "variants": [
+      {
+        "sha256": "a2e763ab32281bc7d1aa52f281766cb0bd47e1ff78ff280905b93e7c524648c1",
+        "size": 33530,
+        "width": 720,
+        "height": 422
+      },
+      {
+        "sha256": "8b2efe02425abe1ce79f6459f50060e43601c0d1cdd6582fa7dcb9e681813050",
+        "size": 84046,
+        "width": 1400,
+        "height": 820
+      }
+    ]
   },
   "/static/images/blogs/gemma-4-open-models-edge-agent-workflows/gemma-4-moe-routing.png": {
     "sha256": "ed1b1e6208e6b25f84acb5fe5d92c17d4a02052432ab194df1d975a4a4513891",
     "size": 1230884,
     "width": 1400,
-    "height": 820
+    "height": 820,
+    "variants": [
+      {
+        "sha256": "152ba0fa55d484e561aa82abaab5991cd2885b463862c82f76944a85e329bedd",
+        "size": 29668,
+        "width": 720,
+        "height": 422
+      },
+      {
+        "sha256": "b5b11c75b9ff105c3837d09d8eb6ace7ee485930d07d42723bae9932e35aaf95",
+        "size": 80212,
+        "width": 1400,
+        "height": 820
+      }
+    ]
   },
   "/static/images/blogs/gemma-4-open-models-edge-agent-workflows/gemma-4-multimodal-token-budget.png": {
     "sha256": "6e127ac186ce409cb488c613f1587569a71c923690c449be860b7efa3bc9e739",
     "size": 1319817,
     "width": 1400,
-    "height": 820
+    "height": 820,
+    "variants": [
+      {
+        "sha256": "a05614cadef982079a049ac743f10bdf166b19255e9d18baa18f8c7253f42448",
+        "size": 37478,
+        "width": 720,
+        "height": 422
+      },
+      {
+        "sha256": "af0279e71897d0548c4417c8e994f7d171e1b6bc4740cd6f0fdd56e0e3cb1ca2",
+        "size": 111302,
+        "width": 1400,
+        "height": 820
+      }
+    ]
   },
   "/static/images/blogs/gemma-4-open-models-edge-agent-workflows/gemma-4-ple-flash-memory.png": {
     "sha256": "e7c67357e5b52a42f710b5c986307bfaac76752549b1eebf969dca071d7df23d",
     "size": 1163733,
     "width": 1400,
-    "height": 820
+    "height": 820,
+    "variants": [
+      {
+        "sha256": "a975053196190f0899aa29677580251a3c4fcc2798fc092324312d736696d7b8",
+        "size": 30624,
+        "width": 720,
+        "height": 422
+      },
+      {
+        "sha256": "c69dde2da9d74ff6abe4c9f4c1e78218c546744ff070f24dced69a037528bf39",
+        "size": 71700,
+        "width": 1400,
+        "height": 820
+      }
+    ]
   },
   "/static/images/blogs/goal/blogHeader.png": {
     "sha256": "814728658f4dd0fc0efd41b7ef9a3c7fd31efd085ab7aad7b3aa7dc1423c7542",
     "size": 1738435,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "fb4a2054398a2fd83ddb96792781512e12c85b5adb1f5aef5b95b826e12170a3",
+        "size": 67588,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "f8388a4644e02aaf018d90bd8f8a5ce80024b9ca518f3bb9d6ee4f70cb314e9e",
+        "size": 224172,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "1b747baf6d6bae48316898921a219345fb093e1e8d949bef38a6aa2d2a497529",
+      "size": 183622,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/goal/cardImage.png": {
     "sha256": "d8e2b988ba26e909e80e4e961971ed26b511e3b5f53085b7b5ac915e6e177437",
     "size": 5493164,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "871449e6c01ed41b38719a6a32e5e9d8762e5072ffdf5e1e33fde74523b48cb3",
+        "size": 23654,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "ef0278ac0082eda505a32e8b7f4f487cb20e2e76049bcd55b12b64ea24814d8d",
+        "size": 155510,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/hill-climbing-llm-evals/benchmark-shortcuts.png": {
     "sha256": "602920aa2d8323e0d3250bb902a6749216a1fa2907104f7d40d19bf5fbc51caf",
     "size": 1293455,
     "width": 1672,
-    "height": 941
+    "height": 941,
+    "variants": [
+      {
+        "sha256": "68e091d0d1cfbdd83ca271de45085cb87508f5eb749ebb06e1fc920950621a20",
+        "size": 18466,
+        "width": 720,
+        "height": 405
+      },
+      {
+        "sha256": "e0abd5301d359d49f48b37ff57718b987b0aa0dbf013ba6be16dcd2563147194",
+        "size": 46108,
+        "width": 1672,
+        "height": 941
+      }
+    ]
   },
   "/static/images/blogs/hill-climbing-llm-evals/blogHeader.png": {
     "sha256": "adab75b8d931417506baa2797c6b4f34f2c3d058522905cd59d2e4c68970c2b4",
     "size": 1417134,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "6d9f00af0b4a99690363febaa3c12caea39c1645a643e431063ec91d4bdd81c9",
+        "size": 32814,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "b9e3ded1db91b3145992534eb5526d63f6c017c172a631a00fc3b3a3c1060678",
+        "size": 118600,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "9dca64978cb45f3dfa7d214d421b4bbeb615355c543093541ef22c6ec130f0b6",
+      "size": 114799,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/hill-climbing-llm-evals/cardImage.png": {
     "sha256": "cce9cd0a7a3e65bcd6d6793f355742395942f7c80cf23927da387df94a534fae",
     "size": 2739556,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "cb773ae98f3db4c138f7bdb8d2c367ff58533152f69627bd53ee25a6345d07d0",
+        "size": 15470,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "03475ae257689899d171f6ad300137d1920ceca809b2caa67e32b5e9c17645d1",
+        "size": 88240,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/hill-climbing-llm-evals/climbable-eval.png": {
     "sha256": "7c863a3eae5e2123e7f2cd7a63ae664517d90c14b5e725e93dafb49999f7cd27",
     "size": 1235637,
     "width": 1672,
-    "height": 941
+    "height": 941,
+    "variants": [
+      {
+        "sha256": "c11337bc8cd125112ccf8458dc278592a965865adf36e815bc3c16efc77617aa",
+        "size": 14716,
+        "width": 720,
+        "height": 405
+      },
+      {
+        "sha256": "1e2a036c4ef88043936567c556b9b83306630bc44d41f71014303ddadee39136",
+        "size": 38942,
+        "width": 1672,
+        "height": 941
+      }
+    ]
   },
   "/static/images/blogs/hill-climbing-llm-evals/cost-quality-path.png": {
     "sha256": "b98029bdf364a1c90c67c00084bc7b6459f2891f46250e30e38c34a4212e66ad",
     "size": 1127329,
     "width": 1672,
-    "height": 941
+    "height": 941,
+    "variants": [
+      {
+        "sha256": "8b19b127352f49040556038e8ca4d6e38998b57703e70a0840fed7c34ef6d73e",
+        "size": 12508,
+        "width": 720,
+        "height": 405
+      },
+      {
+        "sha256": "520310ce1092741de4468d8f0ad0270504db927c072c46c79d7e25c9c2a78030",
+        "size": 34804,
+        "width": 1672,
+        "height": 941
+      }
+    ]
   },
   "/static/images/blogs/hill-climbing-llm-evals/hill-climb-loop.png": {
     "sha256": "7d87df66eb25893989dcd77d8e4aedf5be186fffca7446e142f848bfd7878c6e",
     "size": 1097229,
     "width": 1672,
-    "height": 941
+    "height": 941,
+    "variants": [
+      {
+        "sha256": "4a025e28d50356afaed5b39b777c5b34d5ff88902fd6881b1eb2ae308ab002e8",
+        "size": 12506,
+        "width": 720,
+        "height": 405
+      },
+      {
+        "sha256": "66420ad09fc77332d1c8560aee550b10aa568e2d5cb20c4bd937953892b15bff",
+        "size": 34548,
+        "width": 1672,
+        "height": 941
+      }
+    ]
   },
   "/static/images/blogs/hill-climbing-llm-evals/prompt-audit-trace.png": {
     "sha256": "52c0cbded9edf1a0497217f1ac2a84b20dac46969d75caa7e13a0df133ccb626",
     "size": 1283103,
     "width": 1672,
-    "height": 941
+    "height": 941,
+    "variants": [
+      {
+        "sha256": "91084f293675434c1638c851cda8bf4ce2b23ecb557cb695d2fc2e58a8ba7b06",
+        "size": 18938,
+        "width": 720,
+        "height": 405
+      },
+      {
+        "sha256": "cd80b75a307a62d325d4df4a34c732239ef98dc652eb450ddb44780d7d0eeb06",
+        "size": 49816,
+        "width": 1672,
+        "height": 941
+      }
+    ]
   },
   "/static/images/blogs/hill-climbing-llm-evals/prompt-cache-cost.png": {
     "sha256": "194ae2a1f0b5a9b914907ad52ce7aa805593d4f20ea2670669be4ee0cd9bbe78",
     "size": 1532767,
     "width": 1672,
-    "height": 941
+    "height": 941,
+    "variants": [
+      {
+        "sha256": "2464e9287ae624c0069d0facf48d1a08968751f0eff5c8728ef76d729a8f2b48",
+        "size": 13794,
+        "width": 720,
+        "height": 405
+      },
+      {
+        "sha256": "b2fa9c507d8c95cb049ce7fcbb2585596e4bfbfdf9b661e5b3ab8ef8453f8750",
+        "size": 40474,
+        "width": 1672,
+        "height": 941
+      }
+    ]
   },
   "/static/images/blogs/hill-climbing-llm-evals/skill-climb-trajectory.png": {
     "sha256": "f782da3fc4850e7d0b73c8e4c286530a8dc41351d0e28703bea25de17d929041",
     "size": 1208400,
     "width": 1672,
-    "height": 941
+    "height": 941,
+    "variants": [
+      {
+        "sha256": "bc1730589163e0e051b6657c509aab5a12ed078c6b7eeebea8280bfdaec04017",
+        "size": 11394,
+        "width": 720,
+        "height": 405
+      },
+      {
+        "sha256": "cf0b2c39ebf85126abf60851c97e180e77111ec7a91831a1a761d9f7c68bd4e1",
+        "size": 33264,
+        "width": 1672,
+        "height": 941
+      }
+    ]
   },
   "/static/images/blogs/how-to-build-an-ai-native-software-factory/blogHeader.png": {
     "sha256": "003feef4b65f3b84de6cd8d409588ba21252f38aff9c508f8af104d46664a890",
     "size": 1613879,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "cf56ffb4303b75db09a4688b349d03118f53e496aa3ef5b493b07b1e118f4de1",
+        "size": 56102,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "adae63c4923036a60a3aa139c1d67beb74a269fa3a24f782427de9aeb967293e",
+        "size": 147472,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "1a774d164a448255143e28310fec439b7633fb401384f01507916dbabdbbbd1a",
+      "size": 151181,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/how-to-build-an-ai-native-software-factory/cardImage.png": {
     "sha256": "50dc709c02c65057465a60cdfb70fa82d388242711796fcaa9d5b72e3d4fcfe1",
     "size": 3404745,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "7f667e54b0c05711ce17ebe630a6373fcd1f581da51d031367bb64915f82d730",
+        "size": 29326,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "90876f99ee403acc9a4c56d72c934872ec37cc381b25426216d9284c041efee0",
+        "size": 155832,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/how-to-build-an-ai-native-software-factory/stage-01-intake.png": {
     "sha256": "41c4d2db1765b0e3407987da85a628b9fe4b2288857fa5efa76db088685ccc67",
     "size": 2938177,
     "width": 1586,
-    "height": 992
+    "height": 992,
+    "variants": [
+      {
+        "sha256": "5ca913af246c73e249ea1da520ea5fab0ad1a2501f650bf723ec825650aa3b90",
+        "size": 74388,
+        "width": 720,
+        "height": 450
+      },
+      {
+        "sha256": "0b70da59a6fefc412ea09978acff0128543bb4aa7b75f0c53d1f545dd9062d3c",
+        "size": 382390,
+        "width": 1586,
+        "height": 992
+      }
+    ]
   },
   "/static/images/blogs/how-to-build-an-ai-native-software-factory/stage-02-context.png": {
     "sha256": "f86267a71befb90f846a4a6b25af829fc7e98a10143345be4dcd77b0fbf92d2e",
     "size": 2850213,
     "width": 1586,
-    "height": 992
+    "height": 992,
+    "variants": [
+      {
+        "sha256": "d7ec639ba6f2204e46256e72dbe462a7bda171e9504079eb02b0d6574eb59d37",
+        "size": 102006,
+        "width": 720,
+        "height": 450
+      },
+      {
+        "sha256": "4aee270dfdcfd3116d70a71347b635f9756c0359382a34ea1b24f8980d37b9af",
+        "size": 372246,
+        "width": 1586,
+        "height": 992
+      }
+    ]
   },
   "/static/images/blogs/how-to-build-an-ai-native-software-factory/stage-03-plan.png": {
     "sha256": "fbf6eae548a68a376ae46a7a4be278e0bb8f10d6f0d0c257f9454fd198316197",
     "size": 2789070,
     "width": 1586,
-    "height": 992
+    "height": 992,
+    "variants": [
+      {
+        "sha256": "0d79e63bbe2832584ef81a014f1862ac15089bcfd836d0fa156f60c3588769ce",
+        "size": 100280,
+        "width": 720,
+        "height": 450
+      },
+      {
+        "sha256": "eb35473b2a9e68cdb13d52b138b4cb1f7dc351a2fd3c9058b8b595d1fdfdb082",
+        "size": 349554,
+        "width": 1586,
+        "height": 992
+      }
+    ]
   },
   "/static/images/blogs/how-to-build-an-ai-native-software-factory/stage-04-build.png": {
     "sha256": "a55f3feaa60948a4cfc29bc848a3a8191d2281f7258822887408e4fdad38e656",
     "size": 3020133,
     "width": 1586,
-    "height": 992
+    "height": 992,
+    "variants": [
+      {
+        "sha256": "a5c42ceab6250dc4578b6dfa1ea12e6025cf8b0d8a4004590ead2b7d3059250b",
+        "size": 109720,
+        "width": 720,
+        "height": 450
+      },
+      {
+        "sha256": "91aef5b45a820c3d6cdfb49d90aa65784acc45533b14e9036fbdade3083f667c",
+        "size": 441090,
+        "width": 1586,
+        "height": 992
+      }
+    ]
   },
   "/static/images/blogs/how-to-build-an-ai-native-software-factory/stage-05-verify.png": {
     "sha256": "e391a377e8d3ec9e418c2c5fc8c66a924381e02100c07dbf3f27e4f6788838f1",
     "size": 3143414,
     "width": 1586,
-    "height": 992
+    "height": 992,
+    "variants": [
+      {
+        "sha256": "306296384df9a566b55a435cb3b759162ba338b8c3c7ea0dadc85dfbc2630d1e",
+        "size": 112880,
+        "width": 720,
+        "height": 450
+      },
+      {
+        "sha256": "668e5fd578c1caf9b53e0a79569771f7eef9b04efced6a25881c19cccedcab4b",
+        "size": 487770,
+        "width": 1586,
+        "height": 992
+      }
+    ]
   },
   "/static/images/blogs/how-to-build-an-ai-native-software-factory/stage-06-review.png": {
     "sha256": "d1eb40da21155db8ded1698fcc72452664d893f5c541cce1cace3dbf3437f702",
     "size": 3051229,
     "width": 1586,
-    "height": 992
+    "height": 992,
+    "variants": [
+      {
+        "sha256": "becdd08ea350e53a9b0dd7754a71f515f7b7537225ed8b0e0a43e643d54ebb5b",
+        "size": 108734,
+        "width": 720,
+        "height": 450
+      },
+      {
+        "sha256": "df022d56cdc3ddc52d246fa0b4116d67e2aeea1e35c9f4a5288411937ad0927c",
+        "size": 477524,
+        "width": 1586,
+        "height": 992
+      }
+    ]
   },
   "/static/images/blogs/how-to-build-an-ai-native-software-factory/stage-07-improve.png": {
     "sha256": "8b12876d48b6447ef545aeaca685349e5e8076716c03f8b2f2418ec6a30abf4b",
     "size": 3142303,
     "width": 1586,
-    "height": 992
+    "height": 992,
+    "variants": [
+      {
+        "sha256": "08561e84bcd17594d67766538233462ecc9fd2eeabd24bcd0b82aab079645938",
+        "size": 114746,
+        "width": 720,
+        "height": 450
+      },
+      {
+        "sha256": "c87a6ac97d0ae7c498871f3ec45db98f26012f5b6f38631f40436dcfe748a352",
+        "size": 495200,
+        "width": 1586,
+        "height": 992
+      }
+    ]
   },
   "/static/images/blogs/how-to-train-llms/blogHeader.png": {
     "sha256": "478b40bcde48e61178b8356443cc063050fa8d805f94492604e73ef2faf68a68",
     "size": 1594069,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "7c427108aa1373cf6e26c9526e524f60b061a2ba12c0eb75423dcf78ac9e813b",
+        "size": 89590,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "18f851ea5274ab2081764a3619dce200370411219f08d20ac262887e791c9c04",
+        "size": 264842,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "a4a13334c7aebc66250aa4a0aec56f854d838bca01dbedb0177617f570f18558",
+      "size": 223457,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/how-to-train-llms/cardImage.png": {
     "sha256": "4f8a7c20e643ab6e0ad037cacce679e38d35413f16d1855bf7e30b79640bfffe",
     "size": 2888354,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "9d6b35cb207db8997c6f3c33dca5cf765ff7509703fb5d7c0bf9615cb625cdc0",
+        "size": 35256,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "81b24f84dced366098b042e54076265ffced075856f5c727034d7b54a8916ee9",
+        "size": 177660,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/how-to-train-llms/grpo-feedback-loop.png": {
     "sha256": "c0853efccb87b208e124b4d650d29d1b4b99b80c28ff7e3c64ca16d59e92872a",
     "size": 2848278,
     "width": 1536,
-    "height": 1024
+    "height": 1024,
+    "variants": [
+      {
+        "sha256": "2f43fc4096690e947b942cbd2c35f1307daca6058d08ab2296b0459fa95f5e1d",
+        "size": 38752,
+        "width": 720,
+        "height": 480
+      },
+      {
+        "sha256": "87ad6a19b6cb97d7401b26e78b0a50a2411afc8f4a2541e2643d0eb24135ee8e",
+        "size": 200124,
+        "width": 1536,
+        "height": 1024
+      }
+    ]
   },
   "/static/images/blogs/how-to-train-llms/independent-verification.png": {
     "sha256": "3f5a999d4f80834e991cdd42f9ec34ff754f1de6faa21d87916f9e2067fe8f94",
     "size": 2331469,
     "width": 1254,
-    "height": 1254
+    "height": 1254,
+    "variants": [
+      {
+        "sha256": "93182aecc2e0998b0f3a1dec2efd82f48b4774f8e0cb9f140db22d682cfd7ad5",
+        "size": 47622,
+        "width": 720,
+        "height": 720
+      },
+      {
+        "sha256": "7917c91415d7dc0c25ee4aa25a5211feda9f4f718defd6c734760837b2ea323c",
+        "size": 123870,
+        "width": 1254,
+        "height": 1254
+      }
+    ]
   },
   "/static/images/blogs/how-to-train-llms/learning-from-demonstrations.png": {
     "sha256": "5738d1c3ea18642ede982b019ec8e4b704134f3dd358ccdbb4d8b0051b09a127",
     "size": 2303283,
     "width": 1254,
-    "height": 1254
+    "height": 1254,
+    "variants": [
+      {
+        "sha256": "f68d6963405e35e47b500ae61d781159732dcb133da651c5aff6732798a6ec4e",
+        "size": 52920,
+        "width": 720,
+        "height": 720
+      },
+      {
+        "sha256": "e9499715187709a078cbeb4651aab308a6e7949f33f14ecd24d07df6e50f300e",
+        "size": 146912,
+        "width": 1254,
+        "height": 1254
+      }
+    ]
   },
   "/static/images/blogs/how-to-train-llms/llm-training-stages.png": {
     "sha256": "67a8cb747d71738abdc194b7dabcb9c0b489ae91db8354234164c82068cd6dbd",
     "size": 3103719,
     "width": 1536,
-    "height": 1024
+    "height": 1024,
+    "variants": [
+      {
+        "sha256": "480b1f81a76fb9f03725fda40237420f8179d50b3fa9d5ece17d3d7ffee43964",
+        "size": 58036,
+        "width": 720,
+        "height": 480
+      },
+      {
+        "sha256": "a7fb79b5a6b289e76626e0f53137a4544c785764548c2ace86aecc02797ecdb9",
+        "size": 279376,
+        "width": 1536,
+        "height": 1024
+      }
+    ]
   },
   "/static/images/blogs/how-to-train-llms/lora-adaptation.png": {
     "sha256": "1019dd6980d6706300d13481f62a94d2bbcb52cfa54d91fc563fe6b1e3ad7c1c",
     "size": 2283482,
     "width": 1254,
-    "height": 1254
+    "height": 1254,
+    "variants": [
+      {
+        "sha256": "9d4f79a9279048aeede2a3a7a013d513739474d763e7c388f51122b21061d5ba",
+        "size": 49586,
+        "width": 720,
+        "height": 720
+      },
+      {
+        "sha256": "a46681fe45ca6363d86eb45f4e8a38f7727ab76b2b6a4245278364b1faefe6ee",
+        "size": 127108,
+        "width": 1254,
+        "height": 1254
+      }
+    ]
   },
   "/static/images/blogs/how-to-train-llms/next-token-prediction.png": {
     "sha256": "7854ce3b8748a4217747bdb7bf5ecaa6afb698ead31f4c37879d0e5626a585dc",
     "size": 2364176,
     "width": 1536,
-    "height": 1024
+    "height": 1024,
+    "variants": [
+      {
+        "sha256": "86ce07284ce880e35ab62a4b7446d51b72bcad9e54356d99c82de529bf505ead",
+        "size": 35894,
+        "width": 720,
+        "height": 480
+      },
+      {
+        "sha256": "e9eab4af6b909839efc5b61ff7405e411a0644d364b1769268960316e48cc3b3",
+        "size": 132518,
+        "width": 1536,
+        "height": 1024
+      }
+    ]
   },
   "/static/images/blogs/how-to-train-llms/pretraining-targets.png": {
     "sha256": "f28b616ec810c727965bdc181be10a0c9d6c9b268c6c480c3ce070e348f8fffe",
     "size": 2197249,
     "width": 1254,
-    "height": 1254
+    "height": 1254,
+    "variants": [
+      {
+        "sha256": "417e7639752e529189c6f2b333762e7751d98fe54cf3da38f3a0c3ebb97815f0",
+        "size": 41366,
+        "width": 720,
+        "height": 720
+      },
+      {
+        "sha256": "9b8c05cc60f282a64119aa2a5f89069e9605a9046bd24be6433a5940a329a378",
+        "size": 99660,
+        "width": 1254,
+        "height": 1254
+      }
+    ]
   },
   "/static/images/blogs/how-to-train-llms/training-parallelism.png": {
     "sha256": "eddbf41f044e59206e15505d3f669d518522c91e31f812902f6deb7a3202f188",
     "size": 2965804,
     "width": 1536,
-    "height": 1024
+    "height": 1024,
+    "variants": [
+      {
+        "sha256": "caba4cab8cbbc790c1edcc9546f0b52668fdfaa1b0218d9b053410c7d9688f04",
+        "size": 43796,
+        "width": 720,
+        "height": 480
+      },
+      {
+        "sha256": "96860c06f0f32a490198b392089e9a1193729f84d402fc421e389ae99aacbf55",
+        "size": 253814,
+        "width": 1536,
+        "height": 1024
+      }
+    ]
   },
   "/static/images/blogs/how-to-train-llms/training-update-loop.png": {
     "sha256": "c820493a1971286868764e71fc1c6439b2ac5173fd65313feeec09f4ffb076b8",
     "size": 2264067,
     "width": 1536,
-    "height": 1024
+    "height": 1024,
+    "variants": [
+      {
+        "sha256": "1961887f7de17b60768cf13e8cd47d6f2568773dece3956604ac81609643a1a3",
+        "size": 26504,
+        "width": 720,
+        "height": 480
+      },
+      {
+        "sha256": "c9285fa07ceb279f3aa89930b06ec9daec9e21c24ceb23a91f57ae293c612064",
+        "size": 106104,
+        "width": 1536,
+        "height": 1024
+      }
+    ]
   },
   "/static/images/blogs/instruction-hierarchy-in-llms/blogHeader.png": {
     "sha256": "36cf349e09114aa49f6ebec022f31ec0b1089f7fee0b1864abbe9340019001bc",
     "size": 1745552,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "4489e55a378ab380092e781b0da0f02501ebc8145a1297aeee52e1c7f01cd2e3",
+        "size": 39886,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "8c9c7c38fc4b6566a9433557e59eab51f027a61f9cbd0a2a63c9e832889687e1",
+        "size": 132926,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "a03d506a81aaf241b5606c3c7f5721a13f6b0e7eba99aec1d2eb713bcb427705",
+      "size": 125875,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/instruction-hierarchy-in-llms/cardImage.png": {
     "sha256": "0e9e3bd3d9ae49a176e2d8b8867b7a9d2891cd582a793c7733cc8e228c14e1a4",
     "size": 3862806,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "db54f43eea6a42e3996e90d6bd3b2c89f11af8e2153e7ba119b1a9db989552a6",
+        "size": 16540,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "252d99f58f9a9b28819b5e4771a0522c7e22ca33ed477eeb81113b92a81c9bd0",
+        "size": 87282,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/key-elements-of-multi-agent-systems/blogHeader.png": {
     "sha256": "e193cec108baed5d394abd17c5a19056f8939fd5158ba17447a439a779ea681d",
     "size": 1817708,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "1ff43de155cd5e2933c062ec3de7d1bb99bcb17f0a0299f715d138cf508212a4",
+        "size": 55858,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "07bf00f35db63e94ded265528aa26758ec2bb84eb3eed8a08dd180c070c53a37",
+        "size": 201066,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "f1455c862e0c545edbe176d25ffa490ebcf9df829538c26955ae3d2d16d8cc53",
+      "size": 168423,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/key-elements-of-multi-agent-systems/cardImage.png": {
     "sha256": "e4edebcd954a9dbfab14e90ce76cea0bdcdb0d79a812e3612d3b4483cf479076",
     "size": 4098416,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "6abc9f114df6f4d69d04d33dd561044f6b41642bbccc5bdbf74feb7a50e175e6",
+        "size": 27282,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "8c96a924f0e05658f81442a7a7d8d06766ab14e7d30c16158f484957bba5013c",
+        "size": 145838,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/llm-evaluation-methods/blogHeader.png": {
     "sha256": "8b85304242a9f639bbc762b59805ae81e4f9ccdc9d054e942d2b95a96cd3532e",
     "size": 1505330,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "dbf3d52ddefaa0d4c72e5e9535b766f4ea4df237f9fedd8eefbd1d8d9401956b",
+        "size": 35732,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "f1ac9251dd6992f5eb58d53cc869721536e113c499f0720073685172542457b6",
+        "size": 127474,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "9af62ac289667b1231e194330400fda07c05787d99d82dba74fa8bbd71651506",
+      "size": 112842,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/llm-evaluation-methods/cardImage.png": {
     "sha256": "ad77be4d9e4eb60ee65346f948fd83ec32999df9f922904d850f7d4409b87a71",
     "size": 3205938,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "5ad8dbf658315ad3b2582fbfe01811594ae69e6a4a52bac4c834ce84a1a2bc9d",
+        "size": 12810,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "141ba5c40ad9d32e8a0ef3f385e9c3d46ace4a58c6af7713a4283b7d96a75841",
+        "size": 60558,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/llm-wiki/blogHeader.png": {
     "sha256": "44e772351fd248a5ef82740d9c1664ec9d3028801f0714811ad45765b938e04f",
     "size": 1499562,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "5e69bf103e22926986f3695b37e568862377082969b236fc39adeb20f32e684e",
+        "size": 51774,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "0fe6beb484143204e6f05fab3992192ac30923c9f77a3c80be72b519c976e09f",
+        "size": 138012,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "0bb43f18f17c06710f41df4838067b675c1641a78998fa83f5150b997aaa7a38",
+      "size": 145530,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/llm-wiki/cardImage.png": {
     "sha256": "9302347b6ccdb02beb8e09126d3150fc06671462da3605ac51001d4d0db31338",
     "size": 3408548,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "47d32192c75695ab23e0d87cfa03f2a6ffd7bca712d56e749cae5232e31560d5",
+        "size": 22148,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "edc8124d56b67e764abba76333cf82c874402a38a1aa75161dc9b3f710036f74",
+        "size": 103358,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/llm-wiki/llm-wiki-architecture.png": {
     "sha256": "180ea583f2d2b602414f7bf3619ae25f5bbcf9976e5fdf573145d3e7977f67d2",
     "size": 2448211,
     "width": 1672,
-    "height": 941
+    "height": 941,
+    "variants": [
+      {
+        "sha256": "0fd73f2899e6acf6355bf3fa366db2109b70bd2caf3a97ad4487d4fb9a32d240",
+        "size": 49264,
+        "width": 720,
+        "height": 405
+      },
+      {
+        "sha256": "b64127f7567143424b9e738ad1a8ae487a47844978e74c78ba8d765735103fc5",
+        "size": 253734,
+        "width": 1672,
+        "height": 941
+      }
+    ]
   },
   "/static/images/blogs/llm-wiki/llm-wiki-failure-modes-guardrails.png": {
     "sha256": "30bc7649d31e3e3376ce6a4da2dcc590a40367105d2b283df6070587faf5a732",
     "size": 2214908,
     "width": 1672,
-    "height": 941
+    "height": 941,
+    "variants": [
+      {
+        "sha256": "6df05ef409b19ff1b41a4da642e4cfe83a012b8a45d4fb13d82382d20008cf8e",
+        "size": 71442,
+        "width": 720,
+        "height": 405
+      },
+      {
+        "sha256": "8f99ab7d427e5ff86e965a8f4b01d9d20db37ca09b636c71b5a5465f4ba1e300",
+        "size": 254004,
+        "width": 1672,
+        "height": 941
+      }
+    ]
   },
   "/static/images/blogs/llm-wiki/llm-wiki-operating-contract.png": {
     "sha256": "e682c3fea65f33099f8ac134b2cc9b08394f6251292e04346f2c14c7a5365578",
     "size": 1875242,
     "width": 1672,
-    "height": 941
+    "height": 941,
+    "variants": [
+      {
+        "sha256": "adae074781372f86e0b2b1b2d7f8f1bdfbf0ad803c093cfd048bdd28b270ba57",
+        "size": 63034,
+        "width": 720,
+        "height": 405
+      },
+      {
+        "sha256": "9f311aeea52ffa4b404209abba0bc9aeacbd18e5c2ae7fe0413c3c7b6b89db46",
+        "size": 209142,
+        "width": 1672,
+        "height": 941
+      }
+    ]
   },
   "/static/images/blogs/llm-wiki/rag-vs-llm-wiki-writeback.png": {
     "sha256": "52dd8b2e50dd608d542a96b2aa160d9fa1306b13185ccb5d52c04e05b8edc6fb",
     "size": 2247620,
     "width": 1672,
-    "height": 941
+    "height": 941,
+    "variants": [
+      {
+        "sha256": "4a155afb73fb961569b7274749fb76f2745ab83b1d07878f47703eb6b92c9753",
+        "size": 60580,
+        "width": 720,
+        "height": 405
+      },
+      {
+        "sha256": "9048fd1e77b9b462e9c61ee69952c9ad575985718928b7fed5b573476764e61c",
+        "size": 219970,
+        "width": 1672,
+        "height": 941
+      }
+    ]
   },
   "/static/images/blogs/managed-agents/blogHeader.png": {
     "sha256": "e8ce093194edd830d33031ca755ae8db4fd6b39a688f2873261922aceebaa6ee",
     "size": 2374893,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "90357edea3f11d525064c8eeabecdab9d0dabafdf43c600a086bf2b944aa59ff",
+        "size": 56256,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "2fe4596f9872641513fb452722ba1186b9c19ea4ec56d2beab5bca07a8a4d5b5",
+        "size": 154274,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "b87d1324f71ae57843abd65ea0e279379e8d81183bc30d4191576e1a71d1b90e",
+      "size": 150808,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/managed-agents/cardImage.png": {
     "sha256": "64207bc205619aa9b8a5f8bc9e13c14343bbfbd21a46b2a3543f69e86c1edba5",
     "size": 4974670,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "982b9012609ab2433dee3a283bbd0d1cf3df2fcfc64a009c69e325fea2d724fc",
+        "size": 20060,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "23b89a2513656e3e48dff77ce1fe665f6b4d11471808af4180108fea9a3090ea",
+        "size": 98088,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/managed-agents/managed-agent-production-lifecycle.png": {
     "sha256": "f99466571b8630bd98da7a5a3eafde2b4b96b3d47a0a5ac3dd1ccf3f7e5ccdd6",
     "size": 1204936,
     "width": 1774,
-    "height": 887
+    "height": 887,
+    "variants": [
+      {
+        "sha256": "f166157c9a96fbcee03457f7253582f0b899ee08ae67246fce90fbebad0d23f7",
+        "size": 12518,
+        "width": 720,
+        "height": 360
+      },
+      {
+        "sha256": "0cd76c43ed444e42c9d64d16bbfada4e496c3ac11f0f1abc658f7808f54e6914",
+        "size": 61696,
+        "width": 1774,
+        "height": 887
+      }
+    ]
   },
   "/static/images/blogs/managed-agents/managed-agent-responsibility-stack.png": {
     "sha256": "5442da683be1389a67f073ef5b2b08bfe26fc376dcb362ed7f2c332793698019",
     "size": 1550032,
     "width": 1536,
-    "height": 1024
+    "height": 1024,
+    "variants": [
+      {
+        "sha256": "13983140c526ccdcd30b24853c491b8c6d1c2148955d3f86c46988ecb1f683e6",
+        "size": 20426,
+        "width": 720,
+        "height": 480
+      },
+      {
+        "sha256": "ffc842542ab28ea8922188652376c15014a7681884ac9aff249abc5c05310261",
+        "size": 59204,
+        "width": 1536,
+        "height": 1024
+      }
+    ]
   },
   "/static/images/blogs/managed-agents/managed-vs-built-vs-local.png": {
     "sha256": "b52b32200f448f07ab493e14fa5365da51f280c11cd2d4e7373c3fb8a4b990ee",
     "size": 1347782,
     "width": 1774,
-    "height": 887
+    "height": 887,
+    "variants": [
+      {
+        "sha256": "ce1726aee6cf921c92cacef3a970dfe4a937c0a7009d2bbf5bd687d8ca118e9b",
+        "size": 26806,
+        "width": 720,
+        "height": 360
+      },
+      {
+        "sha256": "a73db1c211d41a29967a98bff01178b37461890d27da1c385eab90bb0e089357",
+        "size": 86876,
+        "width": 1774,
+        "height": 887
+      }
+    ]
   },
   "/static/images/blogs/memgpt-llms-as-operating-systems/blogHeader.png": {
     "sha256": "74ce870f1ede0caf0cd5e56317095f13ec0d007c0b16fc6f2f8c47ba04cf409c",
     "size": 1543807,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "b25bdf90daa6227d5301a84ffd4214f70609c88512b6d8ad05a79435cb7fa8b0",
+        "size": 38950,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "24a90e6419e87242848d5b7012017dd9192d0f423de7ef6d900e90de343768ea",
+        "size": 129698,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "88058f7615bd5bb55e18aa62230d99068dc4639ba982666bb970b1e597b3e4c3",
+      "size": 124076,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/memgpt-llms-as-operating-systems/cardImage.png": {
     "sha256": "bea9c6e22bdf8e66404e2c3fc11af0cdefd78015509ee204f4e05feb415a481d",
     "size": 2727795,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "a744a856e80be1d51b1b3708c8e0e4159190ee60de2a8cd6cd8ebbd1223861e5",
+        "size": 11012,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "aa120e47770f04d2662d394c99989072b8061ee699a109dc82a002b74c142c5d",
+        "size": 57110,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/openclaw-on-aws/blogHeader.png": {
     "sha256": "7ba982d41a6730f3d1c12742a9543128fbf5d4773e4db58642a26783806d0c80",
     "size": 2179669,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "39a01eb32189e3f93ee247bd9f8505d5d2af2b597b3f025173d6c1387f83e94c",
+        "size": 74576,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "9b3ccb8a7dbaf5ac113a2b539bdc32986d057ef8fd66287604f5e5f8b278b6c5",
+        "size": 279370,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "a2fe33d503798c214b838a5b0ff3ff75a75d61b7013060ae357718011ef9b838",
+      "size": 215090,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/openclaw-on-aws/cardImage.png": {
     "sha256": "b81f4db99a33f339495f6c4b6cee73a6fe16a4053662915be33160d1ad65615f",
     "size": 3337054,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "e37a121cea936da7d7dd3b1397595e0a54a173f2b434675a658c6534045c5278",
+        "size": 24266,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "fbb26e19a22276a8036d024d16cf9d6a957173275e6d2d9d4d4df7e92d6a54dc",
+        "size": 127472,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/openclaw-the-lobster-that-hook-over-silicon-valley/blogHeader.png": {
     "sha256": "2ec4b1cf404dcdeeb0d13884cbc690e8ed81a94d30e4d7c2c6be29ffad1cdf17",
     "size": 1635658,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "fb1a11b088156773f7d5cd1ca351cd42b543a169b216471ade69f6d28d44afad",
+        "size": 58946,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "107a007fd73e44d5558386921f89abfb743a8631c0905ef0b2b5066290f9cf0d",
+        "size": 180338,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "47b8c0b1094892f560b0237a08be23fb93c35250664ee2b6b67b107f903850f3",
+      "size": 163818,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/openclaw-the-lobster-that-hook-over-silicon-valley/cardImage.png": {
     "sha256": "2aeacd200722aaf2a7313ad1c36417374cfe6286f9758c906ca0c45fa2706e39",
     "size": 3653541,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "4fb47c9e47d31ec98d04bf1fd2f384a05676ac3edce6f04e273646cb0587bca3",
+        "size": 28942,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "ed900840e531f5bc12f5eb6a7ee6571bd939fcd9ea1e65db85defed100a7f58e",
+        "size": 126212,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/owasp-llm-top-10-2026/blogHeader.png": {
     "sha256": "37e36d38aad5460704e80f1207660ee4d7fc7e67eea3287efcb252d16527e2f8",
     "size": 1442535,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "8a9b877a78c59ce66a01c9cf374a55a870dbadb0978482f4cf92c0b7dee025bb",
+        "size": 33288,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "2227635350e0f14791c38031bea7861c1508cc12fc7db9e7ddb156c53b214faf",
+        "size": 103774,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "1059f70e186f46a0319ac119b3fa7cd2555f79f0cfc696aa84f72f31405c85af",
+      "size": 121129,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/owasp-llm-top-10-2026/cardImage.png": {
     "sha256": "e650a7aa15151053caada578ff19924bb110844dc5b7954d364f47ec88d3ca00",
     "size": 2041971,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "63437a9da8c851fa0e68b686ded696ae971568c097555b3a58d57a04fc7c371c",
+        "size": 9488,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "9ab4544417dd42f3b0e9425f67f5b2c44c0899eb6771d721bad78f4c70ed3760",
+        "size": 41718,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/owasp-llm-top-10-2026/supply-chain-threat-model.png": {
     "sha256": "caa8ef184a5d375586b88203ce8a6e07b00536fb05fa52cada371c6bcf8d5ee9",
     "size": 716946,
     "width": 2486,
-    "height": 1680
+    "height": 1680,
+    "variants": [
+      {
+        "sha256": "4067d0ef6895cf6fdd8b267bd00c687fa75fe3748d3e2d0771fd26dab1eeec66",
+        "size": 33842,
+        "width": 720,
+        "height": 487
+      },
+      {
+        "sha256": "0be22fc9e75afedde412589b67830f83bd724f7e8e2c1228d0d1feadf85fd557",
+        "size": 135392,
+        "width": 2486,
+        "height": 1680
+      }
+    ]
   },
   "/static/images/blogs/rag-triad-building-trust-in-rag-through-systematic-evaluation/blogHeader.png": {
     "sha256": "dd81142076ca6e2243efefdfbc085b486560b54bb1e9515b0c92ba48ef4f9462",
     "size": 1120512,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "2e5a9b2891234c36d70440a52562f9506ebdefe6080c33c1ceabdb214833397b",
+        "size": 24670,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "a24bdca89b59269d75548f23f87684018f63e2d678a9bfd8e25bcb6a65610519",
+        "size": 80524,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "21c5a3fe391cbf106466f69ac28448b145602e4f36e204fd8be3b60479c60e7b",
+      "size": 82364,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/rag-triad-building-trust-in-rag-through-systematic-evaluation/cardImage.png": {
     "sha256": "fa3dee0f06ad72a213c296a1db936665dbd23a67c1365ca7017da2dbb440aeef",
     "size": 1983495,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "16cba398d47a86532edc48bb1f1f7947e10bbc80b39309f3805e7c9edce83db6",
+        "size": 9744,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "7c81f3bd59b0ea15e906d169515b889ec05a3a88ca8236a1f80667a082a46b22",
+        "size": 49414,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/rag-triad-building-trust-in-rag-through-systematic-evaluation/rag-diagram.png": {
     "sha256": "8a426f54545c5ebc9ff98b94605fa15a3860d1f15af38373297ce7f0f0dc62b9",
     "size": 64426,
     "width": 1209,
-    "height": 853
+    "height": 853,
+    "variants": [
+      {
+        "sha256": "bce3605e1685d7e7a9fe902f084e2e114e457ea37311a2501fc8c0d52ba8736a",
+        "size": 30852,
+        "width": 720,
+        "height": 508
+      },
+      {
+        "sha256": "cdb80eda482d09cfd31c2a80057bc312554b2b6903cdf33f10251bfe55337184",
+        "size": 21704,
+        "width": 1209,
+        "height": 853
+      }
+    ]
   },
   "/static/images/blogs/react-reasoning-and-acting-in-language-models/blogHeader.png": {
     "sha256": "6643d1e7c52a8365d5e4814ae9a66d99de1df4257c3c262bef2eb1ee9d612608",
     "size": 1566910,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "73989e09dd07d2b07da51f1147ccfc4a06c7f218e8612d82b99d6316193d59c6",
+        "size": 49152,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "cd99e1f68d69419e441cd16c838c060f533ba6a5e4f649d31804434d7a0fb73f",
+        "size": 166046,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "a11a13077dacebf5b3d2c4414b8ba7d5172e9f411158c68a931eb03637337592",
+      "size": 140711,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/react-reasoning-and-acting-in-language-models/cardImage.png": {
     "sha256": "9f3c8a314689e321049d92330f6af9b4dbde460fc45f85a81872a8757c8d774a",
     "size": 3349878,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "13bba854738068d90f371c535daa934ae27e88f02b8ff3f54c905c4488f1db44",
+        "size": 22792,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "ab61ae65e29766de80ce8516c8114c77a52a7db285346c987ed2874db12788c1",
+        "size": 107956,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/react-reasoning-and-acting-in-language-models/react-act-reason.png": {
     "sha256": "721a795d2cada4bc34de81ab50d1614fe700b90f4b2703507d4dcc6367dfb2dd",
     "size": 38147,
     "width": 595,
-    "height": 560
+    "height": 560,
+    "variants": [
+      {
+        "sha256": "80632596f993d381933932b46cc1e5dff7bbb164d12b5909412560b66e3784be",
+        "size": 11788,
+        "width": 595,
+        "height": 560
+      }
+    ]
   },
   "/static/images/blogs/react-reasoning-and-acting-in-language-models/react-hotpot-qa-example.png": {
     "sha256": "06d49502ff29b47448b12e28457dfb4401a68a828671ef5ae3fbc1c714e77975",
     "size": 109112,
     "width": 629,
-    "height": 776
+    "height": 776,
+    "variants": [
+      {
+        "sha256": "114fde5c17e4c5fa79e5dbb84dddf237b38394425f3a5324e67f6e5a333b76d3",
+        "size": 28634,
+        "width": 629,
+        "height": 776
+      }
+    ]
   },
   "/static/images/blogs/the-unreasonable-effectiveness-of-html-for-agent-output/blogHeader.png": {
     "sha256": "9a41887d496cfede60370359a0ed98255af35cd379d93494335217b4817470dc",
     "size": 1820838,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "02c4d9529ca252d2072cc59910095a75cc43093e9c50e5aa84f79dbee85a5b6e",
+        "size": 67794,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "7e698750507b06885d25fc52d417397438c1f7521c814cc1014a1ddbfa8706a6",
+        "size": 190440,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "38e5dae8e7f85de1dd541ed163f42de0e1c503a65e66f4f4cde03ebe46b68298",
+      "size": 182574,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/the-unreasonable-effectiveness-of-html-for-agent-output/cardImage.png": {
     "sha256": "6e7eb309d57073949cf38d3ed726a3bd8930b7898ee1a2dfcdd1630f20997783",
     "size": 3146756,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "fd0528304e9a7037d751321d5b744d4b247711c41f178170b207026fde1b45eb",
+        "size": 28020,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "e1d1ab4cddaffd80ae654431b734d03a19efe818f10d0d3f32831aea9c81c74b",
+        "size": 130630,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/unhobbling-agent-harnesses/blogHeader.png": {
     "sha256": "162c76bbcb8efaa226843a0c25e5710e50a78216a6ba3e7f72210754be7b4dfa",
     "size": 2368118,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "64559c40fa9fc3762c803c0bea5bcb728f46c78d732a4f4b5900397b6344f1d2",
+        "size": 67602,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "c18c573e76f8ecd8b7b48b4533020e7d6189544a3271e331c7f68bd9ca478de6",
+        "size": 219188,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "72b499f1b5e67558f219f591d8ccbbc769ecb10b894a3a582db283bdb96d3524",
+      "size": 187565,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/unhobbling-agent-harnesses/cardImage.png": {
     "sha256": "6e28a7174663dc1b336c4f92aedf07bcd7a3bddb121ceb00bbd93582bd8234c1",
     "size": 5504336,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "3f8e038f8594e82be3cf71e7f27ea98f56179243b3a5a7252695be99a5daa161",
+        "size": 31104,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "578da4dcc37d01737d4c98ace4c711e0784cc746b9637e646255c7eb8c19b455",
+        "size": 171676,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/unhobbling-agent-harnesses/model-upgrade-test.png": {
     "sha256": "70024a17e6ee7f9da59605a37fe392ff19277f5379faa39d6239f7314a5d7c48",
     "size": 1196231,
     "width": 1774,
-    "height": 887
+    "height": 887,
+    "variants": [
+      {
+        "sha256": "ab425a9c7aa5c77d8ab1907313a1993f8e7ccacb23de092c94ec752a6e2cc78a",
+        "size": 13240,
+        "width": 720,
+        "height": 360
+      },
+      {
+        "sha256": "41d3f91d3655b6128cd5dbc8c48ab94b0ce672f39e114e196d397f94e8f95b3d",
+        "size": 37784,
+        "width": 1774,
+        "height": 887
+      }
+    ]
   },
   "/static/images/blogs/unhobbling-agent-harnesses/repeat-lookup.png": {
     "sha256": "829e6ae093be9d835c485574abde154e4ffe7020a195168fa04dc1d0567cd567",
     "size": 1263020,
     "width": 1774,
-    "height": 887
+    "height": 887,
+    "variants": [
+      {
+        "sha256": "92a6619cc465e65119c6a277cb8c78b35456071b1d768cdb12743399ecb34d39",
+        "size": 21770,
+        "width": 720,
+        "height": 360
+      },
+      {
+        "sha256": "68bd9606b6a1589171eae6c4854c91a850dc20f8545fe5c4c585e53ce89196a2",
+        "size": 59624,
+        "width": 1774,
+        "height": 887
+      }
+    ]
   },
   "/static/images/blogs/unlocking-enterprise-pdfs-with-docling/architecture.png": {
     "sha256": "e871e4e1f91a0f168d3c1239e3e900da6ab05efad95681a36866d2a697381c1e",
     "size": 467135,
     "width": 4152,
-    "height": 1902
+    "height": 1902,
+    "variants": [
+      {
+        "sha256": "bad97ca297129e8667fc5d94b1d1575f23a83f0bf87fbf85885f53d9619e640f",
+        "size": 36936,
+        "width": 720,
+        "height": 330
+      },
+      {
+        "sha256": "a0b7d2f83715a611151a65a5d17c3878237a8120448b6cddff5821e46d247f79",
+        "size": 107666,
+        "width": 4152,
+        "height": 1902
+      }
+    ]
   },
   "/static/images/blogs/unlocking-enterprise-pdfs-with-docling/blogHeader.png": {
     "sha256": "d8ebaf8fbe2c0c36849a511d1da8645c0a36dc7e082701b1fce3f6b69019a258",
     "size": 1344906,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "c7c98ed56f49c9c17002caa1f2ad1ef57fe80d99521f2216ab11ffdb44a887c7",
+        "size": 37128,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "77500faa66c5af517222dc5ba347c3c5b65ed7715d6570bfe7a62654c68b0bb7",
+        "size": 122070,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "2c8f5bd250f2c7a9cbc0561e7783918bff4eb68175bd6c4e4b54f091ffe4b367",
+      "size": 122230,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/unlocking-enterprise-pdfs-with-docling/cardImage.png": {
     "sha256": "cf5ac3602ec076005536fa5c0b80e75708290f4a4bf904bf4770dc5e121d1478",
     "size": 2341164,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "fb7efed8e0d5ac8f6e23386db1c2e11ed71997215add9891eca02e73ac17e0a7",
+        "size": 16484,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "1d5fca3a2bdae40b4313dc7ec48322a08fe492d0ffbe242e4bb3ea258040738f",
+        "size": 63494,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/unlocking-enterprise-pdfs-with-docling/docling-conversion-flow.png": {
     "sha256": "f9588cc9a4d21d07624a69f4df57cd18238e4fb2beba5c6d42715043a919d324",
     "size": 48923,
     "width": 693,
-    "height": 486
+    "height": 486,
+    "variants": [
+      {
+        "sha256": "454fb32fc22e21096099c63c867e1a6c89f88a5fb5d6c77b19811e576eddfa21",
+        "size": 16036,
+        "width": 693,
+        "height": 486
+      }
+    ]
   },
   "/static/images/blogs/unlocking-enterprise-pdfs-with-docling/docling-ecosystem-flow.png": {
     "sha256": "0d9b5e8923fc2cab5e4bce16d0c7b34b6499c8121d73b0f20b4e0b3b856c5113",
     "size": 20236,
     "width": 784,
-    "height": 192
+    "height": 192,
+    "variants": [
+      {
+        "sha256": "6098ea6efc57a4afdd17c7960667bf0f29758994454d55aba98ea53b45461daa",
+        "size": 8264,
+        "width": 784,
+        "height": 192
+      }
+    ]
   },
   "/static/images/blogs/unlocking-enterprise-pdfs-with-docling/doctags.png": {
     "sha256": "b09e9f944b0cb400ed26d401fc19f998c0ec4d74d1404cd828449b20ed9b6737",
     "size": 1011224,
     "width": 1432,
-    "height": 805
+    "height": 805,
+    "variants": [
+      {
+        "sha256": "18f1b95e3e9365603e60a3efd57ac4f9c8081e92899ef2d0beaad5b3fd85b8fe",
+        "size": 68566,
+        "width": 720,
+        "height": 405
+      },
+      {
+        "sha256": "81dddcc5b66cad4f62f209ab57b06d6eaf67ea41ca68a67c7b6ee6768ad99f6f",
+        "size": 203448,
+        "width": 1432,
+        "height": 805
+      }
+    ]
   },
   "/static/images/blogs/unlocking-enterprise-pdfs-with-docling/integrations.png": {
     "sha256": "fe8b729d8be7052f4f7018dbc8f534d686bc97062aaba0246292ce53db12def7",
     "size": 238404,
     "width": 2016,
-    "height": 976
+    "height": 976,
+    "variants": [
+      {
+        "sha256": "4ca60871eb0beb01979b2845cadb4e007efbfb5ee5c05d4f984aff3cafb0db2a",
+        "size": 41246,
+        "width": 720,
+        "height": 349
+      },
+      {
+        "sha256": "d77291be54c1d6fd1760b76f7b3335d478daff2aaf52eeb767af726980171737",
+        "size": 72522,
+        "width": 2016,
+        "height": 976
+      }
+    ]
   },
   "/static/images/blogs/vllm-inference-engine-explained/blogHeader.png": {
     "sha256": "7ead89ccc8e272fd740c3e7b5a633eea6e8583dd602b7ee8a3a0588f3c45474a",
     "size": 1822603,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "6c4ac2c9f5b0c576dafce32623605d5cf646c7c45f8ab0e000c66f05f2d3e441",
+        "size": 66446,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "25ccb55110b7c60317cd5f0507b64934e44611989736918492f12d5b0fec985a",
+        "size": 204008,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "08a9c1ff3c1f1d5e8a07642255196c1a8cf458792c2ade48950ccee0e7d7247b",
+      "size": 182492,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/vllm-inference-engine-explained/cardImage.png": {
     "sha256": "704e110ce1ec8794b0433ceecb9febb2515d1e17109d0c6b89628ec1b23bb823",
     "size": 3588222,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "2e92ccc538dcba5da0d51f7baf0bdb878319e7cd35b3002f660d34b6455f4c8c",
+        "size": 27162,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "13a8b3c407a0b8d4fac93e6b20eb5337d5d19f01919cc30a4f95380ab96a8260",
+        "size": 139386,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/vllm-inference-engine-explained/continuous-batching-scheduler.png": {
     "sha256": "3cb62be37109eff05b4e49a313c1c6f6314964222fd95cb374f57b86571baf82",
     "size": 1347828,
     "width": 1774,
-    "height": 887
+    "height": 887,
+    "variants": [
+      {
+        "sha256": "43f7fef589108145b3f24693e433591450196b27451f55743e629e1541ebc79d",
+        "size": 21048,
+        "width": 720,
+        "height": 360
+      },
+      {
+        "sha256": "0b5c5e59c0bcdf9bdd3aff80a0c47f295cde89e49733320a65265c9f373a9e9a",
+        "size": 65000,
+        "width": 1774,
+        "height": 887
+      }
+    ]
   },
   "/static/images/blogs/vllm-inference-engine-explained/kv-cache-function.png": {
     "sha256": "922c9a9c32bcce9541fbfc17a73bacb500f6825c504e38959b5fa52f76c87f4a",
     "size": 1289932,
     "width": 1774,
-    "height": 887
+    "height": 887,
+    "variants": [
+      {
+        "sha256": "3b93550e3d4eb50fb0e70282856bd71f6e6c0d929b9e98963ce81a3e729abd56",
+        "size": 11856,
+        "width": 720,
+        "height": 360
+      },
+      {
+        "sha256": "a47873b87f251f2e80c4d8f0939d219778d92376f6699ad274d0c1299e0469f0",
+        "size": 39472,
+        "width": 1774,
+        "height": 887
+      }
+    ]
   },
   "/static/images/blogs/vllm-inference-engine-explained/pagedattention-block-mapping.png": {
     "sha256": "8f84b9271d211be4790b4073d27924e4e70bbac4fa6c98032ea8a2e3e40b64bf",
     "size": 1922620,
     "width": 1536,
-    "height": 1024
+    "height": 1024,
+    "variants": [
+      {
+        "sha256": "44c2366d11a6d0646514a5b64c9f459aeffd3cb9193c628bf940a67ef3885b70",
+        "size": 20408,
+        "width": 720,
+        "height": 480
+      },
+      {
+        "sha256": "0413ca719dda86d69bf9166a19a406d90dcbf86480869b8a3f15ddc083b6a704",
+        "size": 57196,
+        "width": 1536,
+        "height": 1024
+      }
+    ]
   },
   "/static/images/blogs/vllm-inference-engine-explained/prefill-decode-workload.png": {
     "sha256": "6e7b7b01fc12e15e2d1ccd988fd6e6c64e75e4b6b195b81d499084f58ca1aaf0",
     "size": 1686866,
     "width": 1536,
-    "height": 1024
+    "height": 1024,
+    "variants": [
+      {
+        "sha256": "f1b39e2ecc98d60b4a72f3f717c2df88baf8e41adbb30fab4617f428445ac756",
+        "size": 25454,
+        "width": 720,
+        "height": 480
+      },
+      {
+        "sha256": "1ddd514919500ca7dd4f43e87c9868a7edc0c9d9f82149eabf8e45a77420edde",
+        "size": 73050,
+        "width": 1536,
+        "height": 1024
+      }
+    ]
   },
   "/static/images/blogs/vllm-inference-engine-explained/prefix-cache-reuse.png": {
     "sha256": "cd16c88bbd0543390d08b7863e82d8071a9ab685bafff0bf642eea1a91859177",
     "size": 1598028,
     "width": 1536,
-    "height": 1024
+    "height": 1024,
+    "variants": [
+      {
+        "sha256": "d8133c58e400179a48795779e3db6d963c5e7b1ecd1b2bf343bb6308df9ba016",
+        "size": 18872,
+        "width": 720,
+        "height": 480
+      },
+      {
+        "sha256": "25d1de307b887690ee0bf0df80b2c52fcbddc78e8c9ad7491ab6068745c93460",
+        "size": 49060,
+        "width": 1536,
+        "height": 1024
+      }
+    ]
   },
   "/static/images/blogs/vllm-inference-engine-explained/prompt-to-next-token.png": {
     "sha256": "e8afba97cbe269dcd8d06761c8a6418fe442f666b538554800619281c30c8cf6",
     "size": 1391542,
     "width": 1774,
-    "height": 887
+    "height": 887,
+    "variants": [
+      {
+        "sha256": "d6a1a816614fb79496abca6abfe512b5d57921fb6678793e3714d51e880151f5",
+        "size": 14528,
+        "width": 720,
+        "height": 360
+      },
+      {
+        "sha256": "80ea8123e34a5d0bb8d0cc31d7fb1d0a011219b5a18e4d5daf870b68990aae73",
+        "size": 47022,
+        "width": 1774,
+        "height": 887
+      }
+    ]
   },
   "/static/images/blogs/vllm-inference-engine-explained/vllm-v1-architecture.png": {
     "sha256": "b0c6741e3b23181b1ab2448ce7bdfe5e1bde2fcc6a7929be5643f2f4ca3f5642",
     "size": 1566643,
     "width": 1536,
-    "height": 1024
+    "height": 1024,
+    "variants": [
+      {
+        "sha256": "d108aa7438b6921c5936fa202d546839a5e4f3fc1236b61e13cb6d74d715cfe4",
+        "size": 22550,
+        "width": 720,
+        "height": 480
+      },
+      {
+        "sha256": "39fd58fe82465d2c466666b834e6e4c96e92fe21a74de0386a4f77f7906ccc77",
+        "size": 60168,
+        "width": 1536,
+        "height": 1024
+      }
+    ]
   },
   "/static/images/blogs/xllm-cluster-architecture-ai-inference/blogHeader.png": {
     "sha256": "078a8c4d2b0bff64f69b63db790f65551e485a5263deb87f54181f69463b0753",
     "size": 1369398,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "a5cd3d38af62f1cbc4fc03fa07d667b6ddf85d5d3778d1904a09c936912a96aa",
+        "size": 32122,
+        "width": 640,
+        "height": 356
+      },
+      {
+        "sha256": "67001e72fc8b089242b11d8c8faecc688cdd2d573bfccc81a1a3dcd7fac5e9ec",
+        "size": 94650,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "6738f66efc1f2c8ceda2ddc21df5d6fdd5b269039630bcfa546104e7d7c25e11",
+      "size": 103412,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/blogs/xllm-cluster-architecture-ai-inference/cardImage.png": {
     "sha256": "e80e1e46ee20795911d43bdc700e343870a8455723c58c7242a8bb0fcc3ed2aa",
     "size": 2535866,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "variants": [
+      {
+        "sha256": "02a9361c2da3e6db2807251229597188dea94d672ef601b152b1786a748f40bb",
+        "size": 11836,
+        "width": 240,
+        "height": 427
+      },
+      {
+        "sha256": "9dd2b5c0364b027402bf41fd9dbe705d5c9f5715167660568ffa943f26f70272",
+        "size": 56202,
+        "width": 600,
+        "height": 1067
+      }
+    ]
   },
   "/static/images/blogs/xllm-cluster-architecture-ai-inference/graph-virtual-memory.png": {
     "sha256": "91e627ef674f95adebc26a5bd27f3ca89542ee0d840a3080f7ebe12d02627e2e",
     "size": 1815851,
     "width": 1536,
-    "height": 1024
+    "height": 1024,
+    "variants": [
+      {
+        "sha256": "a2b3dc289cc77ef6aace480e2177437a6f3eb5dccd7d4f83daa4212136cf7ce5",
+        "size": 41514,
+        "width": 720,
+        "height": 480
+      },
+      {
+        "sha256": "2fa3ad19c71505010a6c28c3dd100170b230fd0a5761d462293b1934089e28b7",
+        "size": 125742,
+        "width": 1536,
+        "height": 1024
+      }
+    ]
   },
   "/static/images/blogs/xllm-cluster-architecture-ai-inference/prefill-decode-kv-cache.png": {
     "sha256": "b66abdd84bba4ca1fe0cb1086585ba8209583f04d9d88ee76829e118110d4dc2",
     "size": 1689441,
     "width": 1536,
-    "height": 1024
+    "height": 1024,
+    "variants": [
+      {
+        "sha256": "aa2aec89a2982183154bc747edc291cdc1e76d3a659ca5b1eaad0e5974d43a45",
+        "size": 31838,
+        "width": 720,
+        "height": 480
+      },
+      {
+        "sha256": "547180033085cfeca84b36c8404c3c167270a1ed872439b3b608e8ed80aa53db",
+        "size": 91998,
+        "width": 1536,
+        "height": 1024
+      }
+    ]
   },
   "/static/images/blogs/xllm-cluster-architecture-ai-inference/xllm-service-engine-plate.png": {
     "sha256": "dc1093ff7f2440498c140a5f5defdf366adaaa66388c2d5eb29baf38a399c390",
     "size": 1449682,
     "width": 1536,
-    "height": 1024
+    "height": 1024,
+    "variants": [
+      {
+        "sha256": "07e56a32dfc53fb0e7021b9bd9b759121379db79f6f34693f5a54b843d502e4f",
+        "size": 23016,
+        "width": 720,
+        "height": 480
+      },
+      {
+        "sha256": "45a5f07303faee02811397a28311a0054d367675d95fbc6afec3437814561902",
+        "size": 61388,
+        "width": 1536,
+        "height": 1024
+      }
+    ]
+  },
+  "/static/images/logo-yellow-bg.jpeg": {
+    "sha256": "e8aa71b2928f682b519c6f07065cd07960f94ae184e502cf3d39bea1e2db1f52",
+    "size": 1218470,
+    "width": 4000,
+    "height": 4000,
+    "variants": [
+      {
+        "sha256": "bde65f199c71f72827b059f06ee2b2a10f73e8140ac2cecab3725a9bcbcc2f82",
+        "size": 10430,
+        "width": 320,
+        "height": 320
+      },
+      {
+        "sha256": "7b9de28a23cd57e7d7265385c7abdd8b6bca8a17fc57a2f58b1bc27d0d34a479",
+        "size": 33148,
+        "width": 800,
+        "height": 800
+      },
+      {
+        "sha256": "666f08eb2135cb8860db9bf4c6118172e652f0901dd998c759b001296fb92131",
+        "size": 73062,
+        "width": 1600,
+        "height": 1600
+      }
+    ]
   },
   "/static/images/projects/auto-diagram/demo.mp4": {
     "sha256": "964f0db9d68b2a6e21565a8c7fdd6c3d9a52a60d486d2cf1ac185badcb9a3def",
@@ -853,31 +3125,137 @@
     "sha256": "4e52fea26117431c63725713f34ee1db88869eebc796ed3b3c3ee92384e352c7",
     "size": 109301,
     "width": 2042,
-    "height": 1410
+    "height": 1410,
+    "variants": [
+      {
+        "sha256": "f8d06cda7ad199d3aeebbc7a822a548e71c36435552e9bcfc9f21c1c3215a31f",
+        "size": 3456,
+        "width": 480,
+        "height": 331
+      },
+      {
+        "sha256": "4848c090abe1782290d59fc12eaa3515b4a236bec28c6a576f9dde2436f045b8",
+        "size": 10278,
+        "width": 1080,
+        "height": 746
+      },
+      {
+        "sha256": "21e0a7517faa414c53d77d9f17aecbc41a2f72ba1bf12fd2315bea4dfd55ec4e",
+        "size": 13234,
+        "width": 2042,
+        "height": 1410
+      }
+    ]
   },
   "/static/images/projects/auto-diagram/homescreen-with-suggestion.png": {
     "sha256": "d5e08decc4114a3fe3ad95cd21ed533a1baa98f9e2c03a51bbfe4308bc143050",
     "size": 391422,
     "width": 3024,
-    "height": 1964
+    "height": 1964,
+    "variants": [
+      {
+        "sha256": "c084cd9c0dcccd24e080dbc93ec349ab6dae1970cacb0b9023e1fdcceaebdacc",
+        "size": 3070,
+        "width": 480,
+        "height": 312
+      },
+      {
+        "sha256": "cff4cbdec69767ce76d83aa51459ae3ee7a3952dd32c6fd28f20054557f06ed2",
+        "size": 11396,
+        "width": 1080,
+        "height": 701
+      },
+      {
+        "sha256": "7084862a2c17f9846ccf9c3f3612d9c936eaf1bf77025d55f14c1c50c9cfc4a4",
+        "size": 46688,
+        "width": 3024,
+        "height": 1964
+      }
+    ]
   },
   "/static/images/projects/auto-diagram/homescreen.png": {
     "sha256": "ceb3cf9cc6d8490b9326e420c3a48ba8affe8ea3330d3793cb6c3060fdeaff8f",
     "size": 334323,
     "width": 3024,
-    "height": 1964
+    "height": 1964,
+    "variants": [
+      {
+        "sha256": "adde868274f6b313c0147df8fcdc181f1fa3f29f2a1de8e82b5e73e0958a5187",
+        "size": 2008,
+        "width": 480,
+        "height": 312
+      },
+      {
+        "sha256": "f41f162f091328521f9146556b2e9e71ac7a56a8b46c8ecb2e1aeeae06d12115",
+        "size": 6292,
+        "width": 1080,
+        "height": 701
+      },
+      {
+        "sha256": "b1f3ba7a523744e623c4c34ecda754548a20df91a08f3c5a3dc2841f8c8507f2",
+        "size": 26312,
+        "width": 3024,
+        "height": 1964
+      }
+    ],
+    "social": {
+      "sha256": "9170551d6a259102cd5dca94141e4fec39eb55e35099be793440eff861859683",
+      "size": 11304,
+      "width": 1200,
+      "height": 779
+    }
   },
   "/static/images/projects/auto-diagram/session.png": {
     "sha256": "e0953f4fb8d28548b05cb22f2fcb877f0131645c6282af8337a42a94cf621373",
     "size": 300128,
     "width": 3024,
-    "height": 1964
+    "height": 1964,
+    "variants": [
+      {
+        "sha256": "fa15519bbb1979e32acbd38e771daa91ae3fb761f9f41e7e7fe518478e02fab5",
+        "size": 2814,
+        "width": 480,
+        "height": 312
+      },
+      {
+        "sha256": "bc1ecfbdb3155539b0b393c40429bf0b0a3113c829f9df98cd328e118831663c",
+        "size": 9780,
+        "width": 1080,
+        "height": 701
+      },
+      {
+        "sha256": "0e5c3e037567619544abe45c054bd37c65714fda42cf048f6f6ee4025dfdcff3",
+        "size": 37692,
+        "width": 3024,
+        "height": 1964
+      }
+    ]
   },
   "/static/images/projects/davincis-notebook/app.png": {
     "sha256": "5420fec7bd3346eba6157e61e4bf697597a1acb4c54b678402102bdef457d06f",
     "size": 4131990,
     "width": 3024,
-    "height": 1964
+    "height": 1964,
+    "variants": [
+      {
+        "sha256": "8f602f27a943adab9f908ec38508bdd6f373e75a440846cac59b558c827a025c",
+        "size": 18000,
+        "width": 480,
+        "height": 312
+      },
+      {
+        "sha256": "8f60039e0d7e3e27b16a43e795be9b60665c02441de2a8b71468bb1115940730",
+        "size": 69140,
+        "width": 1080,
+        "height": 701
+      },
+      {
+        "sha256": "5a6bd8592117902eb00cc97cef6ee562f69876d0c89a0eaa49541ac3296ca40b",
+        "size": 241730,
+        "width": 3024,
+        "height": 1964
+      }
+    ]
   },
   "/static/images/projects/davincis-notebook/demo.mp4": {
     "sha256": "6252dc0004666028fd8816f42d50e722dfc7f967349f245519a5ecef5eef2a2b",
@@ -887,25 +3265,99 @@
     "sha256": "61628edd26a4273a17b53f8e82f6ec8c4d34f81d73abe2777854f34250fd2cb5",
     "size": 970477,
     "width": 1376,
-    "height": 768
+    "height": 768,
+    "variants": [
+      {
+        "sha256": "961baced91dc5e01822b7a8ceb2f93553797830b8701a23e9406b68d6b0ab97a",
+        "size": 44780,
+        "width": 480,
+        "height": 268
+      },
+      {
+        "sha256": "51af467996db9969bbf20b961908833b5cf60d8bfb20a16f3b70b604cdd9e8f4",
+        "size": 196082,
+        "width": 1080,
+        "height": 603
+      },
+      {
+        "sha256": "e7d4d76146097988bfaff743802f3e5699f3f57a1457fe120b4f79cc476db4f6",
+        "size": 299644,
+        "width": 1376,
+        "height": 768
+      }
+    ]
   },
   "/static/images/projects/davincis-notebook/iphone.png": {
     "sha256": "ffacfab26561da71f3f4fa2c34932e61df5e1ed8ce48b0f8d5385c6c2e9f3656",
     "size": 873847,
     "width": 1264,
-    "height": 848
+    "height": 848,
+    "variants": [
+      {
+        "sha256": "0a4b3b38e83171b627c6249c178b9560a47b700a02eb5fd8b8a3b783b10af374",
+        "size": 39370,
+        "width": 480,
+        "height": 322
+      },
+      {
+        "sha256": "c79e381cce854195e70783f17860606c7134714ae22473cac5474fb77c2420f1",
+        "size": 235248,
+        "width": 1264,
+        "height": 848
+      }
+    ],
+    "social": {
+      "sha256": "6bdd4c5725ad780d411e47bb3b0424f540c2d06e47c3b160fdbb2695c049159d",
+      "size": 172651,
+      "width": 1200,
+      "height": 805
+    }
   },
   "/static/images/projects/davincis-notebook/taipei-101.png": {
     "sha256": "bdcb70194a852b2d99810ab8ff15bc9572f455943838a51849b92296ee0862db",
     "size": 1009749,
     "width": 1408,
-    "height": 768
+    "height": 768,
+    "variants": [
+      {
+        "sha256": "c3f9dc40944c7cfe1437f8478048f2e6c78ac6afff79659d437a8ea309775ff1",
+        "size": 43094,
+        "width": 480,
+        "height": 262
+      },
+      {
+        "sha256": "0ef697e0aa05953bc3419ffb0e5d3c381b86510d4afe2645ae4e4450f328b810",
+        "size": 202886,
+        "width": 1080,
+        "height": 589
+      },
+      {
+        "sha256": "bb4c92ec49647e389921877c9f65be595fc42b904db874ecb5712a5c7657efa8",
+        "size": 324138,
+        "width": 1408,
+        "height": 768
+      }
+    ]
   },
   "/static/images/projects/deep-agent-studio/deep-agent.png": {
     "sha256": "22bf2f5d523755940965fbb82f4e3488a28e70d07dfb8c72d9e590f00c8b5c4d",
     "size": 51830,
     "width": 1056,
-    "height": 460
+    "height": 460,
+    "variants": [
+      {
+        "sha256": "f0989495b5e3faebfd3e28635e267099d6392f519f1d972e4f25a539ce6a6e09",
+        "size": 10094,
+        "width": 480,
+        "height": 209
+      },
+      {
+        "sha256": "de47916a203a27dae8bcadf2a2188c513c4507d964045a292372ddf3474dc561",
+        "size": 15644,
+        "width": 1056,
+        "height": 460
+      }
+    ]
   },
   "/static/images/projects/deep-agent-studio/demo.mp4": {
     "sha256": "c6d2e9a8bc0860de78aae8de8edfc414d47cd3bb41dc15f5e65c69ce7ad195c5",
@@ -915,55 +3367,247 @@
     "sha256": "1227b5422c4e39c8564ea0ee9ca026176ed2e5d809ef446a77eba478419447b0",
     "size": 861062,
     "width": 3024,
-    "height": 1964
+    "height": 1964,
+    "variants": [
+      {
+        "sha256": "29bc82a6a9b2abbb11611c729470d411ba505989031c451f4c82a654053d53a6",
+        "size": 14120,
+        "width": 480,
+        "height": 312
+      },
+      {
+        "sha256": "869facb576e26e4105578da72800b0a018b17cdf2831d87feb784fbe09041da4",
+        "size": 56154,
+        "width": 1080,
+        "height": 701
+      },
+      {
+        "sha256": "71449bb7176731c898f4abef37ff4f247878b81a7cb1ae2aef6e02a692ac2a23",
+        "size": 173348,
+        "width": 3024,
+        "height": 1964
+      }
+    ]
   },
   "/static/images/projects/deep-agent-studio/file-system.png": {
     "sha256": "3367cae304acff57facc09138e36400f1cc36e2e1fb5d08f19c0744deeda7ddd",
     "size": 697720,
     "width": 3024,
-    "height": 1964
+    "height": 1964,
+    "variants": [
+      {
+        "sha256": "2cbe1adf37ab573dcb18cdbc136a069156ea80555fba7050d328849303a0dffb",
+        "size": 11548,
+        "width": 480,
+        "height": 312
+      },
+      {
+        "sha256": "28cc71c67802efebd0bfd6cd3ea4d915ed900fec057e37835797b74f5f8c5856",
+        "size": 43504,
+        "width": 1080,
+        "height": 701
+      },
+      {
+        "sha256": "9dbc36762c0d01defa6e3b0f822e8c9f32fc01b10529f22989b88bd9444913cb",
+        "size": 164404,
+        "width": 3024,
+        "height": 1964
+      }
+    ]
   },
   "/static/images/projects/deep-agent-studio/main-interface.png": {
     "sha256": "65eaf748bfe4d19dbc7ebfcc89674169e3ce49d5d4a52db0ee0a9fcf82ef5600",
     "size": 275728,
     "width": 3024,
-    "height": 1964
+    "height": 1964,
+    "variants": [
+      {
+        "sha256": "083c635bcd93f2430ff44db0904fbf4ba0df4694372a557fdae62e526b68ee6c",
+        "size": 3282,
+        "width": 480,
+        "height": 312
+      },
+      {
+        "sha256": "cf03002adcde78419fcc38d1542dd98acf816892b4fa0fbb0bc7fab7b4215c40",
+        "size": 13346,
+        "width": 1080,
+        "height": 701
+      },
+      {
+        "sha256": "3ab102059e2d47299ce79ffd7b6989bcf4d1f52caf459990d862b0dd2b4394fb",
+        "size": 42848,
+        "width": 3024,
+        "height": 1964
+      }
+    ],
+    "social": {
+      "sha256": "d9b57981779520b1e624b20e97a966217f603370b7b5bef0c0bbe1a3d9b3c313",
+      "size": 21640,
+      "width": 1200,
+      "height": 779
+    }
   },
   "/static/images/projects/deep-agent-studio/todo-list.png": {
     "sha256": "7a7090b13d16a1e55ccc413c7a2456fea15a7dd3d7d9c5a24aa4d0503c344714",
     "size": 487441,
     "width": 3024,
-    "height": 1964
+    "height": 1964,
+    "variants": [
+      {
+        "sha256": "81fdaabf712dea1a2568ac732541fe0933df7fc69ebd489c5ddebf9cedecfc5a",
+        "size": 9056,
+        "width": 480,
+        "height": 312
+      },
+      {
+        "sha256": "017d0cd1680a1a75db9ae93d22969513bd54213128f2f2876a899bf53b794b69",
+        "size": 34252,
+        "width": 1080,
+        "height": 701
+      },
+      {
+        "sha256": "771b8957d3fab18906b2b119cf955afd2d8848ca36554c6c6ea285c46cfc6730",
+        "size": 113110,
+        "width": 3024,
+        "height": 1964
+      }
+    ]
   },
   "/static/images/projects/langgraph-react-agent-studio/app-1.png": {
     "sha256": "8838db2de540f9939d5fb0ba7b8496d2fc922f8b052f0f58ccdc442efb8a03d0",
     "size": 72562,
     "width": 1914,
-    "height": 951
+    "height": 951,
+    "variants": [
+      {
+        "sha256": "72c7d3baccb9d99e7d71d0e9bd4a0df7a3a830dc99131b50149b8ab69764fcac",
+        "size": 2372,
+        "width": 480,
+        "height": 238
+      },
+      {
+        "sha256": "e878957b63be001ebeb2630e56453e36b9667329363a94b9ae7de557d548142d",
+        "size": 7704,
+        "width": 1080,
+        "height": 537
+      },
+      {
+        "sha256": "f488a05e5bb25dc98ade9f916ba811d7ea66819d236ec401ea297f2bd6675057",
+        "size": 12538,
+        "width": 1914,
+        "height": 951
+      }
+    ],
+    "social": {
+      "sha256": "154bbccca66c14f09215babfbe207ed9f0e7108147a519573a646103c6640e14",
+      "size": 10481,
+      "width": 1200,
+      "height": 596
+    }
   },
   "/static/images/projects/langgraph-react-agent-studio/app-2.png": {
     "sha256": "d9d2d19535457d0a8881d974247e56afbff43ad020f510cad657162420900354",
     "size": 118170,
     "width": 1922,
-    "height": 949
+    "height": 949,
+    "variants": [
+      {
+        "sha256": "1c40215418683392cdf3d42b511238cdfca5b190533bb3c1fed1d043936eaa43",
+        "size": 4102,
+        "width": 480,
+        "height": 237
+      },
+      {
+        "sha256": "44c7b0e8c85dc05740d910d504b4134452d4392af4293c3661f97e3f2390f1dc",
+        "size": 16590,
+        "width": 1080,
+        "height": 533
+      },
+      {
+        "sha256": "ca5a0c405abdb2078c8d30311530896c055c4c8d06689c8a90e8cd03eb1e281e",
+        "size": 25966,
+        "width": 1922,
+        "height": 949
+      }
+    ]
   },
   "/static/images/projects/langgraph-react-agent-studio/app-3.png": {
     "sha256": "3048e6e06c2b733a4f660c0f6bc6afcc369f86c6f1cdc5667171cfbad3af2415",
     "size": 206033,
     "width": 1911,
-    "height": 954
+    "height": 954,
+    "variants": [
+      {
+        "sha256": "fcaa57a1ddf0bd62a1f38e1912f14e26692f1dcb3ae148b0fd2f039f8bbeb147",
+        "size": 9210,
+        "width": 480,
+        "height": 240
+      },
+      {
+        "sha256": "cdbd77647f91762f042ba274ac8066a0d444a0189d98c481082e7ae7da7cfa16",
+        "size": 37486,
+        "width": 1080,
+        "height": 539
+      },
+      {
+        "sha256": "14c69cc7136cad5965ece1bf741b29f1d1f15a631e0ae3b6b3b90ce4170993d0",
+        "size": 48426,
+        "width": 1911,
+        "height": 954
+      }
+    ]
   },
   "/static/images/projects/langgraph-react-agent-studio/app-4.png": {
     "sha256": "9b634e67ad11bb0572e2da0eb0f66255304abe302649098a7ba97025fd7394ce",
     "size": 178413,
     "width": 1788,
-    "height": 1244
+    "height": 1244,
+    "variants": [
+      {
+        "sha256": "d058f2458f9b2634f79860a4e21eb92cc896d79e8a0a17b4f4051aadacc76333",
+        "size": 7286,
+        "width": 480,
+        "height": 334
+      },
+      {
+        "sha256": "6a4be6a35a4ac968155ceff3cc8feb03bdc52785eb25ba05e0c09933a8be8a52",
+        "size": 25630,
+        "width": 1080,
+        "height": 751
+      },
+      {
+        "sha256": "2194c12dd4ee4c2c85f2066d5d88e2f86df0741c71aa911b3f867c1909ebe457",
+        "size": 36158,
+        "width": 1788,
+        "height": 1244
+      }
+    ]
   },
   "/static/images/projects/langgraph-react-agent-studio/architecture.png": {
     "sha256": "f5f638d69fda276c015c2144e0b2e6123ee14acd643e474f36a2d0765aad9028",
     "size": 278743,
     "width": 2613,
-    "height": 1612
+    "height": 1612,
+    "variants": [
+      {
+        "sha256": "0d42f46e570489730f81c2a540936c773e26d22d035bcf9b70f138997cb6c4e1",
+        "size": 8830,
+        "width": 480,
+        "height": 296
+      },
+      {
+        "sha256": "e129333d1fe028af7452bd161a042a026983000f3aacaae5b77ce2dcdc74bead",
+        "size": 27092,
+        "width": 1080,
+        "height": 666
+      },
+      {
+        "sha256": "06f1d438bf4db8a3d4aa52d4170d303b6724556932855e6bfbe9411625ae110f",
+        "size": 54882,
+        "width": 2613,
+        "height": 1612
+      }
+    ]
   },
   "/static/images/projects/langgraph-react-agent-studio/demo.mp4": {
     "sha256": "1ac13561c8902999108fa97ffb5ad66b5bbd8dfe36b359b6db8cd65149054857",
@@ -973,43 +3617,165 @@
     "sha256": "9c4ba9f50f8694eb725507664c2c860e8024c133aa316b65f7d81143143f6717",
     "size": 33344,
     "width": 1106,
-    "height": 249
+    "height": 249,
+    "variants": [
+      {
+        "sha256": "b36c1b5f8825036a2ceedc15e9920c7c088ae909b34def80a86787235afcbe89",
+        "size": 4272,
+        "width": 480,
+        "height": 108
+      },
+      {
+        "sha256": "f78b7642204339ea8a7d959a63d69958786a9248c2d449fbb86dbb39347c5b68",
+        "size": 14124,
+        "width": 1106,
+        "height": 249
+      }
+    ]
   },
   "/static/images/projects/langgraph-supervisor-cookbook/01_math_and_research.png": {
     "sha256": "2a25f5c5a240a9ea8d2825a022c243f20b3d50906e417ee48f87e6104a1917df",
     "size": 14680,
     "width": 466,
-    "height": 249
+    "height": 249,
+    "variants": [
+      {
+        "sha256": "70523d6b0fddea31a8436945ca7fd19717a7499f29ef958d0abe577251a046e2",
+        "size": 6320,
+        "width": 466,
+        "height": 249
+      }
+    ]
   },
   "/static/images/projects/langgraph-supervisor-cookbook/02_customer_support_system.png": {
     "sha256": "b276a8d86dcd2ad04c969b5438ce4a0901a6757c09c80b1533578f5c811419cc",
     "size": 45963,
     "width": 1463,
-    "height": 249
+    "height": 249,
+    "variants": [
+      {
+        "sha256": "677fd03656c08146d92d71ca2a82c4c67d1417e7359a8f965dd5e8b5f08fffec",
+        "size": 3764,
+        "width": 480,
+        "height": 82
+      },
+      {
+        "sha256": "97e2462f03725074246ce611e4853dbd191b33938df22008d2dcb8a5f1770d23",
+        "size": 14248,
+        "width": 1080,
+        "height": 184
+      },
+      {
+        "sha256": "3f0295c6c79a92da70ced170fb1cc61676c8ee4e7378acfda6ec43ae246ed57e",
+        "size": 19074,
+        "width": 1463,
+        "height": 249
+      }
+    ]
   },
   "/static/images/projects/langgraph-supervisor-cookbook/header-image.png": {
     "sha256": "d561047ac3ce754372509cbf4ea4680227c206704012654243a5c6d6f8590412",
     "size": 1368158,
     "width": 1260,
-    "height": 700
+    "height": 700,
+    "variants": [
+      {
+        "sha256": "5c35cb61304b05bbe17df6da927920583657bcd5aa47c3496504b62e65eeb538",
+        "size": 29224,
+        "width": 480,
+        "height": 267
+      },
+      {
+        "sha256": "ce3b40ef41bc86ce56d3d34c975f2e779909a37f8cf710e79a88ed0ebcda3516",
+        "size": 111952,
+        "width": 1260,
+        "height": 700
+      }
+    ],
+    "social": {
+      "sha256": "fdd96d52a343dcf63433f25436cf7dc4d009f60cfd05329b75b153498488c2ee",
+      "size": 110517,
+      "width": 1200,
+      "height": 667
+    }
   },
   "/static/images/projects/open-deep-research-ui/app-research-complete.png": {
     "sha256": "0da9a902355b93e3bd8010291bac0a503713a30c728bd304499bb460ff98d43d",
     "size": 973019,
     "width": 3024,
-    "height": 1964
+    "height": 1964,
+    "variants": [
+      {
+        "sha256": "0babaefc041eab18f551e63d208e59d17b7d6511a94a68eb27f6438918db9e0e",
+        "size": 19316,
+        "width": 480,
+        "height": 312
+      },
+      {
+        "sha256": "dc3db16abac4576a47d84b189bf2b7deab88c85856cbacd35b89dd2b5c14658c",
+        "size": 72888,
+        "width": 1080,
+        "height": 701
+      },
+      {
+        "sha256": "62d408aefc1d452c2a500b4fffea282b7334ed02a5538f542e23cb1ccf0b0c47",
+        "size": 200466,
+        "width": 3024,
+        "height": 1964
+      }
+    ]
   },
   "/static/images/projects/open-deep-research-ui/app-research-interactive.png": {
     "sha256": "6738ff6de9ac9f8f1649a2406e94eb089103c8bf08d29846f823b9f38bddfefb",
     "size": 897215,
     "width": 3024,
-    "height": 1964
+    "height": 1964,
+    "variants": [
+      {
+        "sha256": "92c1b5c3987093659c4e6f5cb8ff1536eb6035318c592e271b0276950a43b25f",
+        "size": 22274,
+        "width": 480,
+        "height": 312
+      },
+      {
+        "sha256": "391a86ea39bbba7d5369a5fff86e3d8fceaecb30647ee563d83193c016890c25",
+        "size": 86224,
+        "width": 1080,
+        "height": 701
+      },
+      {
+        "sha256": "dab7cf3e55dc13c80d537f73f342ba4b86211f961b7450e89adf2b39bd4878a2",
+        "size": 186468,
+        "width": 3024,
+        "height": 1964
+      }
+    ]
   },
   "/static/images/projects/open-deep-research-ui/app-settings.png": {
     "sha256": "33789122ca93b8b86324d97a132eca946ca379de4b94272e7e01aa26bc61565e",
     "size": 1897267,
     "width": 3024,
-    "height": 1964
+    "height": 1964,
+    "variants": [
+      {
+        "sha256": "53eaf2edf077ac05eecf3ce6f609861ffa515274f8680b98dbe5a7b0882dcc5f",
+        "size": 5184,
+        "width": 480,
+        "height": 312
+      },
+      {
+        "sha256": "a54cf9ff5e3934b9202a8f0038ad86022b5bdf8c75fc7d5de4863dc5c9dde0aa",
+        "size": 20526,
+        "width": 1080,
+        "height": 701
+      },
+      {
+        "sha256": "9f13192858898130c757686ccda30e2096f73198533fcf626d226a976692dc3e",
+        "size": 81740,
+        "width": 3024,
+        "height": 1964
+      }
+    ]
   },
   "/static/images/projects/open-deep-research-ui/demo.mp4": {
     "sha256": "479ade270b39a7538c412316b3eead51ae4c9041d84f4bbb93160ef8e3792ca9",
@@ -1019,19 +3785,91 @@
     "sha256": "76ab50c6e6ea325778fdf865c38244959a34907a969dbc2a67289d86f5537f10",
     "size": 220446,
     "width": 3024,
-    "height": 1964
+    "height": 1964,
+    "variants": [
+      {
+        "sha256": "1831d33df2997cf0aaf7fd4ccd070765d9c3c1deeef12485a34e0bfcee620346",
+        "size": 2552,
+        "width": 480,
+        "height": 312
+      },
+      {
+        "sha256": "3c14ab3b47e12ae63b9b294d29d09c01470336abb93f6cfc6312002e53958628",
+        "size": 9824,
+        "width": 1080,
+        "height": 701
+      },
+      {
+        "sha256": "d4ca60650cc50d01e17d42f8f6ff2677bb2a10f13d06efa0248ac676ae6e84c7",
+        "size": 29558,
+        "width": 3024,
+        "height": 1964
+      }
+    ],
+    "social": {
+      "sha256": "04e61d2c62cc588380578088746b24057b14b0c6a297846c00f10e38b32c0f48",
+      "size": 18202,
+      "width": 1200,
+      "height": 779
+    }
   },
   "/static/images/projects/textura/app-1.png": {
     "sha256": "63f8451bc99a65550f5e81df2f7ba8cbf4a0234d4e99f6af8c013de55bb518f0",
     "size": 981711,
     "width": 3024,
-    "height": 1964
+    "height": 1964,
+    "variants": [
+      {
+        "sha256": "0bb08bf48f136ed64dc5358d928a7cd7a3aaf64d3721de11abb7943e347c7315",
+        "size": 18514,
+        "width": 480,
+        "height": 312
+      },
+      {
+        "sha256": "d80a4b3d7f9ed50eb391e043f26006a3585b29f556ec750bbe61ecd68176c7d9",
+        "size": 78756,
+        "width": 1080,
+        "height": 701
+      },
+      {
+        "sha256": "2e99250ac4532e5720558bebadb3c1c02ceebf1688be964ae8b6c05039e02ebf",
+        "size": 283894,
+        "width": 3024,
+        "height": 1964
+      }
+    ],
+    "social": {
+      "sha256": "c1e6520a014d78b22bda4ade8fa94cc329d0f72d05ded466dec44db963791c84",
+      "size": 96732,
+      "width": 1200,
+      "height": 779
+    }
   },
   "/static/images/projects/textura/app-2.png": {
     "sha256": "d2dd8d4a4a642af6c2171b2639e2d39b929151cace22cfd0a5fce7db6df078a4",
     "size": 1680093,
     "width": 3024,
-    "height": 1964
+    "height": 1964,
+    "variants": [
+      {
+        "sha256": "d67666081f5b5e9007e8c93ae4f2a3ed83d08dc7e655320ef8e4866afa4becae",
+        "size": 20112,
+        "width": 480,
+        "height": 312
+      },
+      {
+        "sha256": "93cd9ec67706edbded3cb4e7a5d5579b7d523c01ebccc0c3daf15ef9157077d7",
+        "size": 91010,
+        "width": 1080,
+        "height": 701
+      },
+      {
+        "sha256": "79b80192ecf8e85998d2cc8fae2224a0bfaf0f4a2334d47221b9c7a66d96d798",
+        "size": 383786,
+        "width": 3024,
+        "height": 1964
+      }
+    ]
   },
   "/static/images/projects/textura/demo.mp4": {
     "sha256": "f3c38d82ad94e8acae4b30037320c27cf341528b45ec24512e776251b62da7f0",

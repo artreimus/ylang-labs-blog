@@ -29,10 +29,12 @@ export function mountGarden(canvas, host, { onReady, onPauseChange } = {}) {
 
   function resize() {
     const bounds = host.getBoundingClientRect()
+    // During client navigation a hidden or detached hero can report a zero-sized box.
+    if (destroyed || bounds.width < 1 || bounds.height < 1) return
     width = bounds.width
     height = bounds.height
     dpr = Math.min(window.devicePixelRatio || 1, 2)
-    layout = getLayout(width, Math.max(1, height), aspect)
+    layout = getLayout(width, height, aspect)
     draw = createScene(layout)
     canvas.width = Math.round(width * dpr)
     canvas.height = Math.round(height * dpr)

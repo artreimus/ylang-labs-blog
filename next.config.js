@@ -1,15 +1,4 @@
-const { assetUrl, media } = require('./data/media')
-
-// Legacy image embeds need a still image even though the demos now use MP4.
-const legacyDemoPosters = {
-  'auto-diagram': 'homescreen.png',
-  'davincis-notebook': 'iphone.png',
-  'deep-agent-studio': 'main-interface.png',
-  'langgraph-react-agent-studio': 'app-1.png',
-  'open-deep-research-ui': 'main-interface.png',
-  textura: 'app-1.png',
-}
-const origins = [...new Set(Object.values(media).map((url) => new URL(url).origin))]
+const { mediaRedirects } = require('./data/media')
 const { withContentlayer } = require('next-contentlayer2')
 
 const withBundleAnalyzer = require('@next/bundle-analyzer')({
@@ -22,7 +11,7 @@ const ContentSecurityPolicy = `
   script-src 'self' 'unsafe-eval' 'unsafe-inline' www.googletagmanager.com www.google-analytics.com;
   style-src 'self' 'unsafe-inline';
   img-src * blob: data:;
-  media-src 'self' *.s3.amazonaws.com ${origins.join(' ')};
+  media-src 'self' *.s3.amazonaws.com;
   connect-src *;
   font-src 'self';
   frame-src giscus.app
@@ -66,7 +55,7 @@ const securityHeaders = [
   },
 ]
 
-const { staticExport, unoptimized } = require('./data/build-flags')
+const { staticExport } = require('./data/build-flags')
 const output = staticExport ? 'export' : undefined
 const basePath = process.env.BASE_PATH || undefined
 
@@ -81,39 +70,17 @@ module.exports = () => {
     reactStrictMode: true,
     transpilePackages: ['github-slugger'],
     pageExtensions: ['ts', 'tsx', 'js', 'jsx', 'md', 'mdx'],
-    images: {
-      remotePatterns: [
-        ...origins.map((origin) => ({
-          protocol: 'https',
-          hostname: new URL(origin).hostname,
-          pathname: '/ylang/**',
-          search: '',
-        })),
-        {
-          protocol: 'https',
-          hostname: 'picsum.photos',
-        },
-      ],
-      unoptimized,
-    },
-    // Preserve existing public links and literal HTML references in MDX.
+    // Responsive variants are encoded before deployment. Never use the on-demand optimizer.
+    images: { unoptimized: true },
     async redirects() {
-      const routes = { ...media }
-      for (const [slug, poster] of Object.entries(legacyDemoPosters)) {
-        const base = '/static/images/projects/' + slug
-        routes[base + '/demo.gif'] = assetUrl(base + '/' + poster)
-      }
-      // This published diagram used a working filename before the Blob migration.
-      const gemma = '/static/images/blogs/gemma-4-open-models-edge-agent-workflows'
-      routes[gemma + '/source-artwork.png'] = assetUrl(gemma + '/gemma-4-deployment-ladder.png')
-      return Object.entries(routes).map(([source, destination]) => ({
-        source,
-        destination,
-        permanent: false,
-      }))
+      return mediaRedirects()
     },
     async headers() {
       return [
+        {
+          source: '/media/:path*',
+          headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+        },
         {
           source: '/(.*)',
           headers: securityHeaders,

@@ -235,7 +235,7 @@ When publishing is requested as part of the task:
 - Use `github-pr-chain` for the PR flow.
 - Follow `blog-media-storage` to sync reviewed changes for the target slug when public asset publication is authorized. Check the manifest with `pnpm assets:check --strict --slug <slug>`. Report pending assets for a private draft.
 - Check whether a PR already exists for the branch before creating a new one.
-- Commit only scoped files for the blog, `refs/<slug>` source packet, reviewed media manifest entries, requested social post file, and any necessary references/components.
+- Commit only scoped files for the blog, `refs/<slug>` source packet, reviewed media manifest entries and matching `public/media/` files, requested social post file, and any necessary references/components.
 - Do not include unrelated generated files, scratch files, plans, or unrelated local changes.
 - Open the PR as ready for review.
 

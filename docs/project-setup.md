@@ -141,7 +141,7 @@ I wanted it to be nearly as feature-rich as popular blogging templates like [bea
 - Math display supported via [KaTeX](https://katex.org/)
 - Citation and bibliography support via [rehype-citation](https://github.com/timlrx/rehype-citation)
 - [Github alerts](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts) via [remark-github-blockquote-alert](https://github.com/jaywcjlove/remark-github-blockquote-alert)
-- Automatic image optimization via [next/image](https://nextjs.org/docs/basic-features/image-optimization)
+- [Prebuilt responsive images and static project videos](./media-and-development.md)
 - Support for tags - each unique tag will be its own page
 - Support for multiple authors
 - 3 different blog layouts
@@ -295,7 +295,7 @@ See [Next.js on Netlify](https://docs.netlify.com/integrations/frameworks/next-j
 Run:
 
 ```sh
-$ EXPORT=1 UNOPTIMIZED=1 yarn build
+$ EXPORT=1 pnpm build
 ```
 
 Then, deploy the generated `out` folder or run `npx serve out` it locally.
@@ -304,13 +304,12 @@ Then, deploy the generated `out` folder or run `npx serve out` it locally.
 > If deploying with a URL base path, like https://example.org/myblog you need an extra `BASE_PATH` shell-var to the build command:
 >
 > ```sh
-> $ EXPORT=1 UNOPTIMIZED=1 BASE_PATH=/myblog yarn build
+> $ EXPORT=1 BASE_PATH=/myblog pnpm build
 > ```
 >
 > => In your code, `${process.env.BASE_PATH || ''}/robots.txt` will print `"/myblog/robots.txt"` in the `out` build (or only `/robots.txt` if `yarn dev`, ie: on localhost:3000)
 
-> [!TIP]
-> Alternatively to `UNOPTIMIZED=1`, to continue using `next/image`, you can use an alternative image optimization provider such as Imgix, Cloudinary or Akamai. See [image optimization documentation](https://nextjs.org/docs/app/building-your-application/deploying/static-exports#image-optimization) for more details.
+> The Ylang Labs deployment uses Next.js headers and redirects to preserve old media links. A standalone export needs equivalent host rules. See [media and development](./media-and-development.md).
 
 Consider removing the following features that cannot be used in a static build:
 

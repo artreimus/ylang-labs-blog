@@ -1,5 +1,6 @@
 import React from 'react'
-import Image, { ImageProps } from 'next/image'
+import type { ImageProps } from 'next/image'
+import Image from './Image'
 
 // DiagramImage component with default responsive width and height
 export interface DiagramImageProps extends ImageProps {

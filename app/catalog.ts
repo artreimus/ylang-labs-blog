@@ -1,6 +1,6 @@
 import { allAuthors, allBlogs, allProjects } from 'contentlayer/generated'
 import { sortPosts } from 'pliny/utils/contentlayer'
-import { assetUrl } from '../data/media'
+import { imageSource } from '../data/media'
 
 // Keep full documents, including MDX and unpublished work, on the server.
 const names = new Map(allAuthors.map(({ slug, name }) => [slug, name]))
@@ -13,8 +13,8 @@ export const posts = sortPosts(allBlogs.filter((post) => !post.draft)).map(
     summary,
     tags: tags ?? [],
     readingTime: { text: readingTime.text },
-    image: assetUrl(images?.[0] || cardImage),
-    cardImage: assetUrl(cardImage),
+    image: imageSource(images?.[0] || cardImage),
+    cardImage: cardImage && imageSource(cardImage),
   })
 )
 
@@ -28,8 +28,8 @@ export const projects = sortPosts(allProjects.filter((project) => !project.draft
     github,
     demo,
     authorName: authors?.[0] && (names.get(authors[0]) ?? authors[0]),
-    image: assetUrl(image),
-    cardImage: assetUrl(cardImage),
+    image: image && imageSource(image),
+    cardImage: cardImage && imageSource(cardImage),
   })
 )
 

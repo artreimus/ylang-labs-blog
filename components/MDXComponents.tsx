@@ -1,7 +1,7 @@
 import TOCInline from 'pliny/ui/TOCInline'
 import BlogNewsletterForm from 'pliny/ui/BlogNewsletterForm'
 import type { MDXComponents } from 'mdx/types'
-import { assetUrl, manifest } from '@/data/media'
+import { imageSource, manifest } from '@/data/media'
 import type { ImageProps } from 'next/image'
 import Image from './Image'
 import CustomLink from './Link'
@@ -48,17 +48,17 @@ import DiagramSubtitle from './DiagramSubtitle'
 import KnowledgeDistillationCircles from './blogs/a-deep-dive-into-deepseek-r1-the-open-source-challenger-using-reinforcement-learning/KnowledgeDistillationCircles'
 
 export const components: MDXComponents = {
-  // Pliny measures local Markdown images. Cloud-only images carry their dimensions here.
+  // Pliny measures local Markdown images. Prebuilt images carry their dimensions here.
   img: ({ src, alt, ...props }) => {
     const entry = typeof src === 'string' ? manifest[src] : undefined
     if (entry?.width && entry.height && typeof src === 'string') {
       return (
         <Image
           alt={alt ?? ''}
-          src={assetUrl(src)}
+          src={imageSource(src)}
           width={entry.width}
           height={entry.height}
-          sizes="(min-width: 1280px) 1024px, 100vw"
+          sizes="(min-width: 1280px) 1024px, (min-width: 768px) 720px, calc(100vw - 2rem)"
         />
       )
     }
@@ -67,10 +67,10 @@ export const components: MDXComponents = {
   },
   Image: ({ src, alt, ...props }: ImageProps) => (
     <Image
-      sizes="(min-width: 1280px) 1024px, 100vw"
+      sizes="(min-width: 1280px) 1024px, (min-width: 768px) 720px, calc(100vw - 2rem)"
       alt={alt}
       {...props}
-      src={typeof src === 'string' ? assetUrl(src) : src}
+      src={typeof src === 'string' ? imageSource(src) : src}
     />
   ),
   TOCInline,
