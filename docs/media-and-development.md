@@ -47,6 +47,8 @@ pnpm serve -H 127.0.0.1 -p 3331
 
 Inspect cards, banners, figures and the gallery on mobile and desktop. Follow old media links, switch themes, refresh, and inspect the browser network and console. Expect same-origin media, no Blob or `/_next/image` requests, and HTTP 206 for valid video ranges. Social tags use the canonical production origin. Test the matching paths against the preview before release.
 
+With a fresh browser cache, open `/authors/arthur-reimus` and `/tags/aiml`. The author page should fetch its portrait and the text-only topic list should fetch no article images. Follow a link, check that the banner loads, then navigate back. The [shared link component](../components/Link.tsx) disables [automatic article prefetch](https://nextjs.org/docs/app/api-reference/components/link#prefetch) because it also preloads banners for pages the reader may never open.
+
 For the initial migration, 169 original images occupied 281.15 MB. The article and project WebPs use 26.73 MB across all widths, plus 4.93 MB of social JPEGs. Six demos retain 12.12 MB. Static delivery uses the [Hobby transfer allowance](https://vercel.com/docs/plans/hobby). The [CLI upload limit](https://vercel.com/docs/limits) applies to source uploads. [Deployment storage](https://vercel.com/docs/deployment-storage) includes retained build output and function bundles. Use local builds for iterations and check actual account usage before large releases.
 
 ## Recovery and rollback
